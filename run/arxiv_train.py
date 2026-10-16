@@ -80,6 +80,7 @@ def train_arxiv(model, datasets, params, device):
         batch_size=params.batch_size,
         sampler=train_sampler,
         shuffle=train_sampler is None,
+        drop_last=False,
         num_workers=params.num_workers,
         collate_fn=datasets["train"].get_collate_fn(),
         pin_memory=device.type == "cuda",
@@ -89,6 +90,7 @@ def train_arxiv(model, datasets, params, device):
         datasets["val"],
         batch_size=eval_batch_size,
         shuffle=False,
+        drop_last=False,
         num_workers=params.num_workers,
         collate_fn=datasets["val"].get_collate_fn(),
         pin_memory=device.type == "cuda",
@@ -97,6 +99,7 @@ def train_arxiv(model, datasets, params, device):
         datasets["test"],
         batch_size=eval_batch_size,
         shuffle=False,
+        drop_last=False,
         num_workers=params.num_workers,
         collate_fn=datasets["test"].get_collate_fn(),
         pin_memory=device.type == "cuda",
@@ -242,18 +245,27 @@ def main(params):
 def parse_params():
     parser = argparse.ArgumentParser()
     parser.add_argument("--override")
+    parser.add_argument("--num_epochs", type=int)
+    parser.add_argument("--batch_size", type=int)
+    parser.add_argument("--llm_name")
+    parser.add_argument("--llm_b_size", type=int)
+    parser.add_argument("--llm_max_length", type=int)
     parser.add_argument("opts", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     configs = [load_yaml(PROJECT_ROOT / "configs" / "default_config.yaml")]
     if args.override:
         configs.append(load_yaml(args.override))
     values = merge_mod(combine_dict(*configs), args.opts)
+    # 显式命令行参数优先于默认配置、override YAML 和 opts。
+    for name in ("num_epochs", "batch_size", "llm_name", "llm_b_size", "llm_max_length"):
+        value = getattr(args, name)
+        if value is not None:
+            values[name] = value
     values["task_names"] = TASK_NAME
     values["load_texts"] = False
-    values["exp_name"] = values["exp_name"] or TASK_NAME
+    values["exp_name"] = f"{TASK_NAME}_{values['llm_name']}_{datetime.now():%y%m%d%H%M%S}"
     setup_exp(values)
     params = SimpleNamespace(**values)
-    params.exp_name += f"_{params.llm_name}_ofa1_{datetime.now():%y%m%d%H%M%S}"
     return params
 
 
@@ -265,4 +277,4 @@ if __name__ == "__main__":
     torch.set_float32_matmul_precision("high")
     print(params)
     main(params)
-    print(f"Total seconds: {time.perf_counter() - start_time:.2f}")
+    print(f"{TASK_NAME} Total seconds: {time.perf_counter() - start_time:.2f}")

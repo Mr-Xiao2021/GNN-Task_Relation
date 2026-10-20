@@ -31,15 +31,19 @@ def process_label(class_emb, label):
     return label.view(1, -1).to(torch.long), class_emb, one_hot
 
 
-def build_data(params, encoder):
-    dataset = SingleGraphOFADataset(
-        "arxiv", load_texts=False, root="cache_data", encoder=encoder
-    )
+# 构造 Arxiv 节点任务；注入 dataset 时直接使用其离线特征，否则沿用原缓存加载。
+# FP32 与 HEAT 共享 OGB 官方节点划分，仅输入的文本数值特征随编码配置变化。
+def build_data(params, encoder=None, dataset=None):
+    if dataset is None:
+        dataset = SingleGraphOFADataset(
+            "arxiv", load_texts=False, root="cache_data", encoder=encoder
+        )
     graph = dataset.data
     # OGB-Arxiv 使用数据集提供的官方节点划分。
     split = graph.split
     prompt = dataset.get_prompt_text_feat("e2e_node")
 
+    # 为官方划分中的目标节点构造 prompt 图；params.hop 控制邻域层数，缺省为 2。
     def make_dataset(split_name):
         # Dataset 在取样时以目标节点为中心采样邻居，再拼接 NOI 和 class nodes。
         return SubgraphHierDataset(
@@ -54,6 +58,7 @@ def build_data(params, encoder):
             walk_length=None,
             single_prompt_edge=False,
             max_nodes_per_hop=params.max_nodes_per_hop,
+            hop=getattr(params, "hop", 2),
         )
 
     train_dataset = make_dataset("train")

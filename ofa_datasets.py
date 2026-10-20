@@ -346,22 +346,31 @@ class SubgraphHierDataset(SubgraphDataset):
 
 
 class SubgraphLinkHierDataset(SubgraphHierDataset):
-    # 注意此处的pyg_graph只有一个train_graph
+    # pyg_graph 是仅用于消息传递的训练底图，edges 是当前划分要预测的正边。
+    # negative_edges 可注入 [正边数, 2] 的固定负边，使各量化候选共享样本并避开稠密采样。
+    # 未注入时保留原有采样方式；固定负边的合法性与跨划分互斥由调用方提前保证。
     def __init__(self, pyg_graph, class_emb, prompt_edge_emb, noi_node_emb, edges, remove_edge=False, hop=2,
-                 max_nodes_per_hop=100, class_mapping=None, to_undirected=False, process_label_func=None, adj=None, **kwargs, ):
+                 max_nodes_per_hop=100, class_mapping=None, to_undirected=False, process_label_func=None, adj=None,
+                 negative_edges=None, **kwargs, ):
         super().__init__(pyg_graph, class_emb, prompt_edge_emb, noi_node_emb, None, hop, max_nodes_per_hop, class_mapping,
                          to_undirected, process_label_func, adj, **kwargs, )
         self.edges = edges
         self.pos_index = len(self.edges)
         self.remove_edge = remove_edge # 是否需要移除样本目标边
 
-        # Sample negative edges for training and testing
-        dense_adj = self.adj.todense() == 0 # 此处的 self.adj是pyg_graph的adjacency matrix
-        neg_row, neg_col = np.nonzero(dense_adj)
-        neg_edge_idx = np.random.permutation(len(neg_row))[: self.pos_index]
-        neg_row, neg_col = neg_row[neg_edge_idx], neg_col[neg_edge_idx]
-        self.neg_edges = np.stack([neg_row, neg_col], axis=1)
-        # 构造出正边和负边，两种数量相等，都是入参pyg_graph(train_graph)的边数量
+        # 为当前划分准备与正边等量的负边；优先使用量化实验传入的固定样本。
+        if negative_edges is None:
+            dense_adj = self.adj.todense() == 0 # 原训练入口保持原有采样方式
+            neg_row, neg_col = np.nonzero(dense_adj)
+            neg_edge_idx = np.random.permutation(len(neg_row))[: self.pos_index]
+            neg_row, neg_col = neg_row[neg_edge_idx], neg_col[neg_edge_idx]
+            self.neg_edges = np.stack([neg_row, neg_col], axis=1)
+        else:
+            # 量化比较提前固定负样本，避免重复采样以及 O(N^2) 稠密矩阵。
+            self.neg_edges = np.asarray(negative_edges, dtype=np.int64)
+            if self.neg_edges.shape != (self.pos_index, 2):
+                raise ValueError("Expected one fixed negative edge per positive edge")
+        # 正边在前、负边在后，两者数量相同，由当前划分的 edges 决定。
         self.total_edges = np.concatenate([self.edges, self.neg_edges], axis=0)
 
     def __len__(self):

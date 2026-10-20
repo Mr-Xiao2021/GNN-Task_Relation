@@ -34,10 +34,12 @@ class OFAPygDataset(InMemoryDataset, ABC):
     1, dataset loading
     2, text to feature transformation using LLM if specified.
     Currently, the class support two modes controlled by load_text. If load_text is true, the class
-    only load raw texts into model. Otherwise, an LLM encoder must be specified to transform raw texts
-    to feature.
+    builds graph and raw texts in memory through gen_data(), without processed-file caching.
+    Otherwise, an LLM encoder must be specified to transform raw texts to features;
+    this mode retains the original PyG processed-file caching.
     """
 
+    # 文本模式每次从 gen_data() 构造内存数据；数值特征模式沿用原有 PyG 编码缓存。
     def __init__(self, name: str, load_texts: bool, encoder: Optional[SentenceEncoder] = None,
                  root: str = "./cache_data", transform: Optional[Callable] = None,
                  pre_transform: Optional[Callable] = None, ):
@@ -54,14 +56,17 @@ class OFAPygDataset(InMemoryDataset, ABC):
         self.data_dir = osp.join(self.root,  self.name, suffix)
 
         super().__init__(self.data_dir, transform, pre_transform)
-        safe_mkdir(self.data_dir)
+        if self.load_texts:
+            data_list, self.texts, self.side_data = self.gen_data()
+            self.data, self.slices = self.add_raw_texts(data_list, self.texts)
+        else:
+            self.data, self.slices = torch.load(self.processed_paths[0])
+            self.side_data = pth_safe_load(self.processed_paths[2])
 
-        # # load text to the dataset instance
-        # if self.load_texts:
-        #     self.texts = torch.load(self.processed_paths[1])
-
-        self.data, self.slices = torch.load(self.processed_paths[0])
-        self.side_data = pth_safe_load(self.processed_paths[2])
+    # PyG 初始化时调用此方法；文本模式不检查或生成 processed 文件，直接由上面构造数据。
+    def _process(self):
+        if not self.load_texts:
+            super()._process()
 
     def data2vec(self, data: list[str]) -> torch.Tensor:
         r"""

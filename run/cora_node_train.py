@@ -31,10 +31,13 @@ def process_label(class_emb, label):
     return torch.tensor([label]).view(1, -1), class_emb, one_hot
 
 
-def build_data(params, encoder):
-    dataset = SingleGraphOFADataset(
-        "Cora", load_texts=False, root="cache_data", encoder=encoder
-    )
+# 构造 Cora 节点任务；dataset 可注入已经完成 FP32/HEAT 编码的数值特征。
+# 未传入 dataset 时沿用原缓存加载流程，节点划分和 prompt graph 结构保持原定义。
+def build_data(params, encoder=None, dataset=None):
+    if dataset is None:
+        dataset = SingleGraphOFADataset(
+            "Cora", load_texts=False, root="cache_data", encoder=encoder
+        )
     graph = dataset.data
     # Cora 节点分类沿用数据集自带的固定 train/valid/test mask。
     split = {
@@ -44,6 +47,7 @@ def build_data(params, encoder):
     }
     prompt = dataset.get_prompt_text_feat("e2e_node")
 
+    # 为一个固定节点划分构造数据集；邻域层数由 params.hop 指定，缺省为 2。
     def make_dataset(split_name):
         # Dataset 在取样时以目标节点为中心采样邻居，再拼接 NOI 和 class nodes。
         return SubgraphHierDataset(
@@ -58,6 +62,7 @@ def build_data(params, encoder):
             walk_length=None,
             single_prompt_edge=False,
             max_nodes_per_hop=params.max_nodes_per_hop,
+            hop=getattr(params, "hop", 2),
         )
 
     train_dataset = make_dataset("train")
@@ -191,7 +196,7 @@ def train_cora_node(model, datasets, params, device):
         run.log(log_data, step=epoch)
         print(message)
 
-    if params.load_best:
+    if params.load_best: # 位false就用最后一轮
         model.load_state_dict(torch.load(best_path, map_location=device)["model"])
 
     # 邻居采样可能带随机性，因此保留原逻辑中的重复评估与均值/标准差。
@@ -214,17 +219,9 @@ def train_cora_node(model, datasets, params, device):
     return [val_mean, val_std], [test_mean, test_std]
 
 
-def main(params):
-    device, _ = utils.get_available_devices()
-    # 这里只使用离线文本 embedding，不进入 PEFT 或端到端文本编码分支。
-    encoder = SentenceEncoder(
-        params.llm_name,
-        batch_size=params.llm_b_size,
-        max_length=params.llm_max_length,
-    )
-    datasets = build_data(params, encoder)
-    encoder.flush_model()
-
+# 提取原 RGCN + class-node 二分类打分模型，供六任务的 HEAT 实验复用。
+# 前端编码实验与原独立训练共用此 FP32 GNN，不接入后端量化。
+def build_model(params, device):
     out_dim = params.emb_dim + (params.rwpe if params.rwpe is not None else 0)
     gnn = PyGRGCNEdge(
         params.num_layers,
@@ -243,6 +240,19 @@ def main(params):
         add_rwpe=params.rwpe,
         dropout=params.dropout,
     ).to(device)
+    return model
+
+
+# 原独立训练入口：先取得离线文本特征并释放编码器，再调用共享模型工厂训练。
+# HEAT 实验直接复用 build_data/build_model，不通过这里启动 ST 校准和位宽搜索。
+def main(params):
+    device, _ = utils.get_available_devices()
+    encoder = SentenceEncoder(
+        params.llm_name, batch_size=params.llm_b_size, max_length=params.llm_max_length,
+    )
+    datasets = build_data(params, encoder)
+    encoder.flush_model()
+    model = build_model(params, device)
     train_cora_node(model, datasets, params, device)
 
 

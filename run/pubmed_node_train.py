@@ -31,10 +31,13 @@ def process_label(class_emb, label):
     return torch.tensor([label]).view(1, -1), class_emb, one_hot
 
 
-def build_data(params, encoder):
-    dataset = SingleGraphOFADataset(
-        "Pubmed", load_texts=False, root="cache_data", encoder=encoder
-    )
+# 构造 PubMed 节点任务；允许注入 FP32/HEAT 编码后的 dataset，以复用原标签和 prompt 图。
+# dataset=None 时沿用原缓存加载方式，三个节点划分仍取自数据集自带的 mask。
+def build_data(params, encoder=None, dataset=None):
+    if dataset is None:
+        dataset = SingleGraphOFADataset(
+            "Pubmed", load_texts=False, root="cache_data", encoder=encoder
+        )
     graph = dataset.data
     # PubMed 节点分类沿用数据集自带的固定 train/valid/test mask。
     split = {
@@ -44,6 +47,7 @@ def build_data(params, encoder):
     }
     prompt = dataset.get_prompt_text_feat("e2e_node")
 
+    # 按指定节点划分创建 prompt 数据集；params.hop 控制邻域层数，缺省为 2。
     def make_dataset(split_name):
         # Dataset 在取样时以目标节点为中心采样邻居，再拼接 NOI 和 class nodes。
         return SubgraphHierDataset(
@@ -58,6 +62,7 @@ def build_data(params, encoder):
             walk_length=None,
             single_prompt_edge=False,
             max_nodes_per_hop=params.max_nodes_per_hop,
+            hop=getattr(params, "hop", 2),
         )
 
     train_dataset = make_dataset("train")

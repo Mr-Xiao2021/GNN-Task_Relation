@@ -32,10 +32,13 @@ def process_label(class_emb, label):
     return torch.tensor([label]).view(1, -1), class_emb, one_hot
 
 
-def build_data(params, encoder):
-    dataset = KGOFADataset(
-        "WN18RR", load_texts=False, root="cache_data", encoder=encoder
-    )
+# 构造 WN18RR 关系预测任务；dataset 可接收已完成 FP32/HEAT 编码的实体和辅助文本特征。
+# 未注入时沿用原缓存；官方三元组划分、11 类关系标签及仅含训练边的底图保持原定义。
+def build_data(params, encoder=None, dataset=None):
+    if dataset is None:
+        dataset = KGOFADataset(
+            "WN18RR", load_texts=False, root="cache_data", encoder=encoder
+        )
     converted = dataset.get_idx_split()
     # 先按官方 train/valid/test 顺序拼接，再用连续下标恢复三个官方划分。
     all_edges = torch.cat(
@@ -59,10 +62,11 @@ def build_data(params, encoder):
     train_graph = pyg.data.Data(**graph_dict)
     prompt = dataset.get_prompt_text_feat("e2e_link")
 
+    # 按官方划分取三元组并构造 prompt 图；训练样本移除目标边，邻域层数缺省为 2。
     def make_dataset(split_name, remove_edge):
         indices = split[split_name]
         edges = [all_edges[indices].tolist(), all_types[indices].tolist()]
-        # 每个样本以头尾实体为目标，采样 2-hop 邻域后加入 NOI 和关系 class nodes。
+        # 每个样本以头尾实体为目标，按 params.hop 采样邻域后加入 NOI 和关系 class nodes。
         return SubgraphKGHierDataset(
             train_graph,
             prompt["class_node_text_feat"],
@@ -70,7 +74,7 @@ def build_data(params, encoder):
             prompt["noi_node_text_feat"],
             edges,
             remove_edge=remove_edge,
-            hop=2,
+            hop=getattr(params, "hop", 2),
             to_undirected=True,
             process_label_func=process_label,
             prompt_edge_list=dataset.get_edge_list("e2e_link"),

@@ -33,20 +33,24 @@ def process_label(class_emb, label):
     return torch.tensor([label]).view(1, -1), class_emb, one_hot
 
 
-def build_data(params, encoder):
-    dataset = SingleGraphOFADataset(
-        "Pubmed", load_texts=False, root="cache_data", encoder=encoder
-    )
+# 构造 PubMed 链接任务；量化入口注入已编码 dataset、固定正边划分及对应负边。
+# 各位宽候选由此共享样本；未提供这些参数时保留原来的加载、划分和负边采样行为。
+def build_data(params, encoder=None, dataset=None, split=None, negative_edges=None):
+    if dataset is None:
+        dataset = SingleGraphOFADataset(
+            "Pubmed", load_texts=False, root="cache_data", encoder=encoder
+        )
     graph = dataset.data
-    # 沿用原任务：在固定随机种子下将原始边随机划分为 85%/5%/10%。
-    edge_perm = torch.randperm(graph.edge_index.shape[1])
-    train_end = int(len(edge_perm) * 0.85)
-    valid_end = int(len(edge_perm) * 0.90)
-    split = {
-        "train": edge_perm[:train_end],
-        "valid": edge_perm[train_end:valid_end],
-        "test": edge_perm[valid_end:],
-    }
+    # 仅未注入 split 时才沿用原任务的逐边 85%/5%/10% 随机划分。
+    if split is None:
+        edge_perm = torch.randperm(graph.edge_index.shape[1])
+        train_end = int(len(edge_perm) * 0.85)
+        valid_end = int(len(edge_perm) * 0.90)
+        split = {
+            "train": edge_perm[:train_end],
+            "valid": edge_perm[train_end:valid_end],
+            "test": edge_perm[valid_end:],
+        }
 
     # 消息传递底图只保留训练边，避免 valid/test 目标边泄漏进邻域。
     graph_dict = graph.to_dict()
@@ -54,8 +58,9 @@ def build_data(params, encoder):
     train_graph = pyg.data.Data(**graph_dict)
     prompt = dataset.get_prompt_text_feat("e2e_link")
 
+    # 按划分传入正负边，在训练底图上构造 prompt 图；remove_edge 控制移除当前目标边。
     def make_dataset(split_name, remove_edge):
-        # Dataset 会为正边采样等量负边，并围绕目标节点对构造 2-hop prompt graph。
+        # 优先使用外部固定负边，否则由 Dataset 采样；邻域层数缺省为 2。
         return SubgraphLinkHierDataset(
             train_graph,
             prompt["class_node_text_feat"],
@@ -63,7 +68,8 @@ def build_data(params, encoder):
             prompt["noi_node_text_feat"],
             graph.edge_index[:, split[split_name]].T.numpy(),
             remove_edge=remove_edge,
-            hop=2,
+            hop=getattr(params, "hop", 2),
+            negative_edges=None if negative_edges is None else negative_edges[split_name],
             to_undirected=True,
             process_label_func=process_label,
             prompt_edge_list=dataset.get_edge_list("e2e_link"),

@@ -1,4 +1,4 @@
-"""Trainable DistilBERT with node activation and per-linear weight precision.
+"""Trainable DistilBERT with node- and operator-specific A/W precision.
 
 This is an integer QAT research implementation, not ANT/flint or a hardware
 kernel. The explicit forward preserves DistilBERT's eager computation order and
@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from .core import MixedQuantizer, gate_bits, hard_gates
+from .core import MixedQuantizer, gate_bits, hard_gates, mixed_linear
 
 
 class QATTransformer(nn.Module):
@@ -27,6 +27,8 @@ class QATTransformer(nn.Module):
         self.activation_quantizers = nn.ModuleDict()
         self.weight_quantizers = nn.ModuleDict()
         self.attention_quantizers = nn.ModuleDict()
+        self.policy_sites = []
+        self.weight_policy_mode = "legacy_per_matrix"
         self.register_buffer("fixed_weight_bit", torch.tensor(-1, dtype=torch.long))
         for index, _ in enumerate(model.transformer.layer):
             for suffix in ("q", "k", "v", "out", "ff1", "ff2"):
@@ -36,10 +38,12 @@ class QATTransformer(nn.Module):
                 self.weight_logits[name] = nn.Parameter(initial)
                 self.activation_quantizers[name] = MixedQuantizer(self.candidates)
                 self.weight_quantizers[name] = MixedQuantizer(self.candidates, weight=True)
+                self.policy_sites.extend((f"{name}.a", f"{name}.w"))
             for suffix in ("q", "k", "v", "p"):
                 self.attention_quantizers[f"layer{index}_{suffix}"] = MixedQuantizer(
                     self.candidates, signed=suffix != "p"
                 )
+                self.policy_sites.append(f"layer{index}_attn_{suffix}.a")
 
     def set_fixed_weight_bits(self, bits):
         if bits is not None and bits not in self.candidates:
@@ -65,11 +69,20 @@ class QATTransformer(nn.Module):
             for name in self.weight_logits
         }
 
-    def _linear(self, name, layer, x, gates, ledger, auxiliary):
-        weight_gates = self.weight_gate(name) if gates is not None else None
-        quantized_x = self.activation_quantizers[name](x, gates)
-        weight = self.weight_quantizers[name].quantize_weight(layer.weight, weight_gates)
-        result = F.linear(quantized_x, weight, layer.bias)
+    @staticmethod
+    def _activation_gate(gates, site):
+        return gates[site] if isinstance(gates, dict) else gates
+
+    def _linear(self, name, layer, x, policy, ledger, auxiliary):
+        gates = self._activation_gate(policy, f"{name}.a")
+        if isinstance(policy, dict):
+            weight_gates = policy[f"{name}.w"]
+            if int(self.fixed_weight_bit.item()) >= 0:
+                weight_gates = self.weight_gate(name).expand(x.shape[0], -1)
+        else:
+            weight_gates = self.weight_gate(name) if gates is not None else None
+        result = mixed_linear(x, layer.weight, layer.bias, gates, weight_gates,
+                              self.activation_quantizers[name], self.weight_quantizers[name])
         if ledger is not None:
             rows = math.prod(x.shape[1:-1])
             macs = x.new_full((x.shape[0],), rows * layer.in_features * layer.out_features)
@@ -85,7 +98,11 @@ class QATTransformer(nn.Module):
     def forward(self, tokens, activation_gates=None, ledger=None, auxiliary=False):
         """Return normalized masked mean embeddings with intact autograd.
 
-        ``activation_gates`` is [batch, candidates], one precision per node text.
+        ``activation_gates`` is a dictionary keyed by ``policy_sites``, each
+        value [batch, candidates]. Every node can independently select A/W
+        precision at every projection and each attention operand. Legacy
+        [batch, candidates] input retains one activation bit width per text and
+        module-level weight policies for checkpoint/test compatibility.
         ``None`` bypasses *both* activation and weight fake quantization.
         ``auxiliary=True`` additionally preserves FP32 in the Uniform8 reference;
         ordinary FP32 baselines should leave ``auxiliary=False``.
@@ -98,11 +115,17 @@ class QATTransformer(nn.Module):
             raise ValueError("input_ids and attention_mask must have the same [batch, length] shape")
         if (mask.sum(dim=-1) == 0).any():
             raise ValueError("each text must contain at least one unmasked token")
-        if activation_gates is not None and activation_gates.shape != (ids.shape[0], len(self.candidates)):
+        expected_shape = (ids.shape[0], len(self.candidates))
+        if isinstance(activation_gates, dict):
+            if set(activation_gates) != set(self.policy_sites):
+                raise ValueError("node policy must provide exactly the Transformer policy_sites")
+            if any(gates.shape != expected_shape for gates in activation_gates.values()):
+                raise ValueError("every Transformer node gate must have shape [batch, candidates]")
+            self.weight_policy_mode = "nodewise_per_operator"
+        elif activation_gates is not None and activation_gates.shape != expected_shape:
             raise ValueError("activation_gates must have shape [batch, candidates]")
         hidden = self.model.embeddings(input_ids=ids)
         batch, length, dim = hidden.shape
-        bits = gate_bits(activation_gates, self.candidates)
         if ledger is not None:
             # Positional addition and an 8-op-per-element LayerNorm proxy.
             ledger.add_fp32("transformer.embedding", 9 * hidden.numel())
@@ -120,14 +143,18 @@ class QATTransformer(nn.Module):
             key = shape(self._linear(f"{prefix}_k", attention.k_lin, hidden, activation_gates, ledger, auxiliary))
             value = shape(self._linear(f"{prefix}_v", attention.v_lin, hidden, activation_gates, ledger, auxiliary))
             query = query / math.sqrt(head_dim)
-            query = self.attention_quantizers[f"{prefix}_q"](query, activation_gates)
-            key = self.attention_quantizers[f"{prefix}_k"](key, activation_gates)
+            q_gates = self._activation_gate(activation_gates, f"{prefix}_attn_q.a")
+            k_gates = self._activation_gate(activation_gates, f"{prefix}_attn_k.a")
+            p_gates = self._activation_gate(activation_gates, f"{prefix}_attn_p.a")
+            v_gates = self._activation_gate(activation_gates, f"{prefix}_attn_v.a")
+            query = self.attention_quantizers[f"{prefix}_q"](query, q_gates)
+            key = self.attention_quantizers[f"{prefix}_k"](key, k_gates)
             scores = torch.matmul(query, key.transpose(-1, -2))
             scores = scores.masked_fill(mask[:, None, None, :] == 0, torch.finfo(scores.dtype).min)
             probability = attention.dropout(scores.softmax(dim=-1))
             # Per-query unsigned scales retain nonzero probability at low bits.
-            probability = self.attention_quantizers[f"{prefix}_p"](probability, activation_gates)
-            value = self.attention_quantizers[f"{prefix}_v"](value, activation_gates)
+            probability = self.attention_quantizers[f"{prefix}_p"](probability, p_gates)
+            value = self.attention_quantizers[f"{prefix}_v"](value, v_gates)
             context = torch.matmul(probability, value)
             context = context.transpose(1, 2).contiguous().view(batch, length, dim)
             attended = self._linear(f"{prefix}_out", attention.out_lin, context, activation_gates, ledger, auxiliary)
@@ -139,10 +166,11 @@ class QATTransformer(nn.Module):
             hidden = block.output_layer_norm(ff + attended)
             if ledger is not None:
                 attention_macs = hidden.new_full((batch,), length * length * dim)
-                for operation in ("qk", "pv"):
+                for operation, first, second in (("qk", q_gates, k_gates), ("pv", p_gates, v_gates)):
                     ledger.add_matmul(
                         f"transformer.{prefix}_{operation}", attention_macs,
-                        bits, bits, quantized=not auxiliary,
+                        gate_bits(first, self.candidates), gate_bits(second, self.candidates),
+                        quantized=not auxiliary,
                     )
                 ledger.add_fp32(f"transformer.{prefix}.query_scale", batch * length * dim)
                 ledger.add_fp32(f"transformer.{prefix}.softmax", 5 * batch * heads * length * length)

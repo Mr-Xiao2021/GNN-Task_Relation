@@ -78,6 +78,26 @@ class MixedQuantizer(nn.Module):
         if gates.ndim == 2 and gates.shape[0] != x.shape[row_axis]:
             raise ValueError("per-row gates do not match the selected tensor axis")
         ratios = 0.05 + 0.95 * self.clip_logits.sigmoid()
+        # Gates are discrete in forward. Frozen/evaluation gates need no
+        # counterfactual candidates, whereas learnable gates need all values
+        # for the straight-through policy derivative.
+        if not gates.requires_grad or not torch.is_grad_enabled():
+            if gates.ndim == 1:
+                selected = int(gates.argmax())
+                return fake_quant(x, self.candidates[selected], axis=reduction_axes,
+                                  signed=self.signed, clip_ratio=ratios[selected])
+            axes = (reduction_axes,) if isinstance(reduction_axes, int) else reduction_axes
+            if row_axis not in tuple(axis % x.ndim for axis in axes):
+                selected = gates.argmax(-1)
+                result = torch.zeros_like(x)
+                for index, bits in enumerate(self.candidates):
+                    rows = (selected == index).nonzero(as_tuple=True)[0]
+                    if rows.numel():
+                        part = fake_quant(x.index_select(row_axis, rows), bits,
+                                          axis=reduction_axes, signed=self.signed,
+                                          clip_ratio=ratios[index])
+                        result = result.index_copy(row_axis, rows, part)
+                return result
         result = torch.zeros_like(x)
         for index, bits in enumerate(self.candidates):
             quantized = fake_quant(
@@ -103,6 +123,44 @@ class MixedQuantizer(nn.Module):
             raise ValueError("weight precision must be shared across rows")
         axes = tuple(axis for axis in range(weight.ndim) if axis != out_axis % weight.ndim)
         return self._combine(weight, gates, reduction_axes=axes, row_axis=out_axis)
+
+
+def mixed_linear(x, weight, bias, activation_gates, weight_gates,
+                 activation_quantizer, weight_quantizer):
+    """Linear with independently selected activation/weight bits for each node.
+
+    ``weight`` retains the usual [output, input] layout and one shared FP32
+    master parameter. Per-node weight gates have shape [nodes, candidates].
+    Training mixes candidate *outputs*, not node-sized copies of the weight
+    tensor; this supplies task gradients for unselected candidate gates too.
+    Frozen gates run only the selected weight views, grouped by node precision.
+    ``x`` may have token or other dimensions between its node and feature axes.
+    """
+    qx = activation_quantizer(x, activation_gates)
+    if weight_gates is None or weight_gates.ndim == 1:
+        qw = weight_quantizer.quantize_weight(weight, weight_gates)
+        return torch.nn.functional.linear(qx, qw, bias)
+    if weight_gates.ndim != 2 or weight_gates.shape != (x.shape[0], len(weight_quantizer.candidates)):
+        raise ValueError("node weight gates must have shape [nodes, candidates]")
+    output = x.new_zeros((*x.shape[:-1], weight.shape[0]))
+    ratios = 0.05 + 0.95 * weight_quantizer.clip_logits.sigmoid()
+    learn_gates = torch.is_grad_enabled() and weight_gates.requires_grad
+    selections = None if learn_gates else weight_gates.argmax(-1)
+    for index, bits in enumerate(weight_quantizer.candidates):
+        if learn_gates:
+            qw = fake_quant(weight, bits, axis=-1, signed=weight_quantizer.signed,
+                            clip_ratio=ratios[index])
+            candidate = torch.nn.functional.linear(qx, qw, None)
+            coefficient = weight_gates[:, index].reshape(-1, *([1] * (candidate.ndim - 1)))
+            output = output + coefficient * candidate
+        else:
+            rows = (selections == index).nonzero(as_tuple=True)[0]
+            if rows.numel():
+                qw = fake_quant(weight, bits, axis=-1, signed=weight_quantizer.signed,
+                                clip_ratio=ratios[index])
+                candidate = torch.nn.functional.linear(qx.index_select(0, rows), qw, None)
+                output = output.index_copy(0, rows, candidate)
+    return output if bias is None else output + bias
 
 
 class CostLedger:

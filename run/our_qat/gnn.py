@@ -3,7 +3,7 @@
 The original layer computes ``mean(relu(x_j + edge)) @ W_r`` for each
 relation, then adds a root projection. This adapter retains that order.
 Aggregation, edge projections, normalization and the class head stay FP32.
-Only original graph nodes participate in activation precision selection.
+Only original graph nodes participate in activation and weight precision selection.
 """
 
 from __future__ import annotations
@@ -12,16 +12,19 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from .core import MixedQuantizer, gate_bits, hard_gates
+from .core import MixedQuantizer, gate_bits, hard_gates, mixed_linear
 
 
 class JointGNN(nn.Module):
     """Wrap an existing ``BinGraphModel`` without changing its parameters.
 
-    ``node_gates`` has shape ``[nodes, layers + 1, candidates]``. The first
-    stage controls the text-feature projection, and the remaining stages
-    control the relation and root projections in each RGCN layer. Gates are
-    ignored for auxiliary nodes, including both activation and weight paths.
+    ``node_gates`` is a dictionary keyed by ``policy_sites``. Every projection,
+    relation matrix and root matrix has independent ``.a`` and ``.w`` gates of
+    shape ``[nodes, candidates]``. Nodes select quantized views of one shared
+    master weight; no independent copy of the trained matrix is stored per node.
+    The legacy tensor ``[nodes, layers + 1, candidates]`` remains accepted for
+    older baselines, with shared per-matrix weight gates. Gates are ignored for
+    auxiliary nodes, including both activation and weight paths.
     A relation's destination also uses FP32 when an auxiliary source sends
     it a message. Passing ``None`` reproduces the original FP32 model.
 
@@ -44,10 +47,12 @@ class JointGNN(nn.Module):
         self.num_layers = len(base.model.conv)
         self.temperature = 1.0
         self.fixed_weight_bits = None
+        self._last_nodewise_policy = False
         sites = ["projection"]
         for layer, conv in enumerate(base.model.conv):
             sites += [f"layer{layer}_relation{relation}" for relation in range(conv.num_relations)]
             sites += [f"layer{layer}_root"]
+        self.policy_sites = [f"{site}.{operand}" for site in sites for operand in ("a", "w")]
         self.weight_logits = nn.ParameterDict()
         self.activation_quantizers = nn.ModuleDict()
         self.weight_quantizers = nn.ModuleDict()
@@ -78,7 +83,10 @@ class JointGNN(nn.Module):
                 site: int(self.fixed_weight_bits if self.fixed_weight_bits is not None
                           else self.candidates[int(logits.detach().argmax())])
                 for site, logits in self.weight_logits.items()
-            },
+            } if not self._last_nodewise_policy or self.fixed_weight_bits is not None else None,
+            "weight_selection": "node-wise quantized views of shared FP32 master matrices"
+                                if self._last_nodewise_policy else "legacy shared per-matrix precision",
+            "nodewise_policy_sites": self.policy_sites,
             "aggregation": "FP32 mean(ReLU(source + edge)); no integer aggregation claim",
             "auxiliary_nodes": "FP32 activation and weight operations",
             "auxiliary_incident_relations": "FP32 destination combination",
@@ -86,7 +94,18 @@ class JointGNN(nn.Module):
             "weight_storage": "FP32 master weights retained for auxiliary operations",
         }
 
-    def _matmul(self, x, weight, gates, eligible, site, ledger):
+    def _site_gates(self, node_gates, site, legacy_stage):
+        if node_gates is None:
+            return None, None
+        if isinstance(node_gates, dict):
+            activation = node_gates[f"{site}.a"]
+            weight = node_gates[f"{site}.w"]
+            if self.fixed_weight_bits is not None:
+                weight = self._weight_gates(site)
+            return activation, weight
+        return node_gates[:, legacy_stage], self._weight_gates(site)
+
+    def _matmul(self, x, weight, gates, eligible, site, ledger, weight_gates=None):
         """Execute only the selected row subsets; weight is [in, out]."""
         nrows, input_dim = x.shape
         output_dim = weight.shape[1]
@@ -96,12 +115,15 @@ class JointGNN(nn.Module):
         result = x.new_zeros((nrows, output_dim))
         if regular_indices.numel():
             selected = gates.index_select(0, regular_indices)
-            qw_gates = self._weight_gates(site)
-            qx = self.activation_quantizers[site](
-                x.index_select(0, regular_indices), selected
+            qw_gates = self._weight_gates(site) if weight_gates is None else weight_gates
+            if qw_gates.ndim == 2:
+                qw_gates = qw_gates.index_select(0, regular_indices)
+            values = mixed_linear(
+                x.index_select(0, regular_indices), weight.T, None,
+                selected, qw_gates, self.activation_quantizers[site],
+                self.weight_quantizers[site],
             )
-            qw = self.weight_quantizers[site].quantize_weight(weight, qw_gates, out_axis=1)
-            result = result.index_copy(0, regular_indices, qx @ qw)
+            result = result.index_copy(0, regular_indices, values)
             if ledger is not None:
                 ledger.add_matmul(
                     f"gnn.{site}.ordinary", input_dim * output_dim,
@@ -154,13 +176,19 @@ class JointGNN(nn.Module):
         ordinary = batch.feat_node_mask.to(device=x.device, dtype=torch.bool)
         if ordinary.shape != (x.shape[0],):
             raise ValueError("feat_node_mask must contain one flag per node")
-        if node_gates is not None and node_gates.shape != (
-            x.shape[0], self.num_layers + 1, len(self.candidates)
-        ):
-            raise ValueError("node_gates must have shape [nodes, GNN layers + 1, candidates]")
+        self._last_nodewise_policy = isinstance(node_gates, dict)
+        if self._last_nodewise_policy:
+            if set(node_gates) != set(self.policy_sites):
+                raise ValueError("node_gates dictionary must contain exactly JointGNN.policy_sites")
+            expected_shape = (x.shape[0], len(self.candidates))
+            if any(gates.shape != expected_shape for gates in node_gates.values()):
+                raise ValueError("each node-wise A/W gate must have shape [nodes, candidates]")
+        elif node_gates is not None and node_gates.shape != (
+                x.shape[0], self.num_layers + 1, len(self.candidates)):
+            raise ValueError("legacy node_gates must have shape [nodes, GNN layers + 1, candidates]")
         projection = self.base.llm_proj
-        gates = None if node_gates is None else node_gates[:, 0]
-        x = self._matmul(x, projection.weight.T, gates, ordinary, "projection", ledger)
+        gates, weight_gates = self._site_gates(node_gates, "projection", 0)
+        x = self._matmul(x, projection.weight.T, gates, ordinary, "projection", ledger, weight_gates)
         if projection.bias is not None:
             x = x + projection.bias
             if ledger is not None:
@@ -176,7 +204,6 @@ class JointGNN(nn.Module):
 
         representations = []
         for layer, conv in enumerate(self.base.model.conv):
-            gates = None if node_gates is None else node_gates[:, layer + 1]
             output = x.new_zeros((x.shape[0], conv.out_channels))
             for relation in range(conv.num_relations):
                 mask = batch.edge_type == relation
@@ -188,8 +215,9 @@ class JointGNN(nn.Module):
                     auxiliary_source = ~ordinary[edge_index[0]]
                     eligible[edge_index[1, auxiliary_source]] = False
                 site = f"layer{layer}_relation{relation}"
+                gates, weight_gates = self._site_gates(node_gates, site, layer + 1)
                 output = output + self._matmul(
-                    aggregated, conv.weight[relation], gates, eligible, site, ledger
+                    aggregated, conv.weight[relation], gates, eligible, site, ledger, weight_gates
                 )
                 if ledger is not None:
                     n, e, d = x.shape[0], edge_index.shape[1], x.shape[1]
@@ -197,9 +225,9 @@ class JointGNN(nn.Module):
                     # then the relation's output accumulation, all FP32.
                     ledger.add_fp32(f"gnn.{site}.message_and_mean", (3 * e + n) * d)
                     ledger.add_fp32(f"gnn.{site}.output_add", output.numel())
-            output = output + self._matmul(
-                x, conv.root, gates, ordinary, f"layer{layer}_root", ledger
-            )
+            site = f"layer{layer}_root"
+            gates, weight_gates = self._site_gates(node_gates, site, layer + 1)
+            output = output + self._matmul(x, conv.root, gates, ordinary, site, ledger, weight_gates)
             output = output + conv.bias
             if ledger is not None:
                 ledger.add_fp32(f"gnn.layer{layer}.root_and_bias_add", 2 * output.numel())

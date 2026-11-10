@@ -23,13 +23,25 @@ def restore_rng(state, device):
 
 
 class JointModel(nn.Module):
-    def __init__(self, transformer, gnn, policy, data, text_batch_size=8, scope="joint", gnn_fixed_bits=None):
+    def __init__(self, transformer, gnn, policy, data, text_batch_size=8, scope="joint", gnn_fixed_bits=None,
+                 precision_layout="legacy"):
         super().__init__()
         self.transformer, self.gnn, self.policy = transformer, gnn, policy
         self.data = data
         self.text_batch_size = text_batch_size
         self.scope = scope
         self.gnn_fixed_bits = gnn_fixed_bits
+        self.precision_layout = precision_layout
+        if precision_layout == "nodewise":
+            self.policy_site_names = (["transformer." + name for name in transformer.policy_sites] +
+                                      ["gnn." + name for name in gnn.policy_sites])
+            if policy.stages != len(self.policy_site_names):
+                raise ValueError("Policy stage count does not match Transformer/GNN operation sites")
+        elif precision_layout == "legacy":
+            self.policy_site_names = ["transformer", "gnn_input"] + [
+                f"gnn_layer_{i}" for i in range(gnn.num_layers)]
+        else:
+            raise ValueError("precision_layout must be legacy or nodewise")
 
     @property
     def device(self):
@@ -45,7 +57,9 @@ class JointModel(nn.Module):
     def encode_chunk(self, ids, auxiliary, ledger=None):
         gates = None
         if not auxiliary and self.scope in ("joint", "frontend"):
-            gates = self.policy(ids)[:, 0]
+            selected = self.policy(ids)
+            gates = ({name: selected[:, i] for i, name in enumerate(self.transformer.policy_sites)}
+                     if self.precision_layout == "nodewise" else selected[:, 0])
         tokens = self.data.token_batch(ids, self.device)
         return self.transformer(tokens, gates, ledger, auxiliary=auxiliary)
 
@@ -73,12 +87,24 @@ class JointModel(nn.Module):
         gates = None
         if self.scope in ("joint", "gnn"):
             ordinary = graph.feat_node_mask.bool()
-            gates = embeddings.new_zeros((len(node_ids), self.policy.stages - 1,
-                                          len(self.policy.candidates)))
-            if self.gnn_fixed_bits is None:
-                gates[ordinary] = self.policy(node_ids[ordinary])[:, 1:]
+            if self.precision_layout == "nodewise":
+                offset = len(self.transformer.policy_sites)
+                selected = self.policy(node_ids[ordinary])[:, offset:]
+                gates = {}
+                for index, name in enumerate(self.gnn.policy_sites):
+                    values = embeddings.new_zeros((len(node_ids), len(self.policy.candidates)))
+                    if self.gnn_fixed_bits is None:
+                        values[ordinary] = selected[:, index]
+                    else:
+                        values[ordinary, self.policy.candidates.index(self.gnn_fixed_bits)] = 1
+                    gates[name] = values
             else:
-                gates[ordinary, :, self.policy.candidates.index(self.gnn_fixed_bits)] = 1
+                gates = embeddings.new_zeros((len(node_ids), self.policy.stages - 1,
+                                              len(self.policy.candidates)))
+                if self.gnn_fixed_bits is None:
+                    gates[ordinary] = self.policy(node_ids[ordinary])[:, 1:]
+                else:
+                    gates[ordinary, :, self.policy.candidates.index(self.gnn_fixed_bits)] = 1
         return self.gnn(graph, gates, ledger).view(-1, 7)
 
     @staticmethod
@@ -136,15 +162,19 @@ class JointModel(nn.Module):
         ids, embeddings, _ = self.encode_ids(all_ids, frontend_cost)
         backend_cost = CostLedger()
         correct, count, loss_sum = 0, 0, 0.0
+        confusion = torch.zeros((7, 7), dtype=torch.long)
         for batch in batches:
             batch = batch.to(self.device)
             logits = self.graph_forward(batch, ids, embeddings, backend_cost)
             correct += int((logits.argmax(-1) == batch.y.flatten()).sum())
+            pairs = batch.y.flatten().long() * 7 + logits.argmax(-1)
+            confusion += torch.bincount(pairs.cpu(), minlength=49).view(7, 7)
             count += len(logits)
             labels = batch.bin_labels[batch.true_nodes_mask].view_as(logits)
             loss_sum += float(F.binary_cross_entropy_with_logits(logits, labels)) * len(logits)
         total_cost = CostLedger().merge(frontend_cost).merge(backend_cost)
         return dict(accuracy=correct / count, loss=loss_sum / count, samples=count,
+                    confusion_matrix=confusion.tolist(),
                     unique_ordinary_texts=int((ids < self.data.num_nodes).sum()),
                     unique_auxiliary_texts=int((ids >= self.data.num_nodes).sum()),
                     cold_encode_once=total_cost.summary(), frontend=frontend_cost.summary(),

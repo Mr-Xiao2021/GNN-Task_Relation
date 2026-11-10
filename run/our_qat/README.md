@@ -1,177 +1,112 @@
-# Transformer–GNN 联合混合精度 QAT：Cora 实验入口
+# Cora_node：节点与算子级 Transformer–GNN 联合 QAT
 
-本目录实现一个可训练、可导出并能统计端到端理论 BitOps 的研究原型。研究假设是：**由最终图任务共同决定前端编码与后端组合的精度，在相同总预算下，比独立分配两端精度取得更好的准确率。** 当前实现和功能测试不证明这一假设，也不证明优于 HEAT；结论需要完整、多种子、预算匹配的实验。
+当前版本按用户要求训练完整 Cora_node，目标 200 epoch。普通节点在每层 Q/K/V、Attention、输出投影、FFN 和 GNN 组合中分别学习激活／权重位宽；两端模型和精度策略联合更新。辅助节点始终使用 FP32，不作为机制贡献。当前没有优于 HEAT 的正式结果，训练完成后的准确率与实际预算决定结论。
 
-## 与已有工作的关系
+## 精度粒度
 
-| 工作 | 已有机制 | 本实验要检验的差异 |
-| --- | --- | --- |
-| [HEAT 第 6.2.1 节](../../heat/heat_zh.md) | 第 291 行明确：量化前端 Transformer，后端 GNN 保持 8-bit；按度数选高低精度节点 | 两端分别分配精度，并由同一任务损失和总计算预算联合更新 |
-| [MEGA](/data1/xxr_data/GNN/paper/quant/mega/mega_zh.md) | 按入度共享可学习特征位宽与缩放因子，权重固定 4-bit，以特征存储容量为约束 | 使用文本描述与拓扑描述进行任务驱动分配，约束前后端合计计算成本 |
-| [ANT](/data1/xxr_data/GNN/paper/quant/ant/ant_zh.md) | 按张量误差选择 int/flint/PoT 等数值类型，并结合微调、混合精度 | 当前实现整数 QAT；尚未实现 ANT 数值类型选择或其硬件 |
+默认候选 `{2,4,8}`，主权重保留一份 FP32 参数。节点选择该主权重的不同量化视图，不为每个节点训练独立模型。
 
-这不是把 MEGA 接到 HEAT 后面即可成立的结论。关键实验是：让同一节点的 Transformer 精度与各 GNN 阶段精度分别变化，验证跨阶段的任务梯度和总预算能否改善准确率—计算量曲线。度数分配只是对照；`degree` 模式不是 HEAT 或 MEGA 的完整复现。已有思考见 [joint_quant.md](../../chat/joint_quant.md)。
-
-## 实际实现的机制
-
-仅支持 `cora_node`、DistilBERT 前端和仓库现有的边特征 RGCN；沿用 Cora 原有划分、邻居采样和分类流程。原图节点使用稳定文本 ID，采样中的重复节点可复用同一次编码。NOI、ClassNode 等辅助节点保留为现有任务适配结构，不参与精度分配，也不作为机制的贡献。
-
-普通节点的描述为：初始预训练输入词嵌入的掩码均值、归一化后的 `log(1 + degree)`，或二者拼接。词嵌入均值是无标签、一次计算后脱离梯度的词汇描述，**不是完整 Transformer 的句向量，也不是预先测得的梯度敏感度**。共享两层 MLP 根据描述输出各阶段的位宽分数；任务敏感性通过最终分类损失对策略网络的梯度形成。
-
-默认候选为 `{2, 4, 8}`。对节点 `i`，策略输出 `b_T(i)`、GNN 输入投影位宽和每层 GNN 组合位宽；前后端不必取相同值。同一节点的前端激活位宽用于各 Transformer 层；每个前端 Linear、后端关系矩阵与根投影另有独立、全节点共享的权重位宽选择。
-
-| 计算位置 | 当前精度与粒度 |
+| 位置 | 每层每节点的精度控制 |
 | --- | --- |
-| 普通节点 Transformer 的 Q/K/V、输出投影与 FFN | 节点级激活位宽；每个 Linear 独立权重位宽；逐 token 激活尺度、逐输出通道权重尺度 |
-| Transformer 的 `QKᵀ` 与 `PV` | 两侧激活均量化；概率采用非负逐行尺度，保留掩码零值 |
-| 普通节点的输入投影、RGCN 关系组合与根投影 | 节点、阶段级激活位宽；矩阵级权重位宽 |
-| 边文本编码与边特征投影、辅助节点文本编码与组合、分类头 | FP32 激活和 FP32 权重操作 |
-| 全部图消息构造与聚合、均值除法、归一化、残差、非线性和累加 | FP32 |
+| Transformer Q/K/V 投影 | 三个矩阵各有独立 A、W 选择，共 6 项 |
+| Attention QK 与 PV | Q、K、P、V 四个操作数独立选择，共 4 项；这些操作数不是可训练权重 |
+| Attention 输出投影 | 独立 A、W，共 2 项 |
+| FFN 两个 Linear | 各有独立 A、W，共 4 项 |
+| GNN 输入投影 | 独立 A、W，共 2 项 |
+| GNN 每层 5 个关系矩阵和根矩阵 | 每个矩阵独立 A、W，共 12 项 |
 
-辅助节点的所有相关算子均使用 FP32。跨普通/辅助节点的边也用 FP32 构造和聚合消息；一个关系包含辅助源节点时，对应接收节点的该关系组合额外绕过激活和权重量化。FP32 运算不会消除普通节点此前已产生的量化误差。
+默认 6 层 Transformer、6 层 RGCN：Transformer 有 96 个控制位置，GNN 有 74 个，共 170 个。`node_policy*.pt` 的 `node_bits` 为 `[2708,170]`，`stages` 给出各列含义，`.a` 表示激活，`.w` 表示权重。
 
-这里的 RGCN 按关系执行 `mean(ReLU(x_source + edge)) @ W_relation`，再加根投影；没有改写成标准 `A(XW)`。当前探索的是**后端组合量化**，整数聚合、混合尺度对齐、节点特征打包与低位内核仍是后续工作。
+共享策略 MLP 输入初始词嵌入的掩码均值和标准化的 `log(1+degree)`；另有 `[节点,位置,候选]` 的独立可学习偏移，使文本／度数相近的节点也能收到不同任务梯度。描述是固定的、无标签的输入，真正送入 GNN 的句向量则由当前 Transformer 在线重算。静态图推理可以导出位宽表，新节点需要重新产生策略。
 
-前向通过硬选择只采用一个候选位宽；反向对位宽选择采用 softmax 的直通梯度，对舍入采用 STE。每个候选还有可学习的裁剪范围。训练目标为：
+前向位宽为离散硬选择；对位宽选择使用 softmax STE，对舍入使用 STE，并学习每个位宽候选的裁剪比例。节点权重策略的梯度通过候选量化权重所产生的输出反传；不会构造 `[节点数,权重矩阵尺寸]` 的完整复制。评估和冻结位宽阶段按选定位宽分组计算。
+
+## 保留的 FP32 部分
+
+- NOI、ClassNode、辅助／边文本编码、辅助节点的激活和权重操作，以及分类头保持 FP32。
+- 来自辅助节点的消息对应的关系组合也绕过量化。
+- 全部消息构造、均值聚合、归一化、残差、非线性和累加保持 FP32。
+- RGCN 沿用 `mean(ReLU(source + edge)) @ W_relation + x @ W_root`，没有改写成另一种 GNN。
+
+当前是组合矩阵乘法的 QAT，没有实现 MEGA 的整数聚合、混合尺度对齐或低位打包。数值格式是整数模拟量化，没有复现 ANT 的 int/flint/PoT 自适应类型选择。对 HEAT 的关键扩展假设是：最终任务和统一预算能联合决定前后端、各节点和算子的精度；这仍需要比较实验支持。
+
+## 完整训练协议
+
+- 原有 Cora 划分：140 个训练目标、500 个验证目标、2068 个测试目标；训练每轮检查所有 140 个目标都被访问一次。
+- 从完整原图采样 2-hop 子图，沿用原采样器，每跳整个 frontier 最多 100 个节点。既有采样器未显式禁用重复抽样，保持与旧流程一致。
+- 文本上限 500 token；6 层、768 维 RGCN；默认图 batch 8、文本微批 8、评估图 batch 16。
+- Transformer 从本地 `multi-qa-distilbert-cos-v1` 加载，GNN 从现有 FP32 检查点初始化。两端权重均继续训练。
+- 总共 200 epoch，无提前停止。前 5 轮固定最高候选位宽做 QAT 适应，第 6 轮开始学习位宽，预算权重在 20 轮中逐渐增至 5。
+- 学习率：Transformer `1e-6`，GNN `1e-5`，策略 `1e-3`，裁剪参数 `1e-4`；固定学习率；梯度范数上限 1。
+- 默认冻结 GNN BatchNorm 的运行统计，仿射参数继续训练，避免小图批次破坏原检查点统计。
+- 训练开始前，在完整验证集计算 FP32 和统一 A8W8 对照；每 5 轮和第 200 轮完整验证。测试标签仅在训练结束后使用。
+- 最终同时报告第 200 轮模型与按验证准确率选出的最佳模型。初始 8-bit 模型可以成为 epoch 0 最佳模型，因此结果会明确标出 `best_epoch`，不会把初始模型当作训练改善。
+
+损失为
 
 \[
-\mathcal L=\mathcal L_{\mathrm{task}}+
-\lambda\left[\max\left(0,\frac{C}{C_{\mathrm{FP32}}}-\rho\right)\right]^2.
+L=L_{\mathrm{BCE}}+\lambda(e)\left[\max\left(0,C/C_{\mathrm{FP32}}-0.08\right)\right]^2.
 \]
 
-`L_task` 沿用原任务的类别节点二元交叉熵；`ρ=--target-ratio`，默认 0.25，`λ=--budget-weight`，默认 1。Transformer、GNN、精度策略与裁剪参数均可从最终任务得到梯度。预算项惩罚归一化成本超出目标的绝对差。预算是软惩罚，不保证达到目标；辅助 FP32 操作等还会形成不可消除的成本下界，尤其是普通节点较少的调试负载。模型按验证准确率选择，必须同时检查最终实际成本。
+预算是软约束，目标并不保证达到。每批文本按 ID 去重，GNN 的损失梯度在同一步中通过文本重算传回 Transformer，同时补回前端成本梯度；恢复 dropout RNG 保证与直接反传的一阶梯度一致。`--direct-backward` 可保留完整文本计算图进行对照，但会增加显存需求。
 
-默认学习率分别为 Transformer `1e-5`、GNN `1e-4`、位宽策略 `1e-3`、裁剪参数 `1e-3`。初始策略偏向最高位宽。实际小样本验证中，策略学习率 `1e-2` 在四步后使全部节点的前端激活转为 2-bit，因此已降低默认值；这只减少过快切换，不保证长时间训练不会出现精度塌缩。可用 `--candidate-bits 4 6 8` 先探索较保守的范围。
+## 后台执行与恢复
 
-默认在同一优化步内先编码、取得 GNN 对句向量的梯度，再逐文本微批重算 Transformer。重算恢复 dropout 随机状态，并补回前端预算项梯度；它与保留完整计算图的一阶链式求导等价，不使用陈旧离线特征训练。`--direct-backward` 可切换为保留全部文本激活的方式，显存需求更高。
-
-## 理论计算量口径
-
-`core.py` 的每个 MAC 计为 `b_activation × b_weight + 32`，其中 32 表示保留的 FP32 累加代理成本。注意力的两个矩阵乘法按 `b_activation² + 32` 计费。单独的 FP32 标量操作按每次 32 计费，非线性操作数量是明示的近似。
-
-FP32 参考和 Uniform8 参考使用相同操作数量；Uniform8 也保留辅助节点、聚合等必需的 FP32 路径。实际执行的 padding 计入成本。报告 `fp32_reduction` 与 `uniform8_reduction`，其含义是对应参考成本除以当前成本。
-
-- `cold_encode_once`：在固定采样的整个评估划分中，每个被引用的文本编码一次，再执行全部采样图。
-- `frontend`：上述文本编码成本；包括被引用的辅助文本。
-- `cached_gnn`：已有编码缓存时的全部图推理成本，包含重复出现节点的图计算。
-- 训练预算：每个训练小批内文本编码一次的代理成本，与全划分去重后的冷启动成本不同；应报告两者实际值。
-
-词汇描述和静态节点策略在部署准备阶段计算；`policy_preparation` 单列策略 MLP 的操作数。描述构造、查表、打包、量化尺度元数据、量化器本身开销、访存和调度不计入推理 BitOps；不能据此宣称这些开销为零。
-
-当前运行的是 FP32 张量上的模拟量化，没有整数内核或真实加速测量；上述比例不是 FLOPs、延迟或能耗加速比。辅助路径仍需完整 FP32 权重，训练还保留 FP32 主权重，因此不宣称模型已获得相同比例的存储压缩。导出策略面向固定 Cora 图，新节点需要重新生成描述及精度配置。
-
-## 运行方式
-
-从仓库根目录执行。模型与 tokenizer 只读取本地缓存，不自动下载。默认前端为 `sentence-transformers/multi-qa-distilbert-cos-v1`，缓存目录是 `cache_data/model`；默认 GNN 从 `outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt` 初始化。`--init-gnn none` 可从随机 GNN 开始，比较时所有方案必须采用同一初始化。
+仓库根目录下，正式启动器先运行真实形状预检：500 token、每跳 100 节点、8 个训练目标、2 epoch，覆盖固定 8-bit 预热和可学习节点 A/W 的反传。预检成功后自动进入完整 200 epoch，正式命令显式使用 `--train-limit 0 --eval-limit 0`，不会沿用调试限制。
 
 ```bash
-QAT_PY=/data1/xxr_data/new_conda/ofa/bin/python
-export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
-export TRITON_CACHE_DIR=/tmp/our-qat-triton TOKENIZERS_PARALLELISM=false
+tmux new-session -d -s our-qat-cora-200e-20261110 \
+  -c /data1/xxr_data/GNN/GNN-Task_Relation \
+  '/data1/xxr_data/new_conda/ofa/bin/python -B -u run/our_qat/launch_cora_200.py --gpu 0 --output outputs/our_qat_cora_nodewise_200e_20261110'
 ```
 
-完整联合实验默认使用 20 轮、500 token、2 跳采样、每跳最多 100 个邻居、6 层 GNN、768 维隐藏表示。每个命令必须使用新的输出目录，已有目录不会被覆盖。
+启动器保存源文件副本、SHA256、完整命令、进程号、预检与正式训练独立日志。训练每步更新 `train/progress.json`，每轮原子更新 `train/last.pt`，包含优化器、随机状态、当前精度阶段。最佳模型存为不可变版本，`best.pt` 为原子更新的链接。
 
 ```bash
-"$QAT_PY" -u run/our_qat/experiment.py \
-  --output outputs/our_qat/cora_joint_s1 --device cuda:0 \
-  --scope joint --allocation learned --policy-features both --seed 1 \
-  --epochs 20 --max-length 500 --max-nodes-per-hop 100 \
-  --batch-size 2 --eval-batch-size 16 --text-batch-size 8 \
-  --target-ratio 0.25 --budget-weight 1.0
+cat outputs/our_qat_cora_nodewise_200e_20261110/runner.json
+cat outputs/our_qat_cora_nodewise_200e_20261110/train/progress.json
+tail -n 10 outputs/our_qat_cora_nodewise_200e_20261110/train.log
+tmux attach -t our-qat-cora-200e-20261110
 ```
 
-快速验证命令只检查训练、评估与导出流程；缩短文本、采样和样本数后的准确率不能作为正式结论。没有可用 GPU 时可改为 `--device cpu`。
+若任务意外中断，先确认原进程已退出；从最后完成的 epoch 恢复，目标仍是总计 200 epoch。启动器会核对源代码；训练器还核对全部关键配置、原图拓扑与划分。
 
 ```bash
-"$QAT_PY" -u run/our_qat/experiment.py \
-  --output outputs/our_qat/cora_smoke --device cuda:0 \
-  --epochs 1 --train-limit 2 --eval-limit 4 \
-  --batch-size 1 --eval-batch-size 2 --text-batch-size 4 \
-  --max-length 64 --max-nodes-per-hop 3
+/data1/xxr_data/new_conda/ofa/bin/python -B -u run/our_qat/launch_cora_200.py \
+  --gpu 0 --output outputs/our_qat_cora_nodewise_200e_20261110 --resume-run
 ```
 
-## 对照与消融
+也可直接用 `experiment.py --output 新目录 --device cuda:0 --epochs 200` 启动完整训练。`--precision-layout legacy` 保留第一版的粗粒度接口，旧检查点重载需明确指定；本轮正式实验使用 `nodewise`。
 
-`--scope` 只控制量化范围，各模式仍可训练前后端权重：`joint` 两端量化，`frontend` 仅前端量化，`gnn` 仅后端组合量化，`fp32` 全部绕过量化。因此 `frontend` 的 GNN 为 FP32，并不等于 HEAT 的固定 GNN 8-bit 设置。
+## 输出与理论成本
 
-`--allocation learned` 学习激活和权重精度；`uniform` 固定为 `--fixed-bits`；`degree` 与 `random` 在每个启用阶段将 `--high-fraction` 比例节点设为最高候选位宽、其余设为最低候选位宽，并将权重固定为 `--fixed-bits`。后两者具有相同节点位宽直方图，但文本长度和节点使用次数不同，实际 BitOps 不一定相同。
-
-`--gnn-fixed-bits 8` 可在 `joint` 范围中固定普通节点后端 A8W8，让前端继续学习或按度数分配。这提供“前端混合精度、后端固定 8-bit”的直接对照；辅助路径仍按相同规则保留 FP32。该对照未实现 HEAT 的逐节点权重位宽、SH 搜索或 ANT 数值类型，不能标为完整 HEAT 复现。
-
-下面给出最小矩阵；其余参数沿用完整实验的默认值。它们用于生成比较点，不表示这些点已经具有相同计算预算。
-
-```bash
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/fp32_s1 --scope fp32 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/u8_s1 --scope joint --allocation uniform --fixed-bits 8 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/u4_s1 --scope joint --allocation uniform --fixed-bits 4 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/degree_s1 --scope joint --allocation degree --high-fraction 0.1 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/random_s1 --scope joint --allocation random --high-fraction 0.1 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/frontend_s1 --scope frontend --allocation learned --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/gnn_s1 --scope gnn --allocation learned --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/semantic_s1 --scope joint --policy-features semantic --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/topology_s1 --scope joint --policy-features topology --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/frontend_g8_s1 --scope joint --gnn-fixed-bits 8 --seed 1
-"$QAT_PY" -u run/our_qat/experiment.py --output outputs/our_qat/degree_g8_s1 --scope joint --allocation degree --gnn-fixed-bits 8 --seed 1
-```
-
-正式比较需固定模型初始化、文本长度、采样规模、批大小、候选范围与种子集合，使用相同评估负载。通过扫描 `--target-ratio`、`--budget-weight` 和基线位宽/高精度比例，比较**相同实际总 BitOps** 下的准确率，再报告多个种子的均值与波动。语义、拓扑、二者联合的对照用于检验描述信息价值；前端、后端与联合范围的对照用于检验跨阶段收益。测试标签只在验证选择后的最终评估中使用。
-
-可从目标比例 `{0.2, 0.3}`、惩罚系数 `{1, 5, 10}` 探索联合方案的预算曲线；这些是待验证的搜索点，不是已证明可达到的配置。例如：
-
-```bash
-for QAT_TARGET in 0.2 0.3; do
-  for QAT_WEIGHT in 1 5 10; do
-    "$QAT_PY" -u run/our_qat/experiment.py --scope joint --seed 1 \
-      --target-ratio "$QAT_TARGET" --budget-weight "$QAT_WEIGHT" \
-      --output "outputs/our_qat/joint_r${QAT_TARGET}_w${QAT_WEIGHT}_s1"
-  done
-done
-```
-
-## 检查点、导出与验证
-
-训练产生 `best.pt` 和 `last.pt`；前者按验证准确率选择，后者额外保存优化器及随机状态。当前 `--checkpoint` 是重载评估入口，必须设置 `--epochs 0`，尚不支持续训。它会严格核对量化范围、分配方式、描述类型、候选与固定位宽、高精度比例、模型名称、GNN 层数/维度、文本长度、采样参数、种子及文本微批大小。
-
-```bash
-"$QAT_PY" -u run/our_qat/experiment.py \
-  --output outputs/our_qat/cora_joint_s1_reload --device cuda:0 \
-  --checkpoint outputs/our_qat/cora_joint_s1/best.pt --epochs 0 \
-  --scope joint --allocation learned --policy-features both --seed 1 \
-  --max-length 500 --max-nodes-per-hop 100 --text-batch-size 8
-```
-
-重载快速验证检查点时，需改为其对应的 `--max-length 64 --max-nodes-per-hop 3 --text-batch-size 4`；若要比较同一验证结果，还需保留相同 `--eval-limit` 与评估批大小。
-
-| 输出 | 用途 |
+| 文件 | 内容 |
 | --- | --- |
-| `config.json` | 参数、初始化/重载文件哈希、调试标记与实现口径 |
-| `steps.jsonl`、`history.jsonl` | 任务损失、预算惩罚、梯度范数、训练/验证成本与准确率 |
-| `metrics.json` | 最佳轮次、验证/测试准确率、冷启动与缓存成本、按算子和阶段分解 |
-| `node_policy.pt` | 原图节点 ID 对应的各阶段离散位宽，未启用阶段标为 32 |
-| `policy.json` | 实际启用的权重位宽、节点位宽直方图、辅助 FP32 约定 |
+| `train/baselines.json` | 完整验证集的初始 FP32、统一 8-bit 对照 |
+| `train/progress.json` | 当前阶段／轮次／批次、每轮已覆盖训练目标数、耗时与估计剩余时间 |
+| `train/steps.jsonl`、`history.jsonl` | 实际任务损失、预算项、梯度范数、精度阶段、验证准确率和成本 |
+| `train/last.pt`、`best.pt` | 完成轮次的恢复检查点、验证最优检查点 |
+| `train/policies/` | 每次验证的全图各位置节点位宽表与直方图 |
+| `train/node_policy_last.pt`、`policy_last.json` | 第 200 轮的实际节点 A/W 选择 |
+| `train/last_metrics.json`、`metrics.json` | 最后一轮与验证最优模型的完整验证／测试结果 |
 
-`node_policy.pt` 是策略表，不能替代包含模型权重、裁剪参数和策略状态的检查点。没有压缩打包的部署权重文件。
+MAC 代理成本为 `bA*bW + 32`，注意力分别按 `bQ*bK + 32` 和 `bP*bV + 32`；保留的 FP32 标量操作另计。使用 FP64 累计理论成本，前向张量仍是 FP32 fake quant。
 
-20 项离线 CPU 测试已通过，覆盖小型 DistilBERT 的 FP32 等价性、padding、任务与位宽梯度、辅助节点保护、真实操作加权成本、固定后端 A8W8 对照，以及包含 dropout、预算项和一次优化器更新的重算等价性。测试命令：
+`cold_encode_once` 在整个评估划分内把每个被引用文本编码一次，再计入所有采样图计算；`cached_gnn` 只统计已有文本缓存时的图推理。训练预算是每个训练批次去重的成本代理，与全评估划分去重口径不同，不能混为同一个预算。
+
+辅助 FP32 路径在 FP32／Uniform8 参考中保持相同。非线性计数是近似，量化器、查表、打包、元数据和访存不包含在 BitOps 中；结果不是延迟或能耗加速比。保留完整 FP32 主权重，也不宣称获得相同倍数的权重存储压缩。
+
+## 验证与历史结果
+
+已有测试覆盖 FP32 等价、辅助保护、不同节点与算子的 A/W 精度、每个精度位置的任务梯度、逐操作成本、直接反传／重算梯度等价、预热、BN 冻结、检查点和中断恢复。
 
 ```bash
-OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$QAT_PY" -m unittest discover \
-  -s tests/quant -p 'test_joint_*.py' -v
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TRITON_CACHE_DIR=/tmp/our-qat-triton \
+  /data1/xxr_data/new_conda/ofa/bin/python -B -m unittest discover -s tests/quant -p 'test_joint_*.py' -v
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TRITON_CACHE_DIR=/tmp/our-qat-triton \
+  /data1/xxr_data/new_conda/ofa/bin/python -B -m unittest discover -s tests/quant -p 'test_nodewise_*.py' -v
 ```
 
-入口为 [experiment.py](experiment.py)，数据映射为 [cora_data.py](cora_data.py)，联合求导为 [model.py](model.py)，策略为 [policy.py](policy.py)，量化与成本为 [core.py](core.py)，两端算子适配分别为 [transformer.py](transformer.py) 和 [gnn.py](gnn.py)。
+第一版只训练了 8 个目标、测试 16 个目标，且缩短文本与子图；其 18.75% 结果只是 3/16，不代表完整 Cora。较高策略学习率曾使前端整体转到 2-bit；较低学习率仍未在四步训练内改善准确率。这些记录位于 `outputs/our_qat_cora_smoke*`，不属于本轮 200 epoch 的结果，也不能用来证明优于 HEAT。
 
-## 2026-11-10 功能验证记录
-
-已使用真实 Cora 文本、本地预训练 DistilBERT 和现有 FP32 GNN 检查点运行联合训练。负载刻意缩小为 8 个训练目标、验证/测试各 16 个目标、1 epoch（4 次更新）、128 token、每跳最多 5 个邻居；这些结果仅验证训练和成本统计流程。
-
-| 验证 | 策略学习率 | 验证/测试准确率 | 测试冷启动 FP32 理论缩减比 | 解释 |
-| --- | ---: | ---: | ---: | --- |
-| [GPU 初步验证](../../outputs/our_qat_cora_smoke_v2_20261110/metrics.json) | 0.01 | 18.75% / 18.75% | 8.2579× | 所有普通节点的前端激活转为 2-bit；不能把高缩减比当作成功 |
-| [调低学习率后的 CPU 验证](../../outputs/our_qat_cora_smoke_stable_20261110/metrics.json) | 0.001 | 37.50% / 18.75% | 约 6.1334× | 短训练内基本保持 8-bit；相对 Uniform8 没有额外计算收益 |
-
-第一组已在 CPU 重载同一 GPU 检查点，验证/测试准确率和逐算子成本均一致，见 [重载记录](../../outputs/our_qat_cora_smoke_v2_reload_20261110/metrics.json)。第二组也进行了 [重载验证](../../outputs/our_qat_cora_smoke_stable_reload_20261110/metrics.json)；最终成本累加已改用 FP64，避免大模型操作计数的 FP32 舍入误差。所有保存的模型张量有限，真实 GNN 权重发生更新；Transformer、策略与裁剪参数的梯度由前述等价性测试覆盖。
-
-**目前没有精度提升或优于 HEAT 的证据。** 下一轮正式实验需要使用完整划分、统一 token/采样设置、多个种子，并在相同实际端到端预算下比较。以上 16 样本结果不能与旧实验全测试集或论文准确率比较，也不能代表完整 Cora 的计算缩减比。
+代码入口：[训练与恢复](experiment.py)、[后台启动器](launch_cora_200.py)、[精度策略](policy.py)、[联合反传](model.py)、[量化与成本](core.py)、[Transformer](transformer.py)、[GNN](gnn.py)、[数据构造](cora_data.py)。

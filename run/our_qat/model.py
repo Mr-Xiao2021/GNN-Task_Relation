@@ -32,6 +32,9 @@ class JointModel(nn.Module):
         self.scope = scope
         self.gnn_fixed_bits = gnn_fixed_bits
         self.precision_layout = precision_layout
+        self.degree_shared_gnn = hasattr(gnn, "node_to_group")
+        if self.degree_shared_gnn and precision_layout != "nodewise":
+            raise ValueError("MEGA degree sharing requires nodewise Transformer precision layout")
         if precision_layout == "nodewise":
             self.policy_site_names = (["transformer." + name for name in transformer.policy_sites] +
                                       ["gnn." + name for name in gnn.policy_sites])
@@ -85,9 +88,14 @@ class JointModel(nn.Module):
         graph.x = embeddings[lookup[node_ids]]
         graph.edge_attr = embeddings[lookup[edge_ids]]
         gates = None
-        if self.scope in ("joint", "gnn"):
+        if self.scope in ("joint", "gnn") or getattr(self.gnn, "calibrating", False):
             ordinary = graph.feat_node_mask.bool()
-            if self.precision_layout == "nodewise":
+            if self.degree_shared_gnn:
+                # Original node IDs retain their original-graph degree group
+                # across all sampled subgraphs. Auxiliary IDs never index it.
+                gates = torch.full_like(node_ids, -1)
+                gates[ordinary] = self.gnn.node_to_group[node_ids[ordinary]]
+            elif self.precision_layout == "nodewise":
                 offset = len(self.transformer.policy_sites)
                 selected = self.policy(node_ids[ordinary])[:, offset:]
                 gates = {}

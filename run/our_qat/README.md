@@ -1,8 +1,26 @@
-# Cora_node：节点与算子级 Transformer–GNN 联合 QAT
+# Cora_node：Transformer 节点量化与 MEGA 度分组 GNN 联合 QAT
 
-当前版本按用户要求训练完整 Cora_node，目标 200 epoch。普通节点在每层 Q/K/V、Attention、输出投影、FFN 和 GNN 组合中分别学习激活／权重位宽；两端模型和精度策略联合更新。辅助节点始终使用 FP32，不作为机制贡献。当前没有优于 HEAT 的正式结果，训练完成后的准确率与实际预算决定结论。
+当前版本按用户要求训练完整 Cora_node，目标 200 epoch。Transformer 保留每个普通节点、每层 Q/K/V、Attention、FFN 的独立精度策略；新增 `--gnn-quantization mega_degree`，使 GNN 与 MEGA 的度分组参数共享规则对齐。两端模型权重和量化参数联合更新。辅助节点始终使用 FP32，不作为机制贡献。当前没有优于 HEAT 的正式结果。
 
-## 精度粒度
+## MEGA 度分组后端
+
+同一层、原图入度相同的普通节点严格共享一对可学习参数 `(scale, bit)`，不同层分别学习。入度使用 `CoraData.degree` 的完整原图统计；采样子图和提示边不改变分组。输入投影单独一张表，每个 RGCN 层的各关系矩阵和根矩阵共用该层的表。缩放因子是组级标量参数，正常前向不会根据单个节点的 absmax 重估。
+
+按照 MEGA，特征位宽是范围 `[2,8]` 的连续训练参数，前向四舍五入为整数，不限于 `{2,4,8}`。权重固定为 4 bit，每个输出通道独立学习缩放因子；各节点使用同一份主权重。此模式取消 GNN 的独立节点 A/W logits，Transformer 仍使用 `{2,4,8}` 节点／算子选择。导出的 Transformer 位宽表为 `[2708,96]`，GNN 位宽表为 `[2708,7]`（投影加六层），同度节点在每列的值严格相同。
+
+尺度通过训练开始前的 FP32 验证工作负载做一次无标签范围校准，此后作为参数学习，不在训练前向或文本重算中更新观察统计。没有观测到的度组以该层最大观测范围初始化，导出文件明确标记覆盖情况。前五轮 GNN 使用 A8/W4 适应，第六轮释放特征位宽；两端主权重与缩放因子在预热期间也训练。初始统一 A8/W8 对照临时覆盖位宽并调整量化步长以保持范围，独立评估实际 A8/W4 初始模型用于最佳模型选择。
+
+对齐范围是 MEGA 第 IV 节的度分组、可学习 scale/bit、固定 W4 和通道缩放。RGCN 继续执行 `mean(ReLU(source + edge)) @ W_relation`，其聚合保留 FP32；没有实现 MEGA 的 `B=XW` 通道再量化和整数聚合。训练继续采用端到端 BitOps 预算，而非原文的特征存储容量损失。因此这是面向本任务的 MEGA 机制适配，不是完整 MEGA 复现。
+
+```bash
+tmux new-session -d -s our-qat-cora-mega-200e-20261110 \
+  -c /data1/xxr_data/GNN/GNN-Task_Relation \
+  '/data1/xxr_data/new_conda/ofa/bin/python -B -u run/our_qat/launch_cora_200.py --gpu 0 --gnn-quantization mega_degree --output outputs/our_qat_cora_mega_degree_200e_20261110'
+```
+
+新机制使用独立输出目录，从相同初始模型重新训练，不能混用旧的节点独立 GNN 检查点。默认 `--gnn-quantization nodewise` 保留之前的机制，便于对照与检查历史结果。
+
+## 原节点独立模式的精度粒度
 
 默认候选 `{2,4,8}`，主权重保留一份 FP32 参数。节点选择该主权重的不同量化视图，不为每个节点训练独立模型。
 
@@ -15,7 +33,7 @@
 | GNN 输入投影 | 独立 A、W，共 2 项 |
 | GNN 每层 5 个关系矩阵和根矩阵 | 每个矩阵独立 A、W，共 12 项 |
 
-默认 6 层 Transformer、6 层 RGCN：Transformer 有 96 个控制位置，GNN 有 74 个，共 170 个。`node_policy*.pt` 的 `node_bits` 为 `[2708,170]`，`stages` 给出各列含义，`.a` 表示激活，`.w` 表示权重。
+在 `--gnn-quantization nodewise` 模式下，默认 6 层 Transformer、6 层 RGCN：Transformer 有 96 个控制位置，GNN 有 74 个，共 170 个。`node_policy*.pt` 的 `node_bits` 为 `[2708,170]`，`stages` 给出各列含义，`.a` 表示激活，`.w` 表示权重。下面的独立节点 GNN 位宽说明仅适用于这个旧模式。
 
 共享策略 MLP 输入初始词嵌入的掩码均值和标准化的 `log(1+degree)`；另有 `[节点,位置,候选]` 的独立可学习偏移，使文本／度数相近的节点也能收到不同任务梯度。描述是固定的、无标签的输入，真正送入 GNN 的句向量则由当前 Transformer 在线重算。静态图推理可以导出位宽表，新节点需要重新产生策略。
 
@@ -41,6 +59,8 @@
 - 默认冻结 GNN BatchNorm 的运行统计，仿射参数继续训练，避免小图批次破坏原检查点统计。
 - 训练开始前，在完整验证集计算 FP32 和统一 A8W8 对照；每 5 轮和第 200 轮完整验证。测试标签仅在训练结束后使用。
 - 最终同时报告第 200 轮模型与按验证准确率选出的最佳模型。初始 8-bit 模型可以成为 epoch 0 最佳模型，因此结果会明确标出 `best_epoch`，不会把初始模型当作训练改善。
+
+MEGA 模式按上文使用 A8/W4 预热和组级 scale/bit；其初始模型单独验证，其余数据、训练轮数、评估与端到端预算协议一致。
 
 损失为
 
@@ -105,8 +125,10 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TRITON_CACHE_DIR=/tmp/our-qat-triton \
   /data1/xxr_data/new_conda/ofa/bin/python -B -m unittest discover -s tests/quant -p 'test_joint_*.py' -v
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TRITON_CACHE_DIR=/tmp/our-qat-triton \
   /data1/xxr_data/new_conda/ofa/bin/python -B -m unittest discover -s tests/quant -p 'test_nodewise_*.py' -v
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TRITON_CACHE_DIR=/tmp/our-qat-triton \
+  /data1/xxr_data/new_conda/ofa/bin/python -B -m unittest discover -s tests/quant -p 'test_mega_*.py' -v
 ```
 
 第一版只训练了 8 个目标、测试 16 个目标，且缩短文本与子图；其 18.75% 结果只是 3/16，不代表完整 Cora。较高策略学习率曾使前端整体转到 2-bit；较低学习率仍未在四步训练内改善准确率。这些记录位于 `outputs/our_qat_cora_smoke*`，不属于本轮 200 epoch 的结果，也不能用来证明优于 HEAT。
 
-代码入口：[训练与恢复](experiment.py)、[后台启动器](launch_cora_200.py)、[精度策略](policy.py)、[联合反传](model.py)、[量化与成本](core.py)、[Transformer](transformer.py)、[GNN](gnn.py)、[数据构造](cora_data.py)。
+代码入口：[训练与恢复](experiment.py)、[后台启动器](launch_cora_200.py)、[精度策略](policy.py)、[联合反传](model.py)、[量化与成本](core.py)、[Transformer](transformer.py)、[原 GNN](gnn.py)、[MEGA 度分组量化器](mega.py)、[MEGA RGCN 适配](mega_gnn.py)、[数据构造](cora_data.py)。

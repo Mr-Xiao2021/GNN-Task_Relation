@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--gpu", type=int, default=0)
+    parser.add_argument("--gnn-quantization", choices=("nodewise", "mega_degree"), default="nodewise")
     parser.add_argument("--resume-run", action="store_true")
     args = parser.parse_args()
     output = args.output.resolve()
@@ -43,15 +44,18 @@ def main():
         saved = json.loads(provenance.read_text())
         if saved["sha256"] != hashes:
             raise RuntimeError("Source files changed since launch; review before resuming this run")
+        if saved.get("gnn_quantization", "nodewise") != args.gnn_quantization:
+            raise RuntimeError("GNN quantization mode changed since launch")
     else:
         snapshot = output / "source"
         snapshot.mkdir()
         for path in sources:
             shutil.copy2(path, snapshot / path.name)
-        write_json(provenance, dict(sha256=hashes, created_at=now(),
+        write_json(provenance, dict(sha256=hashes, created_at=now(), gnn_quantization=args.gnn_quantization,
                                    git_head=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
     common = [sys.executable, "-B", "-u", "run/our_qat/experiment.py", "--device", "cuda:0",
               "--precision-layout", "nodewise", "--scope", "joint", "--allocation", "learned",
+              "--gnn-quantization", args.gnn_quantization,
               "--candidate-bits", "2", "4", "8", "--max-length", "500", "--hop", "2",
               "--max-nodes-per-hop", "100", "--num-layers", "6", "--emb-dim", "768",
               "--batch-size", "8", "--text-batch-size", "8", "--eval-batch-size", "16",
@@ -62,7 +66,8 @@ def main():
                           "--budget-ramp-epochs", "1", "--val-interval", "1", "--train-limit", "8", "--eval-limit", "16"]
     training = common + ["--output", str(output / "train"), "--epochs", "200", "--warmup-epochs", "5",
                          "--budget-ramp-epochs", "20", "--val-interval", "5", "--train-limit", "0", "--eval-limit", "0"]
-    write_json(output / "commands.json", dict(preflight=preflight, training=training, gpu=args.gpu))
+    write_json(output / "commands.json", dict(preflight=preflight, training=training, gpu=args.gpu,
+                                             gnn_quantization=args.gnn_quantization))
 
     def run(phase, command):
         write_json(output / "runner.json", dict(status="running", phase=phase, started_at=now(), pid=os.getpid()))

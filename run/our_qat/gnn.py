@@ -169,6 +169,19 @@ class JointGNN(nn.Module):
                     ledger.add_fp32(f"gnn.class_head.activation{index}", size)
         return self.base.mlp(x)
 
+    def _validate_policy(self, node_gates, nrows):
+        """Validate the policy representation independently of graph execution."""
+        self._last_nodewise_policy = isinstance(node_gates, dict)
+        if self._last_nodewise_policy:
+            if set(node_gates) != set(self.policy_sites):
+                raise ValueError("node_gates dictionary must contain exactly JointGNN.policy_sites")
+            expected_shape = (nrows, len(self.candidates))
+            if any(gates.shape != expected_shape for gates in node_gates.values()):
+                raise ValueError("each node-wise A/W gate must have shape [nodes, candidates]")
+        elif node_gates is not None and node_gates.shape != (
+                nrows, self.num_layers + 1, len(self.candidates)):
+            raise ValueError("legacy node_gates must have shape [nodes, GNN layers + 1, candidates]")
+
     def forward(self, batch, node_gates=None, ledger=None):
         x, edges = batch.x, batch.edge_attr
         if x.dtype != torch.float32 or edges.dtype != torch.float32:
@@ -176,16 +189,7 @@ class JointGNN(nn.Module):
         ordinary = batch.feat_node_mask.to(device=x.device, dtype=torch.bool)
         if ordinary.shape != (x.shape[0],):
             raise ValueError("feat_node_mask must contain one flag per node")
-        self._last_nodewise_policy = isinstance(node_gates, dict)
-        if self._last_nodewise_policy:
-            if set(node_gates) != set(self.policy_sites):
-                raise ValueError("node_gates dictionary must contain exactly JointGNN.policy_sites")
-            expected_shape = (x.shape[0], len(self.candidates))
-            if any(gates.shape != expected_shape for gates in node_gates.values()):
-                raise ValueError("each node-wise A/W gate must have shape [nodes, candidates]")
-        elif node_gates is not None and node_gates.shape != (
-                x.shape[0], self.num_layers + 1, len(self.candidates)):
-            raise ValueError("legacy node_gates must have shape [nodes, GNN layers + 1, candidates]")
+        self._validate_policy(node_gates, x.shape[0])
         projection = self.base.llm_proj
         gates, weight_gates = self._site_gates(node_gates, "projection", 0)
         x = self._matmul(x, projection.weight.T, gates, ordinary, "projection", ledger, weight_gates)

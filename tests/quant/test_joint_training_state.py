@@ -14,6 +14,7 @@ from torch import nn
 from run.our_qat.experiment import (
     capture_rng, check_config, configure_precision, evaluate_preserving_rng,
     export_policy, freeze_running_statistics, parse_args, point_best,
+    initial_references, make_optimizer, precision_state,
     restore_precision, restore_rng, save_checkpoint,
 )
 
@@ -77,6 +78,7 @@ class TrainingStateTests(unittest.TestCase):
         self.assertEqual((args.epochs, args.train_limit, args.eval_limit), (200, 0, 0))
         self.assertEqual((args.max_length, args.max_nodes_per_hop), (500, 100))
         self.assertEqual(args.precision_layout, "nodewise")
+        self.assertEqual(args.gnn_quantization, "nodewise")
         self.assertTrue(args.freeze_bn)
 
     def test_warmup_and_budget_ramp_have_recoverable_boundaries(self):
@@ -183,6 +185,130 @@ class TrainingStateTests(unittest.TestCase):
         check_config({}, {"precision_layout": "legacy"}, ["precision_layout"])
         with self.assertRaisesRegex(ValueError, "precision_layout"):
             check_config({}, {"precision_layout": "nodewise"}, ["precision_layout"])
+        check_config({}, {"gnn_quantization": "nodewise"}, ["gnn_quantization"])
+        with self.assertRaisesRegex(ValueError, "gnn_quantization"):
+            check_config({}, {"gnn_quantization": "mega_degree"}, ["gnn_quantization"])
+
+
+class MegaTrainerModel(TinyModel):
+    """Small real GNN so trainer checks exercise calibration and parameters."""
+
+    def __init__(self):
+        super().__init__()
+        from torch_geometric.data import Data
+        from models.model import BinGraphModel, PyGRGCNEdge
+        from run.our_qat.mega_gnn import MegaDegreeGNN
+
+        base = BinGraphModel(PyGRGCNEdge(2, 5, 8, 8), "ST", 8, 1)
+        base.llm_proj = nn.Linear(6, 8)
+        self.gnn = MegaDegreeGNN(base, torch.tensor([3, 3]))
+        self.graph = Data(
+            x=torch.randn(5, 6),
+            edge_index=torch.tensor([[0, 1, 0, 2, 2, 3, 2, 4], [1, 0, 2, 0, 3, 2, 4, 2]]),
+            edge_type=torch.tensor([0, 0, 1, 2, 3, 4, 3, 4]),
+            edge_attr=torch.randn(8, 6),
+            feat_node_mask=torch.tensor([True, True, False, False, False]),
+            true_nodes_mask=torch.tensor([False, False, False, True, True]),
+        )
+        self.groups = torch.tensor([0, 0, -1, -1, -1])
+        self.scope, self.gnn_fixed_bits = "joint", None
+        self.policy_site_names = self.policy_site_names[:2]
+        self.calls = []
+
+    def evaluate(self, loader, seed):
+        self.eval()
+        self.calls.append((self.scope, self.gnn.calibrating, self.gnn.force_activation_bits,
+                           self.gnn.fixed_weight_bits))
+        groups = self.groups if self.scope != "fp32" or self.gnn.calibrating else None
+        with torch.no_grad():
+            output = self.gnn(self.graph, groups)
+        return dict(accuracy=float(torch.isfinite(output).float().mean()), samples=2)
+
+
+class MegaTrainingStateTests(unittest.TestCase):
+    def args(self, **overrides):
+        return arguments(gnn_quantization="mega_degree", seed=1, transformer_lr=1e-6,
+                         gnn_lr=1e-5, policy_lr=1e-3, clip_lr=1e-4, **overrides)
+
+    def test_mega_warmup_and_explicit_fixed_override_roundtrip(self):
+        model, args = MegaTrainerModel(), self.args()
+        configure_precision(model, args, 1)
+        self.assertEqual(model.gnn.force_activation_bits, 8)
+        self.assertEqual(model.gnn.fixed_weight_bits, 4)
+        saved = precision_state(model, args)
+        configure_precision(model, args, 6)
+        self.assertIsNone(model.gnn.force_activation_bits)
+        self.assertEqual(model.gnn.fixed_weight_bits, 4)
+        restore_precision(model, args, {"precision_state": saved})
+        self.assertEqual(model.gnn.force_activation_bits, 8)
+        self.assertEqual(model.gnn.fixed_weight_bits, 4)
+        fixed = self.args(gnn_fixed_bits=3)
+        configure_precision(model, fixed, 1)
+        self.assertEqual((model.gnn.force_activation_bits, model.gnn.fixed_weight_bits), (3, 3))
+        configure_precision(model, fixed, 6)
+        self.assertEqual((model.gnn.force_activation_bits, model.gnn.fixed_weight_bits), (3, 3))
+
+    def test_optimizer_routes_megas_bits_and_scales_separately(self):
+        model, args = MegaTrainerModel(), self.args()
+        optimizer = make_optimizer(model, args)
+        assignments = {id(parameter): (group["name"], group["lr"])
+                       for group in optimizer.param_groups for parameter in group["params"]}
+        for name, parameter in model.named_parameters():
+            if name.endswith(".bit"):
+                self.assertEqual(assignments[id(parameter)], ("policy", args.policy_lr))
+            elif name.endswith(".scale"):
+                self.assertEqual(assignments[id(parameter)], ("clip", args.clip_lr))
+            elif name.startswith("gnn.base."):
+                self.assertEqual(assignments[id(parameter)], ("gnn", args.gnn_lr))
+
+    def test_calibration_baselines_restore_warmup_and_checkpoint_preserves_ranges(self):
+        model, args = MegaTrainerModel(), self.args()
+        configure_precision(model, args, 1)
+        with tempfile.TemporaryDirectory() as directory:
+            args.output = Path(directory)
+            initial_references(model, args, None, calibrate=True)
+            self.assertEqual(model.calls, [("fp32", True, 8, 8), ("joint", False, 8, 8)])
+            self.assertEqual((model.gnn.force_activation_bits, model.gnn.fixed_weight_bits), (8, 4))
+            self.assertTrue(bool(model.gnn.calibration_complete))
+            report = json.loads((args.output / "gnn_calibration.json").read_text())
+            self.assertEqual(report["split"], "validation_features")
+            self.assertEqual(report["samples"], 2)
+            self.assertGreater(sum(row["calibration_observations"] for row in
+                                   report["policy"]["degree_groups"]["projection"]), 0)
+            saved = dict(model=copy.deepcopy(model.state_dict()), precision_state=precision_state(model, args))
+            restored = MegaTrainerModel()
+            restored.load_state_dict(saved["model"])
+            restore_precision(restored, args, saved)
+            before = restored.gnn.calibration_observations.clone()
+            initial_references(restored, args, None, calibrate=False)
+            self.assertTrue(torch.equal(before, restored.gnn.calibration_observations))
+            self.assertEqual(restored.calls[0], ("fp32", False, 8, 8))
+            self.assertEqual((restored.gnn.force_activation_bits, restored.gnn.fixed_weight_bits), (8, 4))
+
+    def test_export_keeps_frontend_table_separate_from_group_lookup(self):
+        model, args = MegaTrainerModel(), self.args()
+        configure_precision(model, args, 1)
+        with tempfile.TemporaryDirectory() as directory:
+            args.output = Path(directory)
+            initial_references(model, args, None, calibrate=True)
+            configure_precision(model, args, 6)
+            with torch.no_grad():
+                model.gnn.activation_quantizers["projection"].bit.fill_(3.2)
+            # TinyPolicy has four columns; the real MEGA policy only has frontend sites.
+            model.policy.export = lambda: torch.tensor([[2, 4], [4, 8]])
+            export_policy(model, args, args.output)
+            frontend = torch.load(args.output / "node_policy.pt")
+            lookup = torch.load(args.output / "gnn_node_group_policy.pt")
+            self.assertEqual(frontend["policy_scope"], "transformer_only")
+            self.assertEqual(frontend["node_bits"].shape, (2, 2))
+            self.assertFalse(lookup["independent_per_node_parameters"])
+            self.assertEqual(lookup["node_to_group"].tolist(), [0, 0])
+            self.assertEqual(lookup["activation_bits"][:, 0].tolist(), [3, 3])
+            self.assertEqual(set(lookup["weight_bits"].values()), {4})
+            args.scope = "frontend"
+            export_policy(model, args, args.output, "_disabled")
+            disabled = torch.load(args.output / "gnn_node_group_policy_disabled.pt")
+            self.assertTrue((disabled["activation_bits"] == 32).all())
 
 
 if __name__ == "__main__":

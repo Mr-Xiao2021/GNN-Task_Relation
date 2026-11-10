@@ -31,7 +31,7 @@ from run.our_qat.transformer import QATTransformer
 DEFAULT_GNN = ROOT / "outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt"
 MODEL_KEYS = ("scope", "allocation", "policy_features", "candidate_bits", "fixed_bits", "gnn_fixed_bits",
               "high_fraction", "model_name", "num_layers", "emb_dim", "max_length",
-              "max_nodes_per_hop", "hop", "seed", "text_batch_size", "precision_layout")
+              "max_nodes_per_hop", "hop", "seed", "text_batch_size", "precision_layout", "gnn_quantization")
 RESUME_KEYS = MODEL_KEYS + ("epochs", "warmup_epochs", "budget_ramp_epochs", "target_ratio", "budget_weight",
                             "batch_size", "eval_batch_size", "train_limit", "eval_limit", "val_interval",
                             "transformer_lr", "gnn_lr", "policy_lr", "clip_lr", "grad_clip", "freeze_bn",
@@ -43,6 +43,8 @@ def parse_args(argv=None):
     p.add_argument("--output", type=Path, required=True, help="New directory, or the existing run directory with --resume")
     p.add_argument("--scope", choices=("joint", "frontend", "gnn", "fp32"), default="joint")
     p.add_argument("--precision-layout", choices=("legacy", "nodewise"), default="nodewise")
+    p.add_argument("--gnn-quantization", choices=("nodewise", "mega_degree"), default="nodewise",
+                   help="MEGA degree-shared activation scales/bits and learned per-output scales for fixed 4-bit weights")
     p.add_argument("--allocation", choices=("learned", "uniform", "degree", "random"), default="learned")
     p.add_argument("--policy-features", choices=("both", "semantic", "topology"), default="both")
     p.add_argument("--candidate-bits", type=int, nargs="+", default=[2, 4, 8])
@@ -52,7 +54,8 @@ def parse_args(argv=None):
     p.add_argument("--target-ratio", type=float, default=0.08, help="Training batch BitOps / identical FP32 workload")
     p.add_argument("--budget-weight", type=float, default=5.0)
     p.add_argument("--epochs", type=int, default=200, help="Total target epoch count, including epochs already completed on resume")
-    p.add_argument("--warmup-epochs", type=int, default=5, help="Adapt both models at the highest candidate precision")
+    p.add_argument("--warmup-epochs", type=int, default=5,
+                   help="Use highest Transformer precision; MEGA GNN uses A8/W4, nodewise GNN uses highest precision")
     p.add_argument("--budget-ramp-epochs", type=int, default=20)
     p.add_argument("--val-interval", type=int, default=5)
     p.add_argument("--freeze-bn", action=argparse.BooleanOptionalAction, default=True,
@@ -87,10 +90,13 @@ def parse_args(argv=None):
         p.error("candidate bits must be unique, increasing integers in 2..16")
     if args.fixed_bits not in args.candidate_bits:
         p.error("--fixed-bits must be in --candidate-bits")
-    if args.epochs and 8 not in args.candidate_bits:
-        p.error("training requires an 8-bit candidate for the initial Uniform8 validation reference")
-    if args.gnn_fixed_bits is not None and (args.gnn_fixed_bits not in args.candidate_bits or args.scope not in ("joint", "gnn")):
-        p.error("--gnn-fixed-bits requires joint/gnn scope and a candidate bit width")
+    if (args.epochs or (args.gnn_quantization == "mega_degree" and not args.checkpoint)) and 8 not in args.candidate_bits:
+        p.error("training/calibration requires an 8-bit candidate for the initial Uniform8 validation reference")
+    gnn_bits = range(2, 9) if args.gnn_quantization == "mega_degree" else args.candidate_bits
+    if args.gnn_fixed_bits is not None and (args.gnn_fixed_bits not in gnn_bits or args.scope not in ("joint", "gnn")):
+        p.error("--gnn-fixed-bits requires joint/gnn scope and a valid GNN bit width")
+    if args.gnn_quantization == "mega_degree" and args.precision_layout != "nodewise":
+        p.error("--gnn-quantization mega_degree requires --precision-layout nodewise")
     if not 0 < args.target_ratio <= 1 or not 0 <= args.high_fraction <= 1 or args.budget_weight < 0:
         p.error("invalid target ratio, high fraction or budget weight")
     if min(args.epochs, args.train_limit, args.eval_limit, args.warmup_epochs, args.budget_ramp_epochs) < 0:
@@ -159,9 +165,9 @@ def make_optimizer(model, args):
     for name, parameter in model.named_parameters():
         if not parameter.requires_grad:
             continue
-        if "clip_logits" in name:
+        if "clip_logits" in name or name.endswith(".scale"):
             group = "clip"
-        elif "weight_logits" in name or name.startswith("policy."):
+        elif "weight_logits" in name or name.startswith("policy.") or name.endswith(".bit"):
             group = "policy"
         elif name.startswith("transformer."):
             group = "transformer"
@@ -174,14 +180,25 @@ def make_optimizer(model, args):
     ])
 
 
+def is_mega(args):
+    return getattr(args, "gnn_quantization", "nodewise") == "mega_degree"
+
+
 def configure_precision(model, args, epoch):
     """A deterministic, checkpoint-recoverable precision schedule."""
     warmup = args.epochs > 0 and 0 < epoch <= args.warmup_epochs
     model.policy.force_bits = max(args.candidate_bits) if warmup else None
     fixed = max(args.candidate_bits) if warmup else (args.fixed_bits if args.allocation != "learned" else None)
     model.transformer.set_fixed_weight_bits(fixed)
-    model.gnn.set_fixed_weight_bits(args.gnn_fixed_bits if args.gnn_fixed_bits is not None else fixed)
-    if warmup or args.allocation != "learned" or args.scope == "fp32":
+    if is_mega(args):
+        # The explicit control overrides both A and W, including during warmup.
+        # None for MEGA weights means its normal fixed 4-bit quantizer.
+        model.gnn.set_fixed_weight_bits(args.gnn_fixed_bits)
+        model.gnn.set_force_activation_bits(args.gnn_fixed_bits if args.gnn_fixed_bits is not None else (8 if warmup else None))
+    else:
+        model.gnn.set_fixed_weight_bits(args.gnn_fixed_bits if args.gnn_fixed_bits is not None else fixed)
+    learned_gnn = is_mega(args) and args.scope in ("joint", "gnn") and args.gnn_fixed_bits is None
+    if warmup or (args.allocation != "learned" and not learned_gnn) or args.scope == "fp32":
         weight = 0.0
     else:
         progress = epoch - args.warmup_epochs
@@ -196,19 +213,27 @@ def restore_precision(model, args, state):
         model.policy.force_bits = info["force_bits"]
         model.transformer.set_fixed_weight_bits(info["transformer_fixed_bits"])
         model.gnn.set_fixed_weight_bits(info["gnn_fixed_bits"])
+        if is_mega(args):
+            model.gnn.set_force_activation_bits(info["gnn_force_activation_bits"])
     else:
         # Pre-schedule checkpoints used the configured allocation directly.
         model.policy.force_bits = None
         fixed = args.fixed_bits if args.allocation != "learned" else None
         model.transformer.set_fixed_weight_bits(fixed)
-        model.gnn.set_fixed_weight_bits(args.gnn_fixed_bits if args.gnn_fixed_bits is not None else fixed)
+        model.gnn.set_fixed_weight_bits(args.gnn_fixed_bits if is_mega(args) or args.gnn_fixed_bits is not None else fixed)
+        if is_mega(args):
+            model.gnn.set_force_activation_bits(args.gnn_fixed_bits)
 
 
 def precision_state(model, args):
     forced = model.policy.force_bits
     fixed = forced if forced is not None else (args.fixed_bits if args.allocation != "learned" else None)
-    return dict(force_bits=forced, transformer_fixed_bits=fixed,
-                gnn_fixed_bits=args.gnn_fixed_bits if args.gnn_fixed_bits is not None else fixed)
+    state = dict(force_bits=forced, transformer_fixed_bits=fixed,
+                 gnn_fixed_bits=args.gnn_fixed_bits if args.gnn_fixed_bits is not None else fixed)
+    if is_mega(args):
+        state.update(gnn_fixed_bits=model.gnn.fixed_weight_bits,
+                     gnn_force_activation_bits=model.gnn.force_activation_bits)
+    return state
 
 
 def freeze_running_statistics(model):
@@ -246,7 +271,7 @@ def point_best(directory, epoch):
 
 def check_config(saved, current, keys):
     for key in keys:
-        old = saved.get(key, "legacy" if key == "precision_layout" else None)
+        old = saved.get(key, {"precision_layout": "legacy", "gnn_quantization": "nodewise"}.get(key))
         if old != current[key]:
             raise ValueError(f"Checkpoint configuration mismatch: {key}; expected {old!r}, got {current[key]!r}")
 
@@ -277,16 +302,40 @@ def export_policy(model, args, directory, suffix=""):
     filename = "node_policy" + suffix + ".pt"
     torch.save(dict(node_bits=bits, candidates=args.candidate_bits, stages=names,
                     graph_scope="original Cora vertices only", auxiliary_bits=32,
-                    precision_layout=args.precision_layout), directory / filename)
+                    precision_layout=args.precision_layout,
+                    policy_scope="transformer_only" if is_mega(args) else "transformer_and_gnn"), directory / filename)
     histograms = {
         name: {str(bit): int((bits[:, index] == bit).sum()) for bit in sorted(set(args.candidate_bits + [32]))}
         for index, name in enumerate(names)
     }
     exported = dict(scope=args.scope, precision_layout=args.precision_layout,
+                    gnn_quantization=getattr(args, "gnn_quantization", "nodewise"),
                     node_policy_file=filename, site_histograms=histograms,
                     auxiliary_weight_and_activation_bits=32,
                     weight_semantics="Shared FP32 master weights; each node selects a quantized view at every named .w site",
                     aggregation="FP32", force_bits=model.policy.force_bits)
+    if is_mega(args):
+        degree_filename = "gnn_degree_policy" + suffix + ".json"
+        node_filename = "gnn_node_group_policy" + suffix + ".pt"
+        enabled = args.scope in ("joint", "gnn")
+        degree_policy = model.gnn.export_policy()
+        degree_policy.update(active_in_scope=enabled, disabled_scope_bits=32 if not enabled else None,
+                             policy_semantics="One activation scale and bit parameter per layer and full-graph degree group")
+        node_bits = model.gnn.node_policy_bits().clone()
+        if not enabled:
+            node_bits.fill_(32)
+        torch.save(dict(node_ids=torch.arange(node_bits.shape[0]),
+                        node_to_group=model.gnn.node_to_group.detach().cpu(),
+                        degree_values=model.gnn.degree_values.detach().cpu(),
+                        stages=list(model.gnn.layer_names), activation_bits=node_bits,
+                        weight_bits=degree_policy["weight_bits"] if enabled else {site: 32 for site in degree_policy["weight_bits"]},
+                        auxiliary_bits=32, independent_per_node_parameters=False,
+                        semantics="Lookup of shared degree-group activation bits, not independent node decisions"), directory / node_filename)
+        write_json(directory / degree_filename, degree_policy)
+        exported.update(gnn_degree_policy_file=degree_filename, gnn_node_group_lookup_file=node_filename,
+                        gnn_policy=degree_policy,
+                        weight_semantics="Transformer node-selected views of shared master weights; GNN fixed 4-bit shared weights with learned per-output scales unless explicitly overridden",
+                        gnn_policy_semantics="MEGA degree sharing with fixed W4 and FP32 aggregation; no MEGA memory-loss objective or integer aggregation")
     if args.precision_layout == "legacy":
         exported["transformer"] = model.transformer.export_policy()
         exported["gnn"] = model.gnn.export_policy()
@@ -296,6 +345,40 @@ def export_policy(model, args, directory, suffix=""):
             exported["gnn"]["weight_bits"] = {name: 32 for name in exported["gnn"]["weight_bits"]}
     write_json(directory / ("policy" + suffix + ".json"), exported)
     return exported
+
+
+def initial_references(model, args, valid_loader, calibrate=False):
+    """Matched validation references; only new MEGA models calibrate ranges."""
+    original_scope, original_gnn_fixed = model.scope, model.gnn_fixed_bits
+    original_precision = precision_state(model, args)
+    baselines = {}
+    try:
+        for label in ("fp32", "uniform8"):
+            progress_file(args, status="running", phase="calibration_fp32" if calibrate and label == "fp32" else "baseline_" + label,
+                          completed_epochs=0)
+            model.scope = "fp32" if label == "fp32" else "joint"
+            model.gnn_fixed_bits = None
+            model.policy.force_bits = 8
+            model.transformer.set_fixed_weight_bits(8)
+            model.gnn.set_fixed_weight_bits(8)
+            if is_mega(args):
+                model.gnn.set_force_activation_bits(8)
+            if calibrate and label == "fp32":
+                model.gnn.begin_calibration()
+            baselines[label] = evaluate_preserving_rng(model, valid_loader, args.seed + 10000)
+            if calibrate and label == "fp32":
+                model.gnn.end_calibration()
+                write_json(args.output / "gnn_calibration.json", dict(
+                    split="validation_features", samples=baselines[label]["samples"],
+                    performed_at=timestamp(), recalibrate_on_load=False,
+                    policy=model.gnn.export_policy()))
+            write_json(args.output / "baselines.json", baselines)
+            print(json.dumps(dict(event="baseline", method=label, validation_accuracy=baselines[label]["accuracy"],
+                                  samples=baselines[label]["samples"])), flush=True)
+    finally:
+        model.scope, model.gnn_fixed_bits = original_scope, original_gnn_fixed
+        restore_precision(model, args, {"precision_state": original_precision})
+    return baselines
 
 
 def progress_file(args, **values):
@@ -324,6 +407,11 @@ def main(args):
                   schedule="highest-bit warmup, linear budget ramp, fixed optimizer learning rates",
                   started_at=timestamp(),
                   source_sha256={path.name: fingerprint(path) for path in sorted((ROOT / "run/our_qat").glob("*.py"))})
+    if is_mega(args):
+        config.update(quantization="Transformer node-operation choices; GNN degree-shared activation scale and integer STE bit in 2..8, fixed W4 with per-output learned scale",
+                      mega_alignment="Degree sharing and fixed W4 only; FP32 aggregation and end-to-end BitOps budget, without MEGA memory loss",
+                      gnn_calibration="Once on FP32 validation features before training; restored from checkpoint on load",
+                      schedule="Transformer highest-bit and GNN A8/W4 warmup, linear BitOps budget ramp, fixed optimizer learning rates")
     loaded = torch.load(args.resume or args.checkpoint, map_location="cpu") if args.resume or args.checkpoint else None
     if loaded:
         check_config(loaded["config"], config, RESUME_KEYS if args.resume else MODEL_KEYS)
@@ -368,7 +456,11 @@ def main(args):
     elif loaded:
         config["init_gnn_sha256"] = loaded["config"].get("init_gnn_sha256")
     transformer = QATTransformer(pretrained, tuple(args.candidate_bits))
-    gnn = JointGNN(base, tuple(args.candidate_bits))
+    if is_mega(args):
+        from run.our_qat.mega_gnn import MegaDegreeGNN
+        gnn = MegaDegreeGNN(base, data.degree)
+    else:
+        gnn = JointGNN(base, tuple(args.candidate_bits))
     if args.precision_layout == "nodewise":
         names = ["transformer." + site for site in transformer.policy_sites] + ["gnn." + site for site in gnn.policy_sites]
     else:
@@ -403,36 +495,26 @@ def main(args):
     test_loader = data.loader("test", args.eval_batch_size, args.eval_limit)
     expected_train = min(args.train_limit, data.task.counts["train"]) if args.train_limit else data.task.counts["train"]
     print(json.dumps(dict(event="start", split_counts=data.task.counts, training_targets=expected_train, config=config)), flush=True)
-    if args.epochs and not args.resume:
+    needs_calibration = is_mega(args) and not args.resume and not args.checkpoint
+    if (args.epochs and not args.resume) or needs_calibration:
         # Both references use identical deterministic validation subgraphs and
         # unchanged pretrained parameters. Test labels remain untouched.
-        baselines = {}
-        original_scope, original_gnn_fixed = model.scope, model.gnn_fixed_bits
-        for label in ("fp32", "uniform8"):
-            progress_file(args, status="running", phase="baseline_" + label, completed_epochs=0)
-            model.scope = "fp32" if label == "fp32" else "joint"
-            model.gnn_fixed_bits = None
-            model.policy.force_bits = 8
-            model.transformer.set_fixed_weight_bits(8)
-            model.gnn.set_fixed_weight_bits(8)
-            baselines[label] = evaluate_preserving_rng(model, valid_loader, args.seed + 10000)
-            write_json(args.output / "baselines.json", baselines)
-            print(json.dumps(dict(event="baseline", method=label, validation_accuracy=baselines[label]["accuracy"],
-                                  samples=baselines[label]["samples"])), flush=True)
-        model.scope, model.gnn_fixed_bits = original_scope, original_gnn_fixed
-        configure_precision(model, args, 1)
+        baselines = initial_references(model, args, valid_loader, calibrate=needs_calibration)
+        configure_precision(model, args, 1 if args.epochs else 0)
         # Save the actual initial policy as a recoverable epoch-zero checkpoint;
         # the baseline result is reused only when it is exactly that policy.
-        if args.scope == "joint" and args.warmup_epochs and max(args.candidate_bits) == 8 and args.gnn_fixed_bits in (None, 8):
+        if not is_mega(args) and args.scope == "joint" and args.warmup_epochs and max(args.candidate_bits) == 8 and args.gnn_fixed_bits in (None, 8):
             initial = baselines["uniform8"]
-        elif args.scope == "fp32":
+        elif not is_mega(args) and args.scope == "fp32":
             initial = baselines["fp32"]
         else:
             progress_file(args, status="running", phase="initial_policy_validation", completed_epochs=0)
             initial = evaluate_preserving_rng(model, valid_loader, args.seed + 10000)
         best_validation = initial["accuracy"]
-        save_checkpoint(args.output / "best.pt", model, None, 0, best_validation, 0, config, args)
-        save_checkpoint(args.output / "last.pt", model, optimizer, 0, best_validation, 0, config, args)
+        write_json(args.output / "initial_policy_validation.json", dict(epoch=0, **initial))
+        if args.epochs:
+            save_checkpoint(args.output / "best.pt", model, None, 0, best_validation, 0, config, args)
+            save_checkpoint(args.output / "last.pt", model, optimizer, 0, best_validation, 0, config, args)
         export_policy(model, args, args.output / "policies", "_epoch000")
     epoch_durations = []
     for epoch in range(start_epoch, args.epochs + 1):
@@ -449,6 +531,8 @@ def main(args):
                                       recompute=not args.direct_backward)
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip, error_if_nonfinite=True)
             optimizer.step()
+            if is_mega(args):
+                model.gnn.project_parameters()
             count = int(batch.num_graphs)
             samples_seen += count
             weighted_loss += row["task_loss"] * count

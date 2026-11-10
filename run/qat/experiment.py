@@ -18,8 +18,8 @@ import torch
 from gp.utils.utils import load_yaml, set_random_seed
 from models.heat_quant import STQuantizer
 from run.cora_node_train import build_model
-from run.quant.tasks import TASKS, TaskData, calibration_vertices
-from run.quant.training import evaluate
+from run.qat.tasks import TASKS, TaskData, calibration_vertices
+from run.qat.training import evaluate
 from utils import SentenceEncoder
 
 # 一个候选包含关键/普通顶点的两组位宽；每个候选独立完成全部训练轮次。

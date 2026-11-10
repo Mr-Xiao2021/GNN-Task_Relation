@@ -5,6 +5,7 @@ import gc
 import json
 import math
 import time
+from contextlib import contextmanager
 from itertools import islice
 
 import torch
@@ -61,6 +62,11 @@ def parse_args():
         type=int,
         default=DEFAULT_REPEATS,
         help="Timed repetitions for both global encoding and graph inference",
+    )
+    parser.add_argument(
+        "--include-embedding-transfer",
+        action="store_true",
+        help="Include embedding D2H in Encode, reproducing the legacy timing scope",
     )
     parser.add_argument(
         "--skip-transformer-profile",
@@ -261,27 +267,97 @@ def warmup_encoder(encoder, texts):
     return len(texts)
 
 
-def time_global_offline_encode(jobs, device, transformer_profiler=None):
-    """Replay every texts.pkl while excluding its disk-read time."""
+class OfflineEncodeTimer:
+    """Time CPU tokenization and optionally exclude synchronized embedding D2H."""
+
+    def __init__(self, include_embedding_transfer=False):
+        self.include_embedding_transfer = include_embedding_transfer
+        self.embedding_d2h_seconds = 0.0
+        self.embedding_d2h_batches = 0
+        self.embedding_d2h_bytes = 0
+        self.tokenize_seconds = 0.0
+        self.tokenize_batches = 0
+
+    def tokenize(self, tokenizer, texts, **kwargs):
+        started = time.perf_counter()
+        tokens = tokenizer(texts, **kwargs)
+        self.tokenize_seconds += time.perf_counter() - started
+        self.tokenize_batches += 1
+        return tokens
+
+    def copy_to_cpu(self, embeddings):
+        if self.include_embedding_transfer or embeddings.device.type != "cuda":
+            return embeddings.cpu()
+        # Waiting for Transformer/pooling belongs to Encode, not the copy.
+        utils.synchronize(embeddings.device)
+        started = time.perf_counter()
+        result = embeddings.cpu()
+        self.embedding_d2h_seconds += time.perf_counter() - started
+        self.embedding_d2h_batches += 1
+        self.embedding_d2h_bytes += embeddings.numel() * embeddings.element_size()
+        return result
+
+
+@contextmanager
+def record_encode_timing(dataset, timer):
+    """Temporarily instrument the encoder used by dataset.text2feature."""
+    encoder = dataset.encoder
+    missing = object()
+    previous = getattr(encoder, "_offline_encode_timer", missing)
+    encoder._offline_encode_timer = timer
+    try:
+        yield
+    finally:
+        if previous is missing:
+            del encoder._offline_encode_timer
+        else:
+            encoder._offline_encode_timer = previous
+
+
+def time_global_offline_encode(
+    jobs, device, transformer_profiler=None, *, include_embedding_transfer=False
+):
+    """Replay texts.pkl; exclude disk I/O and, by default, embedding D2H."""
     baseline = reset_peak_memory(device)
     elapsed = 0.0
+    encode_timer = OfflineEncodeTimer(include_embedding_transfer)
     if transformer_profiler is not None:
         transformer_profiler.reset()
     with torch.inference_mode():
         for _, dataset, text_path in jobs:
             texts = load_cached_texts(text_path)
-            utils.synchronize(device)
-            started = time.perf_counter()
-            embeddings = dataset.text2feature(texts)
-            utils.synchronize(device)
-            elapsed += time.perf_counter() - started
+            with record_encode_timing(dataset, encode_timer):
+                utils.synchronize(device)
+                started = time.perf_counter()
+                embeddings = dataset.text2feature(texts)
+                utils.synchronize(device)
+                elapsed += time.perf_counter() - started
             del embeddings, texts
             gc.collect()
-    result = {"encode_seconds": elapsed}
+    encode_seconds = elapsed - encode_timer.embedding_d2h_seconds
+    result = {
+        "encode_seconds": encode_seconds,
+        "encode_wall_seconds_including_transfer": elapsed,
+        "embedding_d2h_seconds_excluded": encode_timer.embedding_d2h_seconds,
+        "embedding_d2h_batches_measured": encode_timer.embedding_d2h_batches,
+        "embedding_d2h_bytes_measured": encode_timer.embedding_d2h_bytes,
+        "tokenize_seconds": encode_timer.tokenize_seconds,
+        "tokenize_batches_measured": encode_timer.tokenize_batches,
+    }
     result.update(peak_memory_report(device, baseline))
     if transformer_profiler is not None:
         transformer_profile = transformer_profiler.summary()
-        transformer_profile["profiled_encode_wall_seconds"] = elapsed
+        transformer_profile["profiled_encode_wall_seconds"] = encode_seconds
+        transformer_profile["profiled_encode_wall_seconds_including_transfer"] = elapsed
+        transformer_profile["embedding_d2h_seconds_excluded"] = (
+            encode_timer.embedding_d2h_seconds
+        )
+        transformer_profile["tokenize_seconds"] = encode_timer.tokenize_seconds
+        transformer_profile["tokenize_percent_of_profiled_encode"] = (
+            100.0 * encode_timer.tokenize_seconds / encode_seconds
+            if encode_seconds
+            else None
+        )
         transformer_profile["gpu_peak_allocated_bytes"] = result[
             "gpu_peak_allocated_bytes"
         ]
@@ -616,6 +692,13 @@ def make_report(
         model: 用于读取 dtype 和 GNN 类型的下游模型。
     """
     encode_stats = summarize(run["encode_seconds"] for run in encode_runs)
+    encode_wall_stats = summarize(
+        run["encode_wall_seconds_including_transfer"] for run in encode_runs
+    )
+    embedding_d2h_stats = summarize(
+        run["embedding_d2h_seconds_excluded"] for run in encode_runs
+    )
+    tokenize_stats = summarize(run["tokenize_seconds"] for run in encode_runs)
     gnn_stats = summarize(run["gnn_seconds"] for run in graph_runs)
     gnn_core_stats = summarize(run["gnn_core_seconds"] for run in graph_runs)
     other_stats = summarize(run["other_seconds"] for run in graph_runs)
@@ -664,6 +747,20 @@ def make_report(
             {
                 "repeat": index,
                 "encode_seconds": encode_run["encode_seconds"],
+                "encode_wall_seconds_including_transfer": encode_run[
+                    "encode_wall_seconds_including_transfer"
+                ],
+                "embedding_d2h_seconds_excluded": encode_run[
+                    "embedding_d2h_seconds_excluded"
+                ],
+                "embedding_d2h_batches_measured": encode_run[
+                    "embedding_d2h_batches_measured"
+                ],
+                "embedding_d2h_bytes_measured": encode_run[
+                    "embedding_d2h_bytes_measured"
+                ],
+                "tokenize_seconds": encode_run["tokenize_seconds"],
+                "tokenize_batches_measured": encode_run["tokenize_batches_measured"],
                 **graph_payload,
                 "encode_gpu_peak_allocated_bytes": encode_run[
                     "gpu_peak_allocated_bytes"
@@ -779,7 +876,7 @@ def make_report(
     )
     first_parameter = next(model.parameters())
     report = {
-        "report_version": 4,
+        "report_version": 5,
         "mode": "offline_heat_style",
         "strict_heat_reproduction": False,
         "heat_style_comparable": (
@@ -840,6 +937,16 @@ def make_report(
         "output_values": representative_count(graph_runs, "output_values"),
         "workload_size_consistent_across_repeats": workload_size_consistent,
         "encode_seconds": encode_seconds,
+        "embedding_transfer_included": args.include_embedding_transfer,
+        "encode_wall_seconds_including_transfer": encode_wall_stats["median"],
+        "embedding_d2h_seconds_excluded": embedding_d2h_stats["median"],
+        "tokenize_seconds": tokenize_stats["median"],
+        "tokenize_percent_of_encode": (
+            100.0 * tokenize_stats["median"] / encode_seconds if encode_seconds else None
+        ),
+        "tokenize_batches_measured": representative_count(
+            encode_runs, "tokenize_batches_measured"
+        ),
         "gnn_seconds": gnn_seconds,
         "gnn_core_seconds": gnn_core_stats["median"],
         "other_seconds": other_seconds,
@@ -863,6 +970,9 @@ def make_report(
         ),
         "timing_stats": {
             "encode_seconds": encode_stats,
+            "encode_wall_seconds_including_transfer": encode_wall_stats,
+            "embedding_d2h_seconds_excluded": embedding_d2h_stats,
+            "tokenize_seconds": tokenize_stats,
             "gnn_seconds": gnn_stats,
             "gnn_core_seconds": gnn_core_stats,
             "other_seconds": other_stats,
@@ -876,8 +986,18 @@ def make_report(
         "runs": run_reports,
         "encode_scope": (
             "all text entries in each base dataset texts.pkl: tokenizer + "
-            "Transformer + pooling + embedding transfer to CPU; disk I/O and "
-            "cache construction are excluded"
+            "Transformer + pooling + CPU output assembly; "
+            + (
+                "embedding transfer to CPU is included (legacy scope); "
+                if args.include_embedding_transfer
+                else "blocking embedding D2H copy/allocation time is subtracted "
+                "after synchronizing GPU computation; "
+            )
+            + "disk I/O and cache construction are excluded"
+        ),
+        "tokenize_scope": (
+            "CPU tokenizer call including token tensor construction; excludes "
+            "token H2D transfer; remains included in encode_seconds"
         ),
         "gnn_scope": (
             "full model(batch) device execution: input projection, optional "
@@ -973,7 +1093,10 @@ def main():
     )
     warmed_texts = warmup_encoder(encoder, warmup_texts) # warmup encoder
     encode_runs = [
-        time_global_offline_encode(jobs, device) for _ in range(args.repeats)
+        time_global_offline_encode(
+            jobs, device, include_embedding_transfer=args.include_embedding_transfer
+        )
+        for _ in range(args.repeats)
     ]
     transformer_profile = None
     if not args.skip_transformer_profile:
@@ -989,6 +1112,7 @@ def main():
                 jobs,
                 device,
                 transformer_profiler=profiler,
+                include_embedding_transfer=args.include_embedding_transfer,
             )
             transformer_profile = profile_run["transformer_profile"]
         finally:

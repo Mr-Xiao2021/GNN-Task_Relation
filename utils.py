@@ -9,7 +9,7 @@ from torch_geometric.utils import (to_scipy_sparse_matrix, scatter, )
 from torchmetrics import AveragePrecision, AUROC
 from tqdm.autonotebook import trange
 from models.model import LLMModel
-os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 
 def resolve_llm_config(params):
@@ -60,13 +60,24 @@ class SentenceEncoder:
     def encode(self, texts, to_tensor=True):
         all_embeddings = []
         transformer_profiler = getattr(self, "_transformer_profiler", None)
+        encode_timer = getattr(self, "_offline_encode_timer", None)
         with torch.no_grad():
             for start_index in trange(0, len(texts), self.batch_size, desc="Batches", disable=False, ):
                 sentences_batch = texts[start_index: start_index + self.batch_size]
-                text_tokens = self.model.tokenizer(sentences_batch, return_tensors="pt", padding="longest", truncation=True,
-                                                   max_length=self.max_length).to(self.device)
+                tokenizer_kwargs = dict(return_tensors="pt", padding="longest", truncation=True,
+                                        max_length=self.max_length)
+                if encode_timer is None:
+                    text_tokens = self.model.tokenizer(sentences_batch, **tokenizer_kwargs)
+                else:
+                    text_tokens = encode_timer.tokenize(
+                        self.model.tokenizer, sentences_batch, **tokenizer_kwargs
+                    )
+                text_tokens = text_tokens.to(self.device)
                 embeddings, _ = self.model.encode(text_tokens, pooling=True)
-                embeddings = embeddings.cpu()
+                if encode_timer is None:
+                    embeddings = embeddings.cpu()
+                else:
+                    embeddings = encode_timer.copy_to_cpu(embeddings)
                 if transformer_profiler is not None:
                     # The D2H copy above completes this micro-batch's CUDA events.
                     transformer_profiler.flush_completed()

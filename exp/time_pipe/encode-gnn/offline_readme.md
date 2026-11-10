@@ -6,6 +6,25 @@
 
 ## 1. 计时口径
 
+自 `report_version=5` 起，默认从 Encode 中扣除每个文本 micro-batch 的 embedding
+GPU→CPU 回传耗时。回传前先同步 GPU，因此 Transformer/pooling 尚未完成的计算等待
+仍归入 Encode；只扣除同步后阻塞 `.cpu()` 的耗时（包括 CPU 目标张量分配）。
+回传仍实际执行，以保留原有 CPU/numpy 输出和有界显存使用。CPU 输出拼接、tokenizer、
+H2D 和 pooling 仍计入 Encode。
+
+Tokenize 另以 CPU 墙钟时间单独统计，包括分词和 token 张量构造，不包含后续
+`text_tokens.to(device)` 的 H2D。`tokenize_seconds` 保留每次 repeat 的累计分词时间
+及其中位数，`tokenize_percent_of_encode` 为该中位数占修正后 Encode 中位数的比例。
+Tokenize 是 Encode 的子项，不额外加到总时间中。
+
+`encode_wall_seconds_including_transfer` 保留含回传的完整实测墙钟，
+`embedding_d2h_seconds_excluded` 保留扣除量。先对每次 repeat 扣除，再取修正后
+`encode_seconds` 的中位数，并重新计算总时间及所有阶段占比。需要复现旧口径时，
+传入 `--include-embedding-transfer`；此时不额外插入逐 batch 的同步或回传计时。
+
+本文第 9 节及 2026-09 的历史日志仍是含回传的旧口径。旧日志没有单独的 D2H 计时，
+不能据此精确换算成新口径，需要重新运行。
+
 脚本输出三个互斥阶段，三者之和为 `profiled_total_seconds`：
 
 ```text
@@ -14,7 +33,7 @@ profiled_total = encode + gnn + other
 
 | 阶段 | 统计范围 |
 | --- | --- |
-| `encode` | 重放基础数据集 `texts.pkl` 中的全部文本条目，包括 tokenizer、Transformer、pooling 和 embedding 回传 CPU |
+| `encode` | 重放基础数据集 `texts.pkl` 中的全部文本条目，包括 tokenizer、Transformer、pooling 和 CPU 输出拼接；默认扣除 embedding 回传 CPU 的耗时 |
 | `gnn` | 完整 `model(batch)` 的设备执行时间，包括 `llm_proj`、可选 RWPE/JK、`PyGRGCNEdge` 和 prediction head；CUDA 使用 Event，不在每个 batch 后强制同步 |
 | `other` | 完整 loader 墙钟时间减去 `gnn`；包括采样、collate、H2D 和关键路径上的 host/runtime 开销 |
 
@@ -212,7 +231,13 @@ bash /path/to/the/runner.sh
 
 | 字段 | 含义 |
 | --- | --- |
-| `encode_seconds` | 多次全局 encode 的中位数 |
+| `encode_seconds` | 每次全局 encode 默认扣除 embedding D2H 后的中位数 |
+| `tokenize_seconds` | 全量文本分词 CPU 时间的中位数；不含 token H2D，仍包含在 Encode 中 |
+| `tokenize_percent_of_encode` | `100 * median(tokenize) / median(encode)` |
+| `tokenize_batches_measured` | 每次 repeat 实际计时的 tokenizer 调用数，正常应等于 `text_encoder_micro_batches` |
+| `embedding_transfer_included` | 是否使用 `--include-embedding-transfer` 启用旧口径 |
+| `encode_wall_seconds_including_transfer` | 包含 embedding 回传的原始 Encode 墙钟中位数 |
+| `embedding_d2h_seconds_excluded` | 每次 repeat 被扣除的阻塞回传时间的中位数；GPU 计算等待不在其中。分别求中位数后不保证仍可相减 |
 | `gnn_seconds` | 多次完整 `model(batch)` 设备执行时间的中位数，是三阶段中的 GNN |
 | `gnn_core_seconds` | 多次纯 `PyGRGCNEdge` 时间的中位数，仅用于细粒度诊断 |
 | `other_seconds` | 多次下游残差时间的中位数 |
@@ -264,6 +289,8 @@ GPU 型号 / checkpoint
 不要把 `benchmark_loaded_g.py` 的单 batch eager 比例与这里的 offline 比例放在同一列直接比较。前者回答“一个 batch 在线重新编码有多慢”，这里回答“全局编码一次，再完成整个 test split 时的系统时间构成”。
 
 ## 9. 六任务实验记录（2026-09-19 至 2026-09-20）
+
+以下历史结果包含 embedding 回传 CPU，不适用当前默认的 D2H 扣除口径。
 
 本节记录在 `feat/np-encode` 分支提交 `51b34e7` 上执行的 HEAT 六任务实验。物理设备为 NVIDIA H100 PCIe GPU 1，通过 `CUDA_VISIBLE_DEVICES=1` 映射为脚本内的 `cuda:0`。六个任务串行执行，完整 runner 见 [run_offline_heat_six.sh](./logs/offline_heat_260919234746/run_offline_heat_six.sh)。
 

@@ -1,5 +1,20 @@
 # Offline Transformer 聚合计时
 
+当前脚本的 `report_version=5` 默认在每个文本 micro-batch 完成计算后，单独计时并
+从 Encode 中扣除 embedding GPU→CPU 回传。回传前的 GPU 同步等待仍算 Encode，
+防止误删 Transformer/pooling 计算时间。原始墙钟与扣除量分别保存在
+`encode_wall_seconds_including_transfer` 和 `embedding_d2h_seconds_excluded`；
+`--include-embedding-transfer` 可恢复旧口径。
+
+Tokenize 也按每个 micro-batch 单独累计 CPU 时间（分词及 token 张量构造，不含
+token H2D），由顶层 `tokenize_seconds`、`tokenize_percent_of_encode` 和
+`timing_stats.tokenize_seconds` 报告；它仍包含在 Encode 中。
+诊断 replay 的独立分词计时位于 `transformer_profile.tokenize_seconds`。
+
+下文 `offline_tf_profile_260923005943` 的六任务历史数据保留原样，Encode 仍包含
+D2H，不能从旧日志精确扣除，需重新测量。Transformer 内部 QKV/Attention/FFN
+计时原本就不包含 embedding D2H。
+
 本实验不再构造独立的 eager 模型或数据流，而是直接复用现有离线编码路径：
 
 ```text
@@ -67,7 +82,9 @@ BERT、DistilBERT 和 Llama 的模块边界并不完全相同。例如 BERT 的 
 完成这些基线 repeat 后，脚本额外复放一次相同的全量文本，用于组件计时。因此：
 
 - hook 和 CUDA Event 不会污染原有 `encode_seconds`。
-- `profiled_encode_wall_seconds` 是带监测开销的诊断值。
+- `profiled_encode_wall_seconds` 是带监测开销、采用当前 D2H 计时口径的诊断值。
+  v5 的 `profiled_encode_wall_seconds_including_transfer` 另保留完整墙钟，
+  `embedding_d2h_seconds_excluded` 记录该 replay 的扣除量。
 - 额外 profile replay 不计入 `profiled_total_seconds`。
 - 每个 SentenceEncoder micro-batch 的 embedding 回传 CPU 后立即汇总并释放 Event，
   不会为完整 `texts.pkl` 无限保留 CUDA Event。

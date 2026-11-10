@@ -1,0 +1,211 @@
+{
+  "protocol": {
+    "seed": 1,
+    "test_targets": 512,
+    "batch_size": 128,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "mask_index_for_cora_pubmed": 0,
+    "target_sampling": "numpy.default_rng(1), without replacement, reset for each dataset",
+    "neighbor_sampling": "current project sampler, numpy.random.seed(1) reset for each dataset",
+    "adjacency": "torch_geometric.utils.to_undirected followed by CSR",
+    "measurement": "structural counts only, not execution time, accuracy, memory traffic, or total FLOPs"
+  },
+  "datasets": [
+    {
+      "dataset": "Cora",
+      "num_classes": 7,
+      "batches": [
+        {
+          "feature_node_occurrences": 4085,
+          "sum_query_unique_feature_nodes": 3769,
+          "batch_unique_feature_nodes": 1583,
+          "within_query_duplicate_occurrences": 316,
+          "cross_query_duplicate_occurrences_after_query_dedup": 2186,
+          "native_directed_edges": 12508,
+          "augmented_nodes": 5109,
+          "dense_relation_transform_rows_per_layer": 25545,
+          "active_relation_transform_rows_per_layer": 5365
+        },
+        {
+          "feature_node_occurrences": 3446,
+          "sum_query_unique_feature_nodes": 3205,
+          "batch_unique_feature_nodes": 1515,
+          "within_query_duplicate_occurrences": 241,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1690,
+          "native_directed_edges": 11126,
+          "augmented_nodes": 4470,
+          "dense_relation_transform_rows_per_layer": 22350,
+          "active_relation_transform_rows_per_layer": 4726
+        },
+        {
+          "feature_node_occurrences": 4021,
+          "sum_query_unique_feature_nodes": 3715,
+          "batch_unique_feature_nodes": 1487,
+          "within_query_duplicate_occurrences": 306,
+          "cross_query_duplicate_occurrences_after_query_dedup": 2228,
+          "native_directed_edges": 12878,
+          "augmented_nodes": 5045,
+          "dense_relation_transform_rows_per_layer": 25225,
+          "active_relation_transform_rows_per_layer": 5301
+        },
+        {
+          "feature_node_occurrences": 3637,
+          "sum_query_unique_feature_nodes": 3445,
+          "batch_unique_feature_nodes": 1613,
+          "within_query_duplicate_occurrences": 192,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1832,
+          "native_directed_edges": 11284,
+          "augmented_nodes": 4661,
+          "dense_relation_transform_rows_per_layer": 23305,
+          "active_relation_transform_rows_per_layer": 4917
+        }
+      ],
+      "per_batch_mean": {
+        "feature_node_occurrences": 3797.25,
+        "sum_query_unique_feature_nodes": 3533.5,
+        "batch_unique_feature_nodes": 1549.5,
+        "within_query_duplicate_occurrences": 263.75,
+        "cross_query_duplicate_occurrences_after_query_dedup": 1984.0,
+        "native_directed_edges": 11949.0,
+        "augmented_nodes": 4821.25,
+        "dense_relation_transform_rows_per_layer": 24106.25,
+        "active_relation_transform_rows_per_layer": 5077.25
+      },
+      "total_input_repetition_fraction": 0.5919415366383567,
+      "cross_query_repetition_fraction_after_query_dedup": 0.5614829489175039,
+      "within_query_duplicate_fraction": 0.06945816051089604,
+      "relation_transform_row_reduction_fraction": 0.7893803474202749
+    },
+    {
+      "dataset": "Pubmed",
+      "num_classes": 3,
+      "batches": [
+        {
+          "feature_node_occurrences": 5915,
+          "sum_query_unique_feature_nodes": 5446,
+          "batch_unique_feature_nodes": 4150,
+          "within_query_duplicate_occurrences": 469,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1296,
+          "native_directed_edges": 18590,
+          "augmented_nodes": 6427,
+          "dense_relation_transform_rows_per_layer": 32135,
+          "active_relation_transform_rows_per_layer": 6683
+        },
+        {
+          "feature_node_occurrences": 6332,
+          "sum_query_unique_feature_nodes": 5739,
+          "batch_unique_feature_nodes": 4254,
+          "within_query_duplicate_occurrences": 593,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1485,
+          "native_directed_edges": 21426,
+          "augmented_nodes": 6844,
+          "dense_relation_transform_rows_per_layer": 34220,
+          "active_relation_transform_rows_per_layer": 7100
+        },
+        {
+          "feature_node_occurrences": 5581,
+          "sum_query_unique_feature_nodes": 5191,
+          "batch_unique_feature_nodes": 4125,
+          "within_query_duplicate_occurrences": 390,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1066,
+          "native_directed_edges": 18490,
+          "augmented_nodes": 6093,
+          "dense_relation_transform_rows_per_layer": 30465,
+          "active_relation_transform_rows_per_layer": 6349
+        },
+        {
+          "feature_node_occurrences": 5866,
+          "sum_query_unique_feature_nodes": 5206,
+          "batch_unique_feature_nodes": 3973,
+          "within_query_duplicate_occurrences": 660,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1233,
+          "native_directed_edges": 19036,
+          "augmented_nodes": 6378,
+          "dense_relation_transform_rows_per_layer": 31890,
+          "active_relation_transform_rows_per_layer": 6634
+        }
+      ],
+      "per_batch_mean": {
+        "feature_node_occurrences": 5923.5,
+        "sum_query_unique_feature_nodes": 5395.5,
+        "batch_unique_feature_nodes": 4125.5,
+        "within_query_duplicate_occurrences": 528.0,
+        "cross_query_duplicate_occurrences_after_query_dedup": 1270.0,
+        "native_directed_edges": 19385.5,
+        "augmented_nodes": 6435.5,
+        "dense_relation_transform_rows_per_layer": 32177.5,
+        "active_relation_transform_rows_per_layer": 6691.5
+      },
+      "total_input_repetition_fraction": 0.30353676036127286,
+      "cross_query_repetition_fraction_after_query_dedup": 0.23538133629876745,
+      "within_query_duplicate_fraction": 0.08913649025069638,
+      "relation_transform_row_reduction_fraction": 0.7920441302152125
+    },
+    {
+      "dataset": "arxiv",
+      "num_classes": 40,
+      "batches": [
+        {
+          "feature_node_occurrences": 11651,
+          "sum_query_unique_feature_nodes": 11066,
+          "batch_unique_feature_nodes": 10004,
+          "within_query_duplicate_occurrences": 585,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1062,
+          "native_directed_edges": 44656,
+          "augmented_nodes": 16899,
+          "dense_relation_transform_rows_per_layer": 84495,
+          "active_relation_transform_rows_per_layer": 17155
+        },
+        {
+          "feature_node_occurrences": 11969,
+          "sum_query_unique_feature_nodes": 11399,
+          "batch_unique_feature_nodes": 10139,
+          "within_query_duplicate_occurrences": 570,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1260,
+          "native_directed_edges": 48096,
+          "augmented_nodes": 17217,
+          "dense_relation_transform_rows_per_layer": 86085,
+          "active_relation_transform_rows_per_layer": 17473
+        },
+        {
+          "feature_node_occurrences": 11797,
+          "sum_query_unique_feature_nodes": 11178,
+          "batch_unique_feature_nodes": 10088,
+          "within_query_duplicate_occurrences": 619,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1090,
+          "native_directed_edges": 49528,
+          "augmented_nodes": 17045,
+          "dense_relation_transform_rows_per_layer": 85225,
+          "active_relation_transform_rows_per_layer": 17301
+        },
+        {
+          "feature_node_occurrences": 12468,
+          "sum_query_unique_feature_nodes": 11914,
+          "batch_unique_feature_nodes": 10616,
+          "within_query_duplicate_occurrences": 554,
+          "cross_query_duplicate_occurrences_after_query_dedup": 1298,
+          "native_directed_edges": 54570,
+          "augmented_nodes": 17716,
+          "dense_relation_transform_rows_per_layer": 88580,
+          "active_relation_transform_rows_per_layer": 17972
+        }
+      ],
+      "per_batch_mean": {
+        "feature_node_occurrences": 11971.25,
+        "sum_query_unique_feature_nodes": 11389.25,
+        "batch_unique_feature_nodes": 10211.75,
+        "within_query_duplicate_occurrences": 582.0,
+        "cross_query_duplicate_occurrences_after_query_dedup": 1177.5,
+        "native_directed_edges": 49212.5,
+        "augmented_nodes": 17219.25,
+        "dense_relation_transform_rows_per_layer": 86096.25,
+        "active_relation_transform_rows_per_layer": 17475.25
+      },
+      "total_input_repetition_fraction": 0.14697713271379342,
+      "cross_query_repetition_fraction_after_query_dedup": 0.10338696577913387,
+      "within_query_duplicate_fraction": 0.04861647697608854,
+      "relation_transform_row_reduction_fraction": 0.7970265836200764
+    }
+  ]
+}

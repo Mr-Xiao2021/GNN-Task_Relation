@@ -15,8 +15,8 @@ from gp.utils.utils import set_random_seed
 from ofa_datasets import SubgraphHierDataset
 from run.cora_link_train import process_label
 from run.cora_node_train import build_model
-from run.quant.tasks import TASKS, calibration_vertices, fixed_link_split
-from run.quant.experiment import train_method
+from run.qat.tasks import TASKS, calibration_vertices, fixed_link_split
+from run.qat.experiment import train_method
 
 
 # 检查候选共用的划分、采样规则及各任务原训练函数的调用。
@@ -133,7 +133,7 @@ class SixTaskTests(unittest.TestCase):
                     handle = model.register_forward_pre_hook(count_forward)
                     with patch.object(module.wandb, "init"), \
                          patch.object(module, f"train_{name}", wraps=getattr(module, f"train_{name}")) as native, \
-                         patch("run.quant.experiment.build_model", return_value=model):
+                         patch("run.qat.experiment.build_model", return_value=model):
                         train_method(task, None, "HEAT_A10W8_A6W6", params, torch.device("cpu"))
                     handle.remove()
                     native.assert_called_once()

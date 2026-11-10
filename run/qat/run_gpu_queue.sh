@@ -2,7 +2,7 @@
 # 每张卡运行一个独立队列，各承担三个 HEAT 候选；GPU1 另运行一次 FP32 和 Fig.4。
 # 两张卡使用不同任务目录，同时保留队列总日志及每个任务的完整日志。
 set -euo pipefail
-gpu="${1:?Usage: bash run/quant/run_gpu_queue.sh 0|1 [experiment arguments]}"
+gpu="${1:?Usage: bash run/qat/run_gpu_queue.sh 0|1 [experiment arguments]}"
 shift
 case "$gpu" in
     0)
@@ -36,7 +36,7 @@ failed=0
 for task in "${tasks[@]}"; do
     task_dir="$OUTPUT_ROOT/gpu${gpu}/$task"
     mkdir -p "$task_dir"
-    command=("$PYTHON_BIN" -u run/quant/experiment.py
+    command=("$PYTHON_BIN" -u run/qat/experiment.py
              --task "$task" --output "$task_dir"
              --epochs 50 --workers 0
              --heat-configs "${configs[@]}" "${extra_flags[@]}" "$@")

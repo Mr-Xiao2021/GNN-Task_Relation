@@ -1,0 +1,7 @@
+{
+  "run_dir": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/all_a8w8/runs/20261130-000849",
+  "status": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/all_a8w8/runs/20261130-000849/status.json",
+  "queue_log": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/all_a8w8/runs/20261130-000849/queue.log",
+  "gpu": 0,
+  "comparison_csv": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/all_a8w8/comparison.csv"
+}

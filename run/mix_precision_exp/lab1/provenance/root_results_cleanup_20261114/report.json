@@ -1,0 +1,41 @@
+{
+  "completed_at": "2026-11-14T14:18:45.516091+08:00",
+  "removed_symlink": "results",
+  "former_symlink_target": "provenance/legacy_paths/results",
+  "canonical_results": [
+    "select_quant/results",
+    "escape_quant/results",
+    "all_a8w8/results"
+  ],
+  "select_quant_original_runs": "select_quant/runs",
+  "unchanged_result_csv_sha256": {
+    "select_quant/results/cora_node/results.csv": "ea167120625e56a5f29fe01f261d4b5d0eee04e04e407352a00736aae31b782a",
+    "select_quant/results/cora_link/results.csv": "6be971449ffcf96b25d4b6bb5bd751bc4af4b1ba8b21591a1020894bba0c4575",
+    "select_quant/results/pubmed_node/results.csv": "5bd42f53a20e94b3360a9d98288c148b62f8525230180fb694a0353ee9634c97",
+    "select_quant/results/pubmed_link/results.csv": "1f7179b94a3caeba4819f6abb1ce420d4fe346fba7c1c7dafb4ab0a8a9dace1f",
+    "select_quant/results/arxiv/results.csv": "d2d1d241eaf610244e690eee191e6bb92b4dad37d1478541a28298a4187e8608",
+    "select_quant/results/wn18rr/results.csv": "ac4ceaa58c3858d9e10f09cdc4c1e1f9af589233f765b71d371d668676c3e0e9",
+    "escape_quant/results/cora_node/results.csv": "0cc5c0867402ecdf0acaa58a7e38b3b0dbfd22dc543b6e192331f188455d9d6e",
+    "escape_quant/results/cora_link/results.csv": "83065f2a77159bf839841376f18a1ce74fb576fe551220ba189946892567f84e",
+    "escape_quant/results/pubmed_node/results.csv": "daa30612bf9833d26ecf3fbb1ae3ee01b3b7d030a2cc0a18b3a350db508fc563",
+    "escape_quant/results/pubmed_link/results.csv": "c213ebfe14c0ad808f44e488dd805ebec3faa0834e32eefa5f2a9df3142b047e",
+    "escape_quant/results/arxiv/results.csv": "5b22bae160695fb846629d50d888797803de0a01dc8d2111ff786abbd4b3b609",
+    "escape_quant/results/wn18rr/results.csv": "1bc876303bcbff640343f106cba9bf03af434a2739ffc29ad5c0a628b1c87f8b",
+    "all_a8w8/results/cora_node/results.csv": "a4f73178e64bdb9e195390d8db9bc9ccc3d6c02d8365cff544c63d25f01a943a",
+    "all_a8w8/results/cora_link/results.csv": "56976e0e90e128f534e13941343a3b54716ddea6d756f45b69b777d794e7779a",
+    "all_a8w8/results/pubmed_node/results.csv": "b17eab468cefc5831b9136d9f631fefa789fd7d71c7ed0b7c795cd974e82ea0f",
+    "all_a8w8/results/pubmed_link/results.csv": "1a465545bf055b467cba4631a5d7e23c93e1401ba2786073a38928a5d81d0672",
+    "all_a8w8/results/arxiv/results.csv": "9c316d0cdd65f2edb1770fc8b36b0ab327b6ecf572e1142150ba1b88080228dc",
+    "all_a8w8/results/wn18rr/results.csv": "17783d1d4f46e7130a7857525b48124aa100c100a9c23802c33eb0620ccba327",
+    "select_quant/runs/cora_node_rank_20261113/results.csv": "39c4ab0aa7c05d2c9b5b8ed52ca1e9dd2786a0329cead9636fa2a062bef82520",
+    "select_quant/runs/five_tasks_20261113/cora_link/results.csv": "9d36913936e84a4f877a2cc9f4a61ab96e35a00bd7ef04c899feff83c6a6e8b0",
+    "select_quant/runs/five_tasks_20261113/pubmed_node/results.csv": "a66c126914ac40cfca7925138344e4e2be46ffcf265c0cd0b5b757119570a275",
+    "select_quant/runs/five_tasks_20261113/pubmed_link/results.csv": "da93b4c0fda33a4ee1cc0f0c42d7ca1afa17d07e089a36b78ffc64bf9c79f872",
+    "select_quant/runs/five_tasks_20261113/arxiv/results.csv": "2446d0572c78a6f29713d78e7b3551e511c655e322ceb8bb3941cf481762555d",
+    "select_quant/runs/five_tasks_20261113/wn18rr/results.csv": "3cd8b0de0d592d52d26271b1045bb54989225053a51b407d142bf346349bf41a"
+  },
+  "summary_change": "Only results_csv paths updated; all six metric rows unchanged",
+  "summary_sha256": "6345209b6c4f157a97dafc5f3b4a018bde76f46f485783ec3ef341c1fd2c93bb",
+  "README_sha256": "7b9215c3e7b87e369f506c1e1e12e622bb126b634ef74e2be1ca5195b5bb2222",
+  "note": "Supersedes the earlier migration promise that the lab1/results alias remains available."
+}

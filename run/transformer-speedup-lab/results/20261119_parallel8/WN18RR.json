@@ -1,0 +1,2647 @@
+{
+  "task": "WN18RR",
+  "completed_at": "2026-11-19T14:35:50+08:00",
+  "report_version": 1,
+  "device": "cuda:0",
+  "physical_gpu": "1",
+  "device_name": "NVIDIA H100 PCIe",
+  "multiprocessors": 114,
+  "capability": [
+    9,
+    0
+  ],
+  "memory_bytes": 85028372480,
+  "torch_version": "2.1.2+cu118",
+  "transformers_version": "4.36.2",
+  "tokenizers_version": "0.15.0",
+  "model_name": "sentence-transformers/multi-qa-distilbert-cos-v1",
+  "model_commit": "bc2339dca6eba2b116cc7c2cfa06f63e4ff87e3f",
+  "model_dtype": "torch.float32",
+  "model_config": {
+    "dim": 768,
+    "hidden_dim": 3072,
+    "n_heads": 12,
+    "n_layers": 6
+  },
+  "attention_implementation": "eager",
+  "float32_matmul_precision": "high",
+  "allow_tf32": true,
+  "torch_num_threads": 64,
+  "tokenizer_parallelism": "true",
+  "rayon_num_threads": "8",
+  "text_batch_size": 100,
+  "max_length": 500,
+  "seed": 1,
+  "repeats": 5,
+  "warmup_batches": 1,
+  "baseline_repeats": 1,
+  "encoded_text_entries": 40982,
+  "text_encoder_micro_batches": 414,
+  "text_files": [
+    {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/WN18RR/ST/processed/texts.pkl",
+      "sha256": "21be52ab816cfd6af5ac31af5a27972050edf3b90db16429e258f443d0509f83"
+    }
+  ],
+  "text_manifest": [
+    {
+      "dataset": "WN18RR",
+      "text_path": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/WN18RR/ST/processed/texts.pkl",
+      "text_entries": 40982,
+      "text_leaf_groups": 5,
+      "text_encoder_micro_batches": 414
+    }
+  ],
+  "tokenizer_output_check": {
+    "outputs_match_serial": true,
+    "groups_checked": 5,
+    "texts_checked": 30,
+    "token_tensor_sha256": "efcb61e77a53bd11b4842ef063c7c67893682a724b96a0dd0650d8d2b82bf1ca"
+  },
+  "instrumented_embedding_check": "bitwise_equal",
+  "shape_histogram": [
+    {
+      "B": 1,
+      "L": 13,
+      "count": 1
+    },
+    {
+      "B": 5,
+      "L": 15,
+      "count": 1
+    },
+    {
+      "B": 11,
+      "L": 19,
+      "count": 1
+    },
+    {
+      "B": 22,
+      "L": 23,
+      "count": 1
+    },
+    {
+      "B": 43,
+      "L": 42,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 48,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 51,
+      "count": 2
+    },
+    {
+      "B": 100,
+      "L": 52,
+      "count": 4
+    },
+    {
+      "B": 100,
+      "L": 53,
+      "count": 6
+    },
+    {
+      "B": 100,
+      "L": 54,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 55,
+      "count": 7
+    },
+    {
+      "B": 100,
+      "L": 56,
+      "count": 10
+    },
+    {
+      "B": 100,
+      "L": 57,
+      "count": 4
+    },
+    {
+      "B": 100,
+      "L": 58,
+      "count": 11
+    },
+    {
+      "B": 100,
+      "L": 59,
+      "count": 6
+    },
+    {
+      "B": 100,
+      "L": 60,
+      "count": 10
+    },
+    {
+      "B": 100,
+      "L": 61,
+      "count": 10
+    },
+    {
+      "B": 100,
+      "L": 62,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 63,
+      "count": 18
+    },
+    {
+      "B": 100,
+      "L": 64,
+      "count": 11
+    },
+    {
+      "B": 100,
+      "L": 65,
+      "count": 18
+    },
+    {
+      "B": 100,
+      "L": 66,
+      "count": 16
+    },
+    {
+      "B": 100,
+      "L": 67,
+      "count": 22
+    },
+    {
+      "B": 100,
+      "L": 68,
+      "count": 14
+    },
+    {
+      "B": 100,
+      "L": 69,
+      "count": 24
+    },
+    {
+      "B": 100,
+      "L": 70,
+      "count": 11
+    },
+    {
+      "B": 100,
+      "L": 71,
+      "count": 11
+    },
+    {
+      "B": 100,
+      "L": 72,
+      "count": 14
+    },
+    {
+      "B": 100,
+      "L": 73,
+      "count": 10
+    },
+    {
+      "B": 100,
+      "L": 74,
+      "count": 9
+    },
+    {
+      "B": 100,
+      "L": 75,
+      "count": 10
+    },
+    {
+      "B": 100,
+      "L": 76,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 77,
+      "count": 11
+    },
+    {
+      "B": 100,
+      "L": 78,
+      "count": 4
+    },
+    {
+      "B": 100,
+      "L": 79,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 80,
+      "count": 9
+    },
+    {
+      "B": 100,
+      "L": 81,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 82,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 83,
+      "count": 3
+    },
+    {
+      "B": 100,
+      "L": 84,
+      "count": 6
+    },
+    {
+      "B": 100,
+      "L": 85,
+      "count": 8
+    },
+    {
+      "B": 100,
+      "L": 86,
+      "count": 6
+    },
+    {
+      "B": 100,
+      "L": 87,
+      "count": 4
+    },
+    {
+      "B": 100,
+      "L": 88,
+      "count": 4
+    },
+    {
+      "B": 100,
+      "L": 89,
+      "count": 5
+    },
+    {
+      "B": 100,
+      "L": 90,
+      "count": 3
+    },
+    {
+      "B": 100,
+      "L": 91,
+      "count": 2
+    },
+    {
+      "B": 100,
+      "L": 92,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 93,
+      "count": 2
+    },
+    {
+      "B": 100,
+      "L": 94,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 95,
+      "count": 2
+    },
+    {
+      "B": 100,
+      "L": 96,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 97,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 98,
+      "count": 2
+    },
+    {
+      "B": 100,
+      "L": 100,
+      "count": 6
+    },
+    {
+      "B": 100,
+      "L": 101,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 102,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 103,
+      "count": 3
+    },
+    {
+      "B": 100,
+      "L": 104,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 106,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 107,
+      "count": 3
+    },
+    {
+      "B": 100,
+      "L": 108,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 110,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 112,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 119,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 120,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 126,
+      "count": 3
+    },
+    {
+      "B": 100,
+      "L": 129,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 142,
+      "count": 1
+    },
+    {
+      "B": 100,
+      "L": 153,
+      "count": 1
+    }
+  ],
+  "actual_tokens": 1228737,
+  "summary": {
+    "encode_total_seconds": 6.383146503940225,
+    "tokenize_seconds": 3.0062245167791843,
+    "qkv_seconds": 0.4426879680659612,
+    "attention_seconds": 1.0729210557080813,
+    "ffn_seconds": 1.0673192004263392,
+    "token_h2d_seconds": 0.04471295326948166,
+    "embedding_d2h_seconds": 0.1069536805152893,
+    "other_seconds": 0.6423271291758885,
+    "tokenize_percent": 47.09627947476194,
+    "qkv_percent": 6.935262535376499,
+    "attention_percent": 16.80865471356145,
+    "ffn_percent": 16.720894620975695,
+    "token_h2d_percent": 0.7004845218871445,
+    "embedding_d2h_percent": 1.6755636181821667,
+    "other_percent": 10.062860515255121,
+    "data_transfer_seconds": 0.15166663378477097,
+    "data_transfer_percent": 2.376048140069311,
+    "uninstrumented_seconds": 6.244758542627096,
+    "instrumentation_change_percent": 2.216065847357962,
+    "previous_parallel8_seconds": 5.971468680538237,
+    "change_vs_previous_percent": 6.894079922811902
+  },
+  "timing_stats": {
+    "encode_total_seconds": {
+      "median": 6.383146503940225,
+      "q1": 6.309476910158992,
+      "q3": 6.5299114771187305,
+      "iqr": 0.22043456695973873,
+      "min": 6.249661985784769,
+      "max": 6.699643991887569,
+      "samples": [
+        6.309476910158992,
+        6.249661985784769,
+        6.383146503940225,
+        6.5299114771187305,
+        6.699643991887569
+      ]
+    },
+    "tokenize_seconds": {
+      "median": 3.0062245167791843,
+      "q1": 2.9662573896348476,
+      "q3": 3.155549755319953,
+      "iqr": 0.18929236568510532,
+      "min": 2.879073340445757,
+      "max": 3.271252416074276,
+      "samples": [
+        2.9662573896348476,
+        2.879073340445757,
+        3.0062245167791843,
+        3.155549755319953,
+        3.271252416074276
+      ]
+    },
+    "qkv_seconds": {
+      "median": 0.4426879680659612,
+      "q1": 0.4399776958227146,
+      "q3": 0.4431395199559622,
+      "iqr": 0.0031618241332475594,
+      "min": 0.4378998081330214,
+      "max": 0.4492841278556732,
+      "samples": [
+        0.4378998081330214,
+        0.4399776958227146,
+        0.4426879680659612,
+        0.4431395199559622,
+        0.4492841278556732
+      ]
+    },
+    "attention_seconds": {
+      "median": 1.0729210557080813,
+      "q1": 1.0727623360753078,
+      "q3": 1.0742019194159693,
+      "iqr": 0.001439583340661521,
+      "min": 1.0676244153734282,
+      "max": 1.081173312550409,
+      "samples": [
+        1.0676244153734282,
+        1.0727623360753078,
+        1.0742019194159693,
+        1.0729210557080813,
+        1.081173312550409
+      ]
+    },
+    "ffn_seconds": {
+      "median": 1.0673192004263392,
+      "q1": 1.06444783963263,
+      "q3": 1.067891135960819,
+      "iqr": 0.0034432963281889606,
+      "min": 1.0551942728012806,
+      "max": 1.073942367888987,
+      "samples": [
+        1.0551942728012806,
+        1.067891135960819,
+        1.06444783963263,
+        1.0673192004263392,
+        1.073942367888987
+      ]
+    },
+    "token_h2d_seconds": {
+      "median": 0.04471295326948166,
+      "q1": 0.04386521503329277,
+      "q3": 0.045577745884656906,
+      "iqr": 0.0017125308513641357,
+      "min": 0.04247519560158253,
+      "max": 0.04932584427297115,
+      "samples": [
+        0.04247519560158253,
+        0.04386521503329277,
+        0.04471295326948166,
+        0.045577745884656906,
+        0.04932584427297115
+      ]
+    },
+    "embedding_d2h_seconds": {
+      "median": 0.1069536805152893,
+      "q1": 0.10023794509470463,
+      "q3": 0.10792313516139984,
+      "iqr": 0.007685190066695213,
+      "min": 0.09864001162350178,
+      "max": 0.11206261813640594,
+      "samples": [
+        0.10792313516139984,
+        0.10023794509470463,
+        0.1069536805152893,
+        0.09864001162350178,
+        0.11206261813640594
+      ]
+    },
+    "other_seconds": {
+      "median": 0.6458543173521729,
+      "q1": 0.6439176262617092,
+      "q3": 0.646764188200236,
+      "iqr": 0.002846561938526726,
+      "min": 0.6321026934534322,
+      "max": 0.6626033051088474,
+      "samples": [
+        0.6321026934534322,
+        0.6458543173521729,
+        0.6439176262617092,
+        0.646764188200236,
+        0.6626033051088474
+      ]
+    }
+  },
+  "baseline_runs": [
+    6.244758542627096
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "encode_total_seconds": 6.309476910158992,
+      "tokenize_seconds": 2.9662573896348476,
+      "qkv_seconds": 0.4378998081330214,
+      "attention_seconds": 1.0676244153734282,
+      "ffn_seconds": 1.0551942728012806,
+      "token_h2d_seconds": 0.04247519560158253,
+      "embedding_d2h_seconds": 0.10792313516139984,
+      "token_h2d_bytes": 47664144,
+      "embedding_d2h_bytes": 125896704,
+      "actual_tokens": 1228737,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 5,
+          "L": 15,
+          "count": 1
+        },
+        {
+          "B": 11,
+          "L": 19,
+          "count": 1
+        },
+        {
+          "B": 22,
+          "L": 23,
+          "count": 1
+        },
+        {
+          "B": 43,
+          "L": 42,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 48,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 51,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 52,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 53,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 54,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 55,
+          "count": 7
+        },
+        {
+          "B": 100,
+          "L": 56,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 57,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 58,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 59,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 60,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 61,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 62,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 63,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 64,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 65,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 66,
+          "count": 16
+        },
+        {
+          "B": 100,
+          "L": 67,
+          "count": 22
+        },
+        {
+          "B": 100,
+          "L": 68,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 69,
+          "count": 24
+        },
+        {
+          "B": 100,
+          "L": 70,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 71,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 72,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 73,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 74,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 75,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 76,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 77,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 78,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 79,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 80,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 81,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 82,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 83,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 84,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 85,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 86,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 87,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 88,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 89,
+          "count": 5
+        },
+        {
+          "B": 100,
+          "L": 90,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 91,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 92,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 93,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 94,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 95,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 96,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 97,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 98,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 100,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 101,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 102,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 103,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 104,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 106,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 107,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 108,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 110,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 112,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 119,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 120,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 126,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 129,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 142,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 153,
+          "count": 1
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 3.012741878032684,
+        "transformer_total_seconds": 3.012741878032684,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.4378998081330214,
+        "attention_seconds": 1.0676244153734282,
+        "ffn_seconds": 1.0551942728012806,
+        "other_transformer_seconds": 0.4520233817249537,
+        "attention_inclusive_seconds": 1.5055242235064497,
+        "partition_residual_seconds": 0.4520233817249537,
+        "percent_of_transformer": {
+          "qkv_projection": 14.534926185543958,
+          "attention": 35.436969332088466,
+          "ffn": 35.02438361862985,
+          "other": 15.00372086373773
+        },
+        "calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "expected_calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 1043268608,
+      "other_seconds": 0.6321026934534322
+    },
+    {
+      "repeat": 2,
+      "encode_total_seconds": 6.249661985784769,
+      "tokenize_seconds": 2.879073340445757,
+      "qkv_seconds": 0.4399776958227146,
+      "attention_seconds": 1.0727623360753078,
+      "ffn_seconds": 1.067891135960819,
+      "token_h2d_seconds": 0.04386521503329277,
+      "embedding_d2h_seconds": 0.10023794509470463,
+      "token_h2d_bytes": 47664144,
+      "embedding_d2h_bytes": 125896704,
+      "actual_tokens": 1228737,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 5,
+          "L": 15,
+          "count": 1
+        },
+        {
+          "B": 11,
+          "L": 19,
+          "count": 1
+        },
+        {
+          "B": 22,
+          "L": 23,
+          "count": 1
+        },
+        {
+          "B": 43,
+          "L": 42,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 48,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 51,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 52,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 53,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 54,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 55,
+          "count": 7
+        },
+        {
+          "B": 100,
+          "L": 56,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 57,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 58,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 59,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 60,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 61,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 62,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 63,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 64,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 65,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 66,
+          "count": 16
+        },
+        {
+          "B": 100,
+          "L": 67,
+          "count": 22
+        },
+        {
+          "B": 100,
+          "L": 68,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 69,
+          "count": 24
+        },
+        {
+          "B": 100,
+          "L": 70,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 71,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 72,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 73,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 74,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 75,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 76,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 77,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 78,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 79,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 80,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 81,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 82,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 83,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 84,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 85,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 86,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 87,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 88,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 89,
+          "count": 5
+        },
+        {
+          "B": 100,
+          "L": 90,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 91,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 92,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 93,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 94,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 95,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 96,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 97,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 98,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 100,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 101,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 102,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 103,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 104,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 106,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 107,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 108,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 110,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 112,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 119,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 120,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 126,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 129,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 142,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 153,
+          "count": 1
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 3.032022422075271,
+        "transformer_total_seconds": 3.032022422075271,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.4399776958227146,
+        "attention_seconds": 1.0727623360753078,
+        "ffn_seconds": 1.067891135960819,
+        "other_transformer_seconds": 0.4513912542164298,
+        "attention_inclusive_seconds": 1.5127400318980224,
+        "partition_residual_seconds": 0.4513912542164298,
+        "percent_of_transformer": {
+          "qkv_projection": 14.511030413870467,
+          "attention": 35.38108188992397,
+          "ffn": 35.220423443633365,
+          "other": 14.887464252572201
+        },
+        "calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "expected_calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 1043268608,
+      "other_seconds": 0.6458543173521729
+    },
+    {
+      "repeat": 3,
+      "encode_total_seconds": 6.383146503940225,
+      "tokenize_seconds": 3.0062245167791843,
+      "qkv_seconds": 0.4426879680659612,
+      "attention_seconds": 1.0742019194159693,
+      "ffn_seconds": 1.06444783963263,
+      "token_h2d_seconds": 0.04471295326948166,
+      "embedding_d2h_seconds": 0.1069536805152893,
+      "token_h2d_bytes": 47664144,
+      "embedding_d2h_bytes": 125896704,
+      "actual_tokens": 1228737,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 5,
+          "L": 15,
+          "count": 1
+        },
+        {
+          "B": 11,
+          "L": 19,
+          "count": 1
+        },
+        {
+          "B": 22,
+          "L": 23,
+          "count": 1
+        },
+        {
+          "B": 43,
+          "L": 42,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 48,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 51,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 52,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 53,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 54,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 55,
+          "count": 7
+        },
+        {
+          "B": 100,
+          "L": 56,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 57,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 58,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 59,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 60,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 61,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 62,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 63,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 64,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 65,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 66,
+          "count": 16
+        },
+        {
+          "B": 100,
+          "L": 67,
+          "count": 22
+        },
+        {
+          "B": 100,
+          "L": 68,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 69,
+          "count": 24
+        },
+        {
+          "B": 100,
+          "L": 70,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 71,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 72,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 73,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 74,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 75,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 76,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 77,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 78,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 79,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 80,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 81,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 82,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 83,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 84,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 85,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 86,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 87,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 88,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 89,
+          "count": 5
+        },
+        {
+          "B": 100,
+          "L": 90,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 91,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 92,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 93,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 94,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 95,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 96,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 97,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 98,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 100,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 101,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 102,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 103,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 104,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 106,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 107,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 108,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 110,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 112,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 119,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 120,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 126,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 129,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 142,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 153,
+          "count": 1
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 3.0358316478729237,
+        "transformer_total_seconds": 3.0358316478729237,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.4426879680659612,
+        "attention_seconds": 1.0742019194159693,
+        "ffn_seconds": 1.06444783963263,
+        "other_transformer_seconds": 0.45449392075836315,
+        "attention_inclusive_seconds": 1.5168898874819305,
+        "partition_residual_seconds": 0.45449392075836315,
+        "percent_of_transformer": {
+          "qkv_projection": 14.58209872659222,
+          "attention": 35.384107026113135,
+          "ffn": 35.06280858421259,
+          "other": 14.970985663082056
+        },
+        "calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "expected_calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 1043268608,
+      "other_seconds": 0.6439176262617092
+    },
+    {
+      "repeat": 4,
+      "encode_total_seconds": 6.5299114771187305,
+      "tokenize_seconds": 3.155549755319953,
+      "qkv_seconds": 0.4431395199559622,
+      "attention_seconds": 1.0729210557080813,
+      "ffn_seconds": 1.0673192004263392,
+      "token_h2d_seconds": 0.045577745884656906,
+      "embedding_d2h_seconds": 0.09864001162350178,
+      "token_h2d_bytes": 47664144,
+      "embedding_d2h_bytes": 125896704,
+      "actual_tokens": 1228737,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 5,
+          "L": 15,
+          "count": 1
+        },
+        {
+          "B": 11,
+          "L": 19,
+          "count": 1
+        },
+        {
+          "B": 22,
+          "L": 23,
+          "count": 1
+        },
+        {
+          "B": 43,
+          "L": 42,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 48,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 51,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 52,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 53,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 54,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 55,
+          "count": 7
+        },
+        {
+          "B": 100,
+          "L": 56,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 57,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 58,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 59,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 60,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 61,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 62,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 63,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 64,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 65,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 66,
+          "count": 16
+        },
+        {
+          "B": 100,
+          "L": 67,
+          "count": 22
+        },
+        {
+          "B": 100,
+          "L": 68,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 69,
+          "count": 24
+        },
+        {
+          "B": 100,
+          "L": 70,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 71,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 72,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 73,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 74,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 75,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 76,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 77,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 78,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 79,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 80,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 81,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 82,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 83,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 84,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 85,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 86,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 87,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 88,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 89,
+          "count": 5
+        },
+        {
+          "B": 100,
+          "L": 90,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 91,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 92,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 93,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 94,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 95,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 96,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 97,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 98,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 100,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 101,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 102,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 103,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 104,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 106,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 107,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 108,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 110,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 112,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 119,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 120,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 126,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 129,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 142,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 153,
+          "count": 1
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 3.0401497964858994,
+        "transformer_total_seconds": 3.0401497964858994,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.4431395199559622,
+        "attention_seconds": 1.0729210557080813,
+        "ffn_seconds": 1.0673192004263392,
+        "other_transformer_seconds": 0.45677002039551673,
+        "attention_inclusive_seconds": 1.5160605756640435,
+        "partition_residual_seconds": 0.45677002039551673,
+        "percent_of_transformer": {
+          "qkv_projection": 14.576239646749839,
+          "attention": 35.29171677488615,
+          "ffn": 35.10745429912863,
+          "other": 15.024589279235382
+        },
+        "calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "expected_calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 1043268608,
+      "other_seconds": 0.646764188200236
+    },
+    {
+      "repeat": 5,
+      "encode_total_seconds": 6.699643991887569,
+      "tokenize_seconds": 3.271252416074276,
+      "qkv_seconds": 0.4492841278556732,
+      "attention_seconds": 1.081173312550409,
+      "ffn_seconds": 1.073942367888987,
+      "token_h2d_seconds": 0.04932584427297115,
+      "embedding_d2h_seconds": 0.11206261813640594,
+      "token_h2d_bytes": 47664144,
+      "embedding_d2h_bytes": 125896704,
+      "actual_tokens": 1228737,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 5,
+          "L": 15,
+          "count": 1
+        },
+        {
+          "B": 11,
+          "L": 19,
+          "count": 1
+        },
+        {
+          "B": 22,
+          "L": 23,
+          "count": 1
+        },
+        {
+          "B": 43,
+          "L": 42,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 48,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 51,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 52,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 53,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 54,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 55,
+          "count": 7
+        },
+        {
+          "B": 100,
+          "L": 56,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 57,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 58,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 59,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 60,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 61,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 62,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 63,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 64,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 65,
+          "count": 18
+        },
+        {
+          "B": 100,
+          "L": 66,
+          "count": 16
+        },
+        {
+          "B": 100,
+          "L": 67,
+          "count": 22
+        },
+        {
+          "B": 100,
+          "L": 68,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 69,
+          "count": 24
+        },
+        {
+          "B": 100,
+          "L": 70,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 71,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 72,
+          "count": 14
+        },
+        {
+          "B": 100,
+          "L": 73,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 74,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 75,
+          "count": 10
+        },
+        {
+          "B": 100,
+          "L": 76,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 77,
+          "count": 11
+        },
+        {
+          "B": 100,
+          "L": 78,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 79,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 80,
+          "count": 9
+        },
+        {
+          "B": 100,
+          "L": 81,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 82,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 83,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 84,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 85,
+          "count": 8
+        },
+        {
+          "B": 100,
+          "L": 86,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 87,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 88,
+          "count": 4
+        },
+        {
+          "B": 100,
+          "L": 89,
+          "count": 5
+        },
+        {
+          "B": 100,
+          "L": 90,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 91,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 92,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 93,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 94,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 95,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 96,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 97,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 98,
+          "count": 2
+        },
+        {
+          "B": 100,
+          "L": 100,
+          "count": 6
+        },
+        {
+          "B": 100,
+          "L": 101,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 102,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 103,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 104,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 106,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 107,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 108,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 110,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 112,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 119,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 120,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 126,
+          "count": 3
+        },
+        {
+          "B": 100,
+          "L": 129,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 142,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 153,
+          "count": 1
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 3.069586909770962,
+        "transformer_total_seconds": 3.069586909770962,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.4492841278556732,
+        "attention_seconds": 1.081173312550409,
+        "ffn_seconds": 1.073942367888987,
+        "other_transformer_seconds": 0.4651871014758926,
+        "attention_inclusive_seconds": 1.5304574404060822,
+        "partition_residual_seconds": 0.4651871014758926,
+        "percent_of_transformer": {
+          "qkv_projection": 14.636631607514792,
+          "attention": 35.222111128662625,
+          "ffn": 34.98654377468399,
+          "other": 15.154713489138599
+        },
+        "calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "expected_calls": {
+          "model_forward": 414,
+          "transformer": 414,
+          "attention": 2484,
+          "qkv_projection": 7452,
+          "ffn": 2484
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 1043268608,
+      "other_seconds": 0.6626033051088474
+    }
+  ],
+  "timing_scope": {
+    "total": "Synchronized full text2feature wall time, including all transfers and CPU work; model load/disk read/warmup excluded.",
+    "percent_denominator": "median encode_total_seconds from these same instrumented replays",
+    "attention": "Complete eager attention module minus Q/K/V projections; includes O projection.",
+    "transfers": "Synchronous host wall time for token H2D and embedding D2H, including CPU allocation and dispatch.",
+    "other": "Total minus measured phase medians; includes embeddings/norms/residuals/pooling/concatenation/bookkeeping and synchronization."
+  }
+}

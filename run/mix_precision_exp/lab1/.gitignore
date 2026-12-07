@@ -1,0 +1,6 @@
+results/
+runs/
+figures/
+__pycache__/
+*.pyc
+history/six_task_figures_20261113/

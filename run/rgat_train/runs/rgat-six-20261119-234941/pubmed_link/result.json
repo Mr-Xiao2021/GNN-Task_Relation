@@ -1,0 +1,22 @@
+{
+  "task": "pubmed_link",
+  "backend": "RGAT",
+  "completed_epochs": 210,
+  "best_epoch": 10,
+  "metric": "auc",
+  "best_valid_score": 0.9870656728744507,
+  "test": {
+    "score": 0.9879056215286255,
+    "loss": 0.14499225884894681,
+    "samples": 8866
+  },
+  "load_texts": false,
+  "early_stopped": true,
+  "early_stop_bad_epochs": 10,
+  "checkpoint": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_link/best_model.pt",
+  "full_split_counts": {
+    "train": 75350,
+    "val": 4432,
+    "test": 8866
+  }
+}

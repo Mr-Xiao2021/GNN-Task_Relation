@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "task": "arxiv",
+  "backend": "RGAT",
+  "provenance": {
+    "task": "arxiv",
+    "config": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/config.json",
+      "sha256": "e78b37821acc25049256f3f8d3e1c762471ac4ce659da5547802f833cc22ad30",
+      "bytes": 14697
+    },
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/arxiv/best_model.pt",
+      "sha256": "9b4dcfed9271ef8bd3dd760c7b7b5684275f822fb67fc1ab479d0fd4db481e4b",
+      "bytes": 333409992,
+      "epoch": 10,
+      "registered_sha256": "9b4dcfed9271ef8bd3dd760c7b7b5684275f822fb67fc1ab479d0fd4db481e4b",
+      "best_validation_score": 0.7407631128561362
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/arxiv/artifacts/vertices.pt",
+      "sha256": "3469b4c7ab8cd485c147c3ac9d17bc02fb347b408fd6dbd1876b9ba961cc4621",
+      "bytes": 2864786
+    },
+    "features": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/arxiv/arxiv.pt",
+      "sha256": "2df939f16501c8768f2161069dabd7020dcb3332f44134fbd965815cb4dcce26",
+      "bytes": 531549256,
+      "identity_sha256": "0ddce35b4f9f44ea49857a569c33ccc9a059a731714037b028a742ca777ad13e",
+      "fields": [
+        "node_text_feat",
+        "edge_text_feat",
+        "noi_node_text_feat",
+        "class_node_text_feat",
+        "prompt_edge_text_feat"
+      ],
+      "group_sizes": [
+        169343,
+        1,
+        1,
+        3240,
+        3
+      ],
+      "dtype": "float32",
+      "precision": "fp32"
+    },
+    "sampling": {
+      "format": "sharded",
+      "files": [
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000000.pt",
+          "sha256": "fb6a9ee1fdf007c5fc3fa1421c356a9219c4face6aded1ef23968510e7582d69",
+          "bytes": 21509832
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000001.pt",
+          "sha256": "be91fdd81fafff49a8c5f55db1495cc3a63bb908e0107c6b08ba2a18f5172199",
+          "bytes": 22157768
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000002.pt",
+          "sha256": "35de726624c7364d4e43c809d917bf0c005e38aaec27aa5a84e4e278356f2dba",
+          "bytes": 21205960
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000003.pt",
+          "sha256": "f07db7ec8f57ea2cca843eab73c27c6798be1270a6f188b6cd8d47414ca2ceef",
+          "bytes": 21499464
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000004.pt",
+          "sha256": "dd170694facc1e30e3777f299ae470d8ef8c65a9796cd62714139690da5cdf4e",
+          "bytes": 21499208
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000005.pt",
+          "sha256": "b907ed5516031774815d78aadb8307e40c8b4916d53b887cc23b0abeb56f9d7a",
+          "bytes": 21708744
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000006.pt",
+          "sha256": "198af58ef6ca7ae57d745fdf93674066d89985a532e839783e62138ed8ed51eb",
+          "bytes": 21481032
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000007.pt",
+          "sha256": "79b3148ebf10cfeca6d6f24f51ac5ec450af7ab7ed92827d8b95788cb371a3bd",
+          "bytes": 20523848
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000008.pt",
+          "sha256": "55503d0c8d40ac0ca30bb64e6649d9b38a49abf7e9d55d4e83e10cc6a1abd53a",
+          "bytes": 21440712
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000009.pt",
+          "sha256": "b257a6f4edee373ada5be5bf6cdbff4c13f36bc0d8a2dead89cfbcff344d3f32",
+          "bytes": 21401672
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000010.pt",
+          "sha256": "5d3a09996c5d5730aac6ab85d1940e29eb29b4bac74c017eaed95143aae5036e",
+          "bytes": 21253704
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000011.pt",
+          "sha256": "c57da5d8bc48e5bf5e247785fe031d9a49c512ea9bdd98173085a411f1ffef98",
+          "bytes": 21244296
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000012.pt",
+          "sha256": "301188bc052b4307ffd94f6c308e3e74ce62cc14113837c35be7a007e820da6e",
+          "bytes": 21757064
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000013.pt",
+          "sha256": "7186ddfc7b363bc82dd9d3dbde8487ff328e7a686a1e3d87544726c64bf0931b",
+          "bytes": 21799560
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000014.pt",
+          "sha256": "14fdb74ecc3733cd71e307e375c9c08a54cf38a50af5f5f570bd865eee8e9002",
+          "bytes": 21639112
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000015.pt",
+          "sha256": "1fe7b4e279f51dd01778a0c2d859b114a4a3f3ad2ef3a7a80aab65cd6fbc4527",
+          "bytes": 21959176
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000016.pt",
+          "sha256": "b42e76db686eae086f1ddc266e3e41169b5a3113ebd693b8980e1e6b84edda04",
+          "bytes": 21074248
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000017.pt",
+          "sha256": "ecef67f531696e514690f8b7b9bb8a6dce56dcb89e3a9062ddfc18d6f0d4bae7",
+          "bytes": 21322056
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000018.pt",
+          "sha256": "482dc381ca8e851a57fac79388057fc88c9e72f2d1861df58f9de7d6bb5b5795",
+          "bytes": 21621896
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000019.pt",
+          "sha256": "b661ef4e1cbc3f8ecfe035d1f7fd7f4402212be8dcf8b99562fcbf00a528652e",
+          "bytes": 21561672
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000020.pt",
+          "sha256": "ec8969d40874a448c366952769a74aef0d5f43a0d74a29eb95d2307266839fa5",
+          "bytes": 21909704
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000021.pt",
+          "sha256": "591a1aed83d53814c3d9b35965fd18616ce7aaa79296a3bb8473c84310b0a7ee",
+          "bytes": 21711496
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000022.pt",
+          "sha256": "7f7d45c77529f0a1d10e9bf98a37a3c1b90c04b63edf88901c4490c80e798740",
+          "bytes": 22270984
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000023.pt",
+          "sha256": "825cc52ddf259c31825aaacc717637df681a496d8fbbdcdf8fb2f40e50c20a18",
+          "bytes": 21495048
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000024.pt",
+          "sha256": "0060b25b8865b20f3f513d1af9d55e2cfe6894baeb6f05a2ed42f6fc8b8749e9",
+          "bytes": 21468872
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000025.pt",
+          "sha256": "39b5c9b7bb94302a36220c8e6662d895ada0030dcb59facd72953f2d7b965cc3",
+          "bytes": 21673096
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000026.pt",
+          "sha256": "b19400ce699704d77b99aaed9a5b07bc2a667d8af712d7f3d09abcfbd1215d91",
+          "bytes": 21800520
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000027.pt",
+          "sha256": "9745ce7286ab65622e930aceed08ce89544638c09c623247ec4c9da7d58950a6",
+          "bytes": 21446408
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000028.pt",
+          "sha256": "1441cebda0db8db30abb4717c23a8eaed48af4a4bc9e86441c90d7b9b2c91fe2",
+          "bytes": 21239048
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000029.pt",
+          "sha256": "24975dea6c1614e48e32f2ceb4da7ca89ffabf7efac102e204ebf6356f7f80c1",
+          "bytes": 21538568
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000030.pt",
+          "sha256": "8ed35db85a3035156ce7864074a423a020a30d34596a09d42cbe12a69177515f",
+          "bytes": 21542024
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000031.pt",
+          "sha256": "1a5d34ada6691157a0b2775c77229eb7ffeec2687a4d5ae5e889fe9a8326c0a1",
+          "bytes": 21441096
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000032.pt",
+          "sha256": "1f82e329bcd54262d73cb504b66799e96b849a27391e7b74678d1ceb4b798d35",
+          "bytes": 21648392
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000033.pt",
+          "sha256": "837ef2abf0d82a77e8eefb3c2f53aaf8ced004f003114f2278fbe711bfaa19ae",
+          "bytes": 21294728
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000034.pt",
+          "sha256": "2a7e00d21e48e2eed31007d90fd9e73a9bd765c2952e5f0759317eca73f8f0b2",
+          "bytes": 21825416
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000035.pt",
+          "sha256": "6932b606d7eebb8792b7da69e2f0d9364bcb8518aff5fb0b26cee9e45f512266",
+          "bytes": 21643656
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000036.pt",
+          "sha256": "a17301177e8405e4d499dba9ca3fb3ff54edb5d4de51b0f0b286818c10bff947",
+          "bytes": 21741960
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000037.pt",
+          "sha256": "3e8eb39f20077bc372e40be26c54802ba31c806908e598be66775a3e7db32c96",
+          "bytes": 21437640
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000038.pt",
+          "sha256": "c0272b07ab0750b501a9036ec7337e7aa8de6154e32151678c04ce3357aab972",
+          "bytes": 20994376
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000039.pt",
+          "sha256": "b8b945ae06ed0297f6a2b766592e0358e3dd9bce1d6b29bbb422897b27c72bba",
+          "bytes": 21794184
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000040.pt",
+          "sha256": "f09c8bbf6259290e14b2d142c3be16fa5daff35cd4e9c8466f10b13fd9e43261",
+          "bytes": 21756872
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000041.pt",
+          "sha256": "53160000d7585fd9afca25c8b65f077ebb82f783d54cbc8cfe834bfcd7bb1b12",
+          "bytes": 21244552
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000042.pt",
+          "sha256": "4e8ec12ad7a6e9b15a0d7830376a167c6143296ba789c71c9a6f5c9e9475e9ec",
+          "bytes": 21693832
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000043.pt",
+          "sha256": "eb9880b5d3511f2064440dd14b3f220dd5d0ca89325d53d5ddc2d2c1f8bcd6d5",
+          "bytes": 21464712
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000044.pt",
+          "sha256": "a90d2a6381ac22d44b680f70122fae3e7c3ec393aa00927fb16eddd4e505fea7",
+          "bytes": 21501064
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000045.pt",
+          "sha256": "7fac38f60f54edef32d29dc386063cea66495cb97901d6a4f2c09664be083e33",
+          "bytes": 21470792
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000046.pt",
+          "sha256": "038d691d7c4030bdacd9c3f20094fc1f4b457f446c95c6c1bf1988f16b2763e6",
+          "bytes": 21755656
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/graphs/shard_000047.pt",
+          "sha256": "cc5e7aa3f153428daf587d9684fe1e765bd553b239b75aa26dcf8300fda663dd",
+          "bytes": 10709451
+        }
+      ],
+      "query_count_per_repeat": 48603,
+      "repeats": 1,
+      "eval_batch_size": 8
+    },
+    "transformer_instantiated": false,
+    "backend": "RGAT",
+    "fixed_input_rgcn_checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/arxiv/artifacts/FP32/best_model.pt",
+      "sha256": "eb5a6599930913f0783525e3f2bd7c5c4737efe9b983853b608c5cef681604c1",
+      "bytes": 290574462,
+      "epoch": 7
+    },
+    "data_metadata": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/arxiv/data_metadata.pt",
+      "sha256": "659607ec698178d0ccc2d6b2336ea0fa93a59cc77672c3d0bca32cee629bba1d",
+      "bytes": 2714368
+    },
+    "weights_registry": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/weights_manifest.json",
+      "sha256": "918ae830cedd40a0d8f1465259ba67dd45860e4d268fc71cddebd0685139f0fa",
+      "bytes": 7607
+    },
+    "architecture": {
+      "backend": "RGAT",
+      "convolution": "RGATEdgeConv",
+      "num_layers": 6,
+      "num_relations": 5,
+      "emb_dim": 768,
+      "heads": 8,
+      "head_dim": 96,
+      "share_att": false,
+      "add_self_loops": false,
+      "JK": "last",
+      "dropout": 0.0,
+      "batch_norm": true,
+      "rwpe": null,
+      "llm_name": "ST",
+      "parameter_count": 27771649
+    },
+    "verified_training_identity": {
+      "graph_edges_sha256": "cfc0ac897136b300ba2f1dada556ca7780bd0e7e7c33356c4458278dd52dc000",
+      "sampling_topology_sha256": "cfc0ac897136b300ba2f1dada556ca7780bd0e7e7c33356c4458278dd52dc000",
+      "degree_sha256": "cfa49a892a05e3a7fdcd5ae4ac4c2f50057e0ca23f1ced310cf584c85149093f",
+      "split_sha256": {
+        "train": "3c867038bdba1a7818a8c8f3b3836764795bca8bcdd8eb77423614ba06fc366d",
+        "valid": "ab24a00cd8f749e3a4be507d9f4c8aff9a1199b858f240fc9714711a2d6f8879",
+        "test": "989c70a4f791b7293fbe833ee88e6457e47a8ba56a88f19db691910e6698bbb5"
+      },
+      "negative_edges_sha256": {}
+    },
+    "reference": {
+      "source": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/config.json",
+      "field": "baseline_reference.rgat",
+      "values": {
+        "correct": 35439,
+        "total": 48603
+      },
+      "registry_training_test_score": null,
+      "note": "Fixed graph/order/batch baseline; registry training test score uses different sampling."
+    }
+  },
+  "code": {
+    "rgat_run.py": "6eeba0da5cab973ee5bc6323c2db8f4e12a33e24308d4cf5144a2d724bb53a90",
+    "rgat_model.py": "5e9c790e9800b4108915ed381ba8036a8925b2d0bc5b9b5c4d60ae71983443cf",
+    "rgat_data.py": "389a26b35f8d7e2cbc6e2857d742a5d9747fcceb46027d706fd12ac8932b679b",
+    "model.py": "b10e05c1bdcb063029f2c030f62e4537295f0836ad0007768e71b9b4159adb29",
+    "data.py": "671680cfa40b19cfc34fd8919970c0ce5486652ecae081b1fe35c91e7889927f"
+  },
+  "modes": [
+    "fp32",
+    "a8w8_row"
+  ],
+  "max_batches_per_repeat": 0,
+  "device": "cuda:1",
+  "torch": "2.1.2+cu118",
+  "tf32": false,
+  "threads": 4,
+  "near_lossless_threshold_pp": 0.5,
+  "feature_precision": "FP32 Transformer outputs, reused without re-encoding",
+  "quantization": {
+    "range": [
+      -127,
+      127
+    ],
+    "weight": "symmetric absmax per mathematical output column",
+    "activation": "dynamic absmax per row (or optional per tensor)",
+    "scope": "input/edge projections, learned attention vectors, weighted messages, sum aggregation, 6 RGAT layers, class-node MLP",
+    "fp32_operations": "BN, softmax, attention scores/probabilities, bias, accumulations, final logits",
+    "execution": "FP32 quantize/dequantize simulation",
+    "training": false
+  }
+}

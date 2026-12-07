@@ -1,0 +1,9 @@
+{
+  "combined_vertex_csv_vs_embedded_histograms": "passed",
+  "per_graph_distribution_csv_vs_vertex_counts": "passed",
+  "node_id_coverage_and_uniqueness": "passed",
+  "graphs": 10,
+  "metrics": 20,
+  "vertex_csv_rows": 487847,
+  "dataset_unique_nodes": 232711
+}

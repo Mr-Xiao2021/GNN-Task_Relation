@@ -1,0 +1,278 @@
+[
+  {
+    "task": "cora_node",
+    "counts": {
+      "train": 140,
+      "val": 500,
+      "test": 2068
+    },
+    "classes": 7,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          83,
+          768
+        ],
+        "edge_attr": [
+          204,
+          768
+        ],
+        "classes": 7
+      },
+      "val": {
+        "x": [
+          28,
+          768
+        ],
+        "edge_attr": [
+          74,
+          768
+        ],
+        "classes": 7
+      },
+      "test": {
+        "x": [
+          60,
+          768
+        ],
+        "edge_attr": [
+          190,
+          768
+        ],
+        "classes": 7
+      }
+    },
+    "seconds": 0.5432039685547352
+  },
+  {
+    "task": "cora_link",
+    "counts": {
+      "train": 8972,
+      "val": 528,
+      "test": 1056
+    },
+    "classes": 2,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          77,
+          768
+        ],
+        "edge_attr": [
+          190,
+          768
+        ],
+        "classes": 2
+      },
+      "val": {
+        "x": [
+          5,
+          768
+        ],
+        "edge_attr": [
+          8,
+          768
+        ],
+        "classes": 2
+      },
+      "test": {
+        "x": [
+          53,
+          768
+        ],
+        "edge_attr": [
+          162,
+          768
+        ],
+        "classes": 2
+      }
+    },
+    "seconds": 0.10402297228574753
+  },
+  {
+    "task": "pubmed_node",
+    "counts": {
+      "train": 60,
+      "val": 500,
+      "test": 19157
+    },
+    "classes": 3,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          64,
+          768
+        ],
+        "edge_attr": [
+          170,
+          768
+        ],
+        "classes": 3
+      },
+      "val": {
+        "x": [
+          41,
+          768
+        ],
+        "edge_attr": [
+          150,
+          768
+        ],
+        "classes": 3
+      },
+      "test": {
+        "x": [
+          74,
+          768
+        ],
+        "edge_attr": [
+          178,
+          768
+        ],
+        "classes": 3
+      }
+    },
+    "seconds": 0.9029598217457533
+  },
+  {
+    "task": "pubmed_link",
+    "counts": {
+      "train": 75350,
+      "val": 4432,
+      "test": 8866
+    },
+    "classes": 2,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          93,
+          768
+        ],
+        "edge_attr": [
+          226,
+          768
+        ],
+        "classes": 2
+      },
+      "val": {
+        "x": [
+          31,
+          768
+        ],
+        "edge_attr": [
+          96,
+          768
+        ],
+        "classes": 2
+      },
+      "test": {
+        "x": [
+          55,
+          768
+        ],
+        "edge_attr": [
+          148,
+          768
+        ],
+        "classes": 2
+      }
+    },
+    "seconds": 0.845291018486023
+  },
+  {
+    "task": "arxiv",
+    "counts": {
+      "train": 90941,
+      "val": 29799,
+      "test": 48603
+    },
+    "classes": 40,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          242,
+          768
+        ],
+        "edge_attr": [
+          1070,
+          768
+        ],
+        "classes": 40
+      },
+      "val": {
+        "x": [
+          59,
+          768
+        ],
+        "edge_attr": [
+          122,
+          768
+        ],
+        "classes": 40
+      },
+      "test": {
+        "x": [
+          149,
+          768
+        ],
+        "edge_attr": [
+          496,
+          768
+        ],
+        "classes": 40
+      }
+    },
+    "seconds": 3.119390659034252
+  },
+  {
+    "task": "wn18rr",
+    "counts": {
+      "train": 86835,
+      "val": 3034,
+      "test": 3134
+    },
+    "classes": 11,
+    "load_texts": false,
+    "first_batch_shapes": {
+      "train": {
+        "x": [
+          54,
+          768
+        ],
+        "edge_attr": [
+          134,
+          768
+        ],
+        "classes": 11
+      },
+      "val": {
+        "x": [
+          151,
+          768
+        ],
+        "edge_attr": [
+          598,
+          768
+        ],
+        "classes": 11
+      },
+      "test": {
+        "x": [
+          193,
+          768
+        ],
+        "edge_attr": [
+          490,
+          768
+        ],
+        "classes": 11
+      }
+    },
+    "seconds": 1.3511960096657276
+  }
+]

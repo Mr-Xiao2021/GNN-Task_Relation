@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "no_stop_through_epoch": 200,
+  "no_improvement_stop_epoch": 210,
+  "improvement_at_205_stop_epoch": 215,
+  "resumed_counter_stop_epoch": 210
+}

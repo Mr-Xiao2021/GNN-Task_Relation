@@ -1,0 +1,62 @@
+[
+  {
+    "task": "cora_node",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 2068,
+    "native_vertex_rows": 64168,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 0.436579294
+  },
+  {
+    "task": "cora_link",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 1056,
+    "native_vertex_rows": 56056,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 0.32728758100000005
+  },
+  {
+    "task": "pubmed_node",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 19157,
+    "native_vertex_rows": 864331,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 4.327772103
+  },
+  {
+    "task": "pubmed_link",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 8866,
+    "native_vertex_rows": 773072,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 3.3260425110000007
+  },
+  {
+    "task": "arxiv",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 48603,
+    "native_vertex_rows": 4559764,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 23.684989564
+  },
+  {
+    "task": "wn18rr",
+    "source_sha256_matches_manifest": true,
+    "graph_queries": 3134,
+    "native_vertex_rows": 254964,
+    "all_policies_preserve_every_query_once": true,
+    "all_fixed_policies_preserve_graph_batch_cardinality": true,
+    "length_sort_does_not_increase_padding": true,
+    "duration_seconds": 1.1000028770000025
+  }
+]

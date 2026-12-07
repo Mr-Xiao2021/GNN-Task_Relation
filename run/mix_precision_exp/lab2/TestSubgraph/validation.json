@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "manifest_sha256": "f527106df14438821740e0abf9b5c175b08fafd2961059e669f402ee8343c15e",
+  "validation_method": "Independent CSR row-index traversal with Python sets and sorted candidates; full RNG replay",
+  "checks": [
+    "input/output/code/provenance SHA256",
+    "input provenance alignment and known full-test counts",
+    "integer format and exact line counts",
+    "every sampled ID and its order",
+    "root prefix and vertex ID range",
+    "summary endpoints and auxiliary-inclusive size",
+    "items.csv coverage, labels, source item IDs and counts",
+    "manifest aggregate statistics"
+  ],
+  "total_test_items": 82884,
+  "tasks": {
+    "cora_node": {
+      "passed": true,
+      "num_test_items": 2068,
+      "summary_columns": 2,
+      "auxiliary_nodes_per_item": 8,
+      "total_real_node_rows": 64168,
+      "total_per_item_unique_nodes": 59489,
+      "items_with_duplicate_ids": 182,
+      "min_real_nodes": 2,
+      "max_real_nodes": 166,
+      "mean_real_nodes": 31.02901353965184,
+      "elapsed_seconds": 0.089
+    },
+    "cora_link": {
+      "passed": true,
+      "num_test_items": 1056,
+      "summary_columns": 3,
+      "auxiliary_nodes_per_item": 3,
+      "total_real_node_rows": 56056,
+      "total_per_item_unique_nodes": 50964,
+      "items_with_duplicate_ids": 181,
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 53.083333333333336,
+      "elapsed_seconds": 0.08
+    },
+    "pubmed_node": {
+      "passed": true,
+      "num_test_items": 19157,
+      "summary_columns": 2,
+      "auxiliary_nodes_per_item": 4,
+      "total_real_node_rows": 864331,
+      "total_per_item_unique_nodes": 797677,
+      "items_with_duplicate_ids": 2750,
+      "min_real_nodes": 3,
+      "max_real_nodes": 201,
+      "mean_real_nodes": 45.118285744114424,
+      "elapsed_seconds": 1.119
+    },
+    "pubmed_link": {
+      "passed": true,
+      "num_test_items": 8866,
+      "summary_columns": 3,
+      "auxiliary_nodes_per_item": 3,
+      "total_real_node_rows": 773072,
+      "total_per_item_unique_nodes": 690863,
+      "items_with_duplicate_ids": 3913,
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 87.19512745319197,
+      "elapsed_seconds": 1.242
+    },
+    "arxiv": {
+      "passed": true,
+      "num_test_items": 48603,
+      "summary_columns": 2,
+      "auxiliary_nodes_per_item": 41,
+      "total_real_node_rows": 4559764,
+      "total_per_item_unique_nodes": 4356455,
+      "items_with_duplicate_ids": 22455,
+      "min_real_nodes": 3,
+      "max_real_nodes": 201,
+      "mean_real_nodes": 93.8165133839475,
+      "elapsed_seconds": 87.686
+    },
+    "wn18rr": {
+      "passed": true,
+      "num_test_items": 3134,
+      "summary_columns": 3,
+      "auxiliary_nodes_per_item": 12,
+      "total_real_node_rows": 254964,
+      "total_per_item_unique_nodes": 228514,
+      "items_with_duplicate_ids": 1054,
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 81.35417996171027,
+      "elapsed_seconds": 0.405
+    }
+  },
+  "validated_at": "2026-11-23T21:44:54+08:00",
+  "elapsed_seconds": 91.825
+}

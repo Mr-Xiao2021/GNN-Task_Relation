@@ -1,0 +1,116 @@
+{
+  "task": "cora_node",
+  "global_nodes": 2708,
+  "seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+  ],
+  "hop": 2,
+  "max_nodes_per_hop": 100,
+  "training_pass": "shuffle=True, one visit per training target, no optimizer/model execution",
+  "test_pass": "shuffle=False, one visit per test target",
+  "all_nodes_pass": "diagnostic: each of 2708 original nodes serves as target once, including validation nodes",
+  "train_batch_size": 128,
+  "test_batch_size": 4,
+  "workers": 0,
+  "auxiliary_nodes": "excluded",
+  "include_first_visit": true,
+  "subgraph_visits": "one count per original ID per subgraph (within-item ID deduplication)",
+  "row_visits": "one count per sampled node row; retain within-item duplicate IDs",
+  "denominator_all_nodes": 2708,
+  "denominator_visited_nodes": "union of original IDs in this pass",
+  "sampling_replacement": "original sampler unchanged: np.random.choice defaults to replacement=True",
+  "split_sizes": {
+    "train": 140,
+    "valid": 500,
+    "test": 2068
+  },
+  "sources": {
+    "manifest": {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/cora_node_rank_20261113/manifest.json",
+      "sha256": "eea55cdca11f918f9cd4e5fa242a84bf09eb2e083d07d5971b69fae7fa11c588"
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/vertices.pt",
+      "sha256": "9cc5882095bcde1ddbae3687fb77024bf94564622c99f3a80d961b2a5fdb51b3"
+    },
+    "saved_test": {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/cora_node_rank_20261113/sampling.pt",
+      "sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9"
+    }
+  },
+  "sampled_files": [
+    {
+      "path": "train_seed_10001.npz",
+      "sha256": "162083cd7719461994392d4a7f9312e751e6b1633d1fbb33354c313715b3b3e1"
+    },
+    {
+      "path": "test_seed_10001.npz",
+      "sha256": "a43b19cac5e362d8c1d61a339268a123cb8d437f218e5ac279262cf2081a8d40"
+    },
+    {
+      "path": "all_nodes_seed_10001.npz",
+      "sha256": "8dbf74e0d5e5744b217a2934440e043a94f04a9bf0d4499b7d25fef36788037e"
+    },
+    {
+      "path": "train_seed_10002.npz",
+      "sha256": "b3f7d261a2813159c8a177d2b2449658a035d274d2b3f47e41001f4afa475628"
+    },
+    {
+      "path": "test_seed_10002.npz",
+      "sha256": "176bfaa4b5bf4e7fb6eff09dec1589b33465b8f5f3f8afd36134c007b03fe25d"
+    },
+    {
+      "path": "all_nodes_seed_10002.npz",
+      "sha256": "3377e0436ac94cc9c11112558413adac03e76afb2544aa63763afc24d3f06c6c"
+    },
+    {
+      "path": "train_seed_10003.npz",
+      "sha256": "4cc6b763a5228c7df32000d050c873ca87e8dd17449f895267b10dfeabbabd3a"
+    },
+    {
+      "path": "test_seed_10003.npz",
+      "sha256": "ec73edc078bc86027d91d8e971f69d81951049b2d7ca75575761c94660d9ce34"
+    },
+    {
+      "path": "all_nodes_seed_10003.npz",
+      "sha256": "b84a9e929a391204b9046f2c6334e0cf6d39199b23d90d7f3197a882aba3ba5d"
+    },
+    {
+      "path": "train_seed_10004.npz",
+      "sha256": "ae20e3de00451e14e957b818d9690a57ab810a0a15b6540afb3fd9f93834c85f"
+    },
+    {
+      "path": "test_seed_10004.npz",
+      "sha256": "dc5c420a9033bc3657ed6db379ce83b45af3f28a8dc4b2f9c49234d45e0abfd5"
+    },
+    {
+      "path": "all_nodes_seed_10004.npz",
+      "sha256": "16b593c5d00f55538a76663dfe67bc9e49732f29351e25402790879cd0c91a56"
+    },
+    {
+      "path": "train_seed_10005.npz",
+      "sha256": "a0268a58b73cf1ab36481c6011b69233770785ae21af8e7258022eb22ad6d190"
+    },
+    {
+      "path": "test_seed_10005.npz",
+      "sha256": "907abf79d7b787b781fa011d2a23c2182d28aab65af58692e0ededb8ce78d8e9"
+    },
+    {
+      "path": "all_nodes_seed_10005.npz",
+      "sha256": "290f69312103061d88977892be0894074e6f24572b1dd4476c5f8656178e2702"
+    }
+  ],
+  "source_hashes": {
+    "run/mix_precision_exp/lab2/cora_node_revisit.py": "c4940d25271e8f88c1daa7faae07a6bb7a9eb06fbdcb085888e2dd010af4bfd6",
+    "run/qat/tasks.py": "f2bb6e9f4bbf52ebef1816172dc9fd66aa04b68eab292b7ee5a0b2b8cbecc128",
+    "run/cora_node_train.py": "90fcb06183596ee9ba7765ce6272f0732664bc1efa6adc1acde543e2db2aa543",
+    "ofa_datasets.py": "b56325cc2edeea0f6f0fc97cab8a1a3085b61c3853c1c6887361b58830b24fb4",
+    "gp/utils/graph.py": "8f079bd3e78b30033a3a451f6fcc078daa6cc8089af764478b352cee779082b0"
+  },
+  "torch_version": "2.1.2+cu118",
+  "numpy_version": "1.24.3"
+}

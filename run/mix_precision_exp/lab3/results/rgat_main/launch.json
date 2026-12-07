@@ -1,0 +1,30 @@
+{
+  "pid": 3856877,
+  "command": [
+    "/data1/xxr_data/new_conda/ofa/bin/python",
+    "-B",
+    "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab3/rgat_run.py",
+    "--tasks",
+    "cora_node",
+    "cora_link",
+    "pubmed_node",
+    "pubmed_link",
+    "arxiv",
+    "wn18rr",
+    "--modes",
+    "a8w8_row",
+    "--device",
+    "cuda:1",
+    "--threads",
+    "4",
+    "--output",
+    "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab3/results/rgat_main",
+    "--max-batches",
+    "0",
+    "--max-drop-pp",
+    "0.5"
+  ],
+  "time": "2026-11-29T13:48:57+08:00",
+  "log": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab3/results/rgat_main/console.log",
+  "output": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab3/results/rgat_main"
+}

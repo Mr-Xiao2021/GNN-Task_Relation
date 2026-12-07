@@ -12,7 +12,6 @@ from torchmetrics.functional.classification import binary_auroc
 
 from gp.utils.utils import set_random_seed
 from run.cora_node_train import build_model
-from run.qat.tasks import TASKS, TaskData
 from utils import SentenceEncoder
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +22,9 @@ def project_path(value):
     return path.resolve() if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
 
-def parse_eval_params(task_name, default_checkpoint, argv=None):
+def parse_eval_params(task_name, default_checkpoint, argv=None, *, task_specs=None):
+    if task_specs is None:
+        from run.qat.tasks import TASKS as task_specs
     parser = argparse.ArgumentParser(description=f"{task_name}: saved FP32 test inference")
     parser.add_argument("--checkpoint", default=str(default_checkpoint), help="FP32 best/last_model.pt")
     parser.add_argument("--vertices", help="Saved vertices.pt; inferred beside checkpoint or its parent")
@@ -77,7 +78,7 @@ def parse_eval_params(task_name, default_checkpoint, argv=None):
     values.update(
         checkpoint=checkpoint, vertices=vertices, saved_split=saved["split"],
         saved_negative_edges=saved["negative_edges"], device=str(device),
-        num_classes=TASKS[task_name][1], metric_name=TASKS[task_name][2],
+        num_classes=task_specs[task_name][1], metric_name=task_specs[task_name][2],
     )
     return SimpleNamespace(**values)
 
@@ -102,6 +103,7 @@ def setup_inference(params):
 
 
 def build_fp32_data(task_name, params, encoder):
+    from run.qat.tasks import TaskData
     task = TaskData(task_name, PROJECT_ROOT, params.seed)
     if task.metric == "auc":
         if params.saved_negative_edges is None:

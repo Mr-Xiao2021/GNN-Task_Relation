@@ -1,0 +1,127 @@
+{
+  "params": {
+    "output": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_link",
+    "device": "cuda:0",
+    "epochs": 300,
+    "early_stop_start": 200,
+    "early_stop_patience": 10,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "accumulation_steps": 8,
+    "threads": 2,
+    "num_workers": 0,
+    "seed": 1,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "num_layers": 6,
+    "heads": 8,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "feature_root": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32",
+    "progress_every": 25,
+    "memory_gb": 10.0,
+    "resume": null,
+    "preflight": false,
+    "task": "pubmed_link",
+    "emb_dim": 768,
+    "llm_name": "ST",
+    "rwpe": null,
+    "JK": "last",
+    "dropout": 0.0,
+    "share_att": false,
+    "add_self_loops": false,
+    "load_texts": false,
+    "load_text": false,
+    "train_sample_size": -1,
+    "eval_sample_size": -1,
+    "num_classes": 2
+  },
+  "architecture": {
+    "backend": "RGAT",
+    "convolution": "RGATEdgeConv",
+    "num_layers": 6,
+    "num_relations": 5,
+    "emb_dim": 768,
+    "heads": 8,
+    "head_dim": 96,
+    "share_att": false,
+    "add_self_loops": false,
+    "JK": "last",
+    "dropout": 0.0,
+    "batch_norm": true,
+    "rwpe": null,
+    "llm_name": "ST",
+    "parameter_count": 27771649
+  },
+  "data": {
+    "task": "pubmed_link",
+    "dataset": "Pubmed",
+    "num_classes": 2,
+    "metric": "auc",
+    "load_texts": false,
+    "load_text": false,
+    "online_text_encoding": false,
+    "node_count": 19717,
+    "counts": {
+      "train": 75350,
+      "val": 4432,
+      "test": 8866
+    },
+    "split_protocol": "85/5/10 undirected-pair split; fixed disjoint negatives; training edges only for topology",
+    "feature_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_link.pt",
+    "feature_sha256": "dfc566edd54963130c411c4f84127a3c248fbc940af5870466f3d769752754c7",
+    "feature_identity_sha256": "b93fae66294489465dac9e926c70e6dcb991c40ba9f875e7036228fcce7334df",
+    "feature_group_shapes": {
+      "node_text_feat": [
+        19717,
+        768
+      ],
+      "edge_text_feat": [
+        1,
+        768
+      ],
+      "noi_node_text_feat": [
+        2,
+        768
+      ],
+      "class_node_text_feat": [
+        5,
+        768
+      ],
+      "prompt_edge_text_feat": [
+        1,
+        768
+      ]
+    },
+    "numeric_dataset_cache": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/Pubmed/ST/processed/geometric_data_processed.pt",
+    "original_source_files": [
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/single_graph/Pubmed/pubmed.pt",
+        "sha256": "f51598398a93a91141af719a211750c5e72c17c1a5a93bca1284e61dd947aa21"
+      }
+    ],
+    "manifest_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/pubmed_link/manifest.json",
+    "manifest_sha256": "d31e8e8480b019471bb5e0358939bab769407a94e13a09a6335cfc367083075c",
+    "graph_edges_sha256": "bac2c8b358275783366f44a72b917be4902a1cd2870e201a4f5d24cc267e7a76",
+    "sampling_topology_sha256": "b68f248a6d4e9d570beee57a162067096f5cad5a9a5d3485dfe6fcc9f54c5a00",
+    "split_sha256": {
+      "train": "17a008d58459928d66645da4082408e514f966dbe4ef6053c66e85f4b6dfc479",
+      "valid": "0c9129824d03918a437a890bc221b98217b47f7f29d4de131f70b2599a6a13d1",
+      "test": "68bf443920ca2f0b38b4388be4894df87343ecd156423340ff824e2debe4a8fc"
+    },
+    "negative_edges_sha256": {
+      "train": "a6d318d4374496bc5b56061993696d33942f46f113d8d09c1c3f07c0ae955b0c",
+      "valid": "9d999bfde7d4c8d8dc4eed7bb7fb8fc1538e322786d438a4f14b1360f7257619",
+      "test": "5c77b05090d75e9a04828bd99cd5fe4d6609477d6684d57d1e8551127024d0a6"
+    },
+    "degree_sha256": "6c16a7bde942e803781eff77e17838156f01c7f9ca16ca92650718bb3651ffca",
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "seed": 1
+  },
+  "matmul_precision": "high",
+  "precision": "FP32 parameters/features",
+  "effective_batch_size": 128,
+  "batchnorm_batch_size": 16,
+  "torch_version": "2.1.2+cu118"
+}

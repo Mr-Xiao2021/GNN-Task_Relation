@@ -1,0 +1,166 @@
+{
+  "task": "cora_node",
+  "launch": {
+    "task": "cora_node",
+    "checkpoint": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt",
+    "vertices": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/vertices.pt",
+    "eval_batch_size": 4,
+    "encode_batch_size": 8,
+    "repeats": 1
+  },
+  "original": {
+    "architecture_sampling": {
+      "seed": 1,
+      "hop": 2,
+      "max_nodes_per_hop": 100,
+      "eval_batch_size": 4,
+      "num_classes": 7,
+      "emb_dim": 768,
+      "num_layers": 6,
+      "rwpe": null,
+      "dropout": 0.0,
+      "JK": "last",
+      "llm_name": "ST"
+    },
+    "splits": {
+      "train": "9520aaf005e4866d90b841357ae8456aaa3ef2cdffe7fd707587e80c5fe9ad2c",
+      "valid": "61699b979daea8b75b1da142ff19d8c45e94ca3d126d8d4d58c71d62e22088af",
+      "test": "66a38de30b8f1a56dc2414093f8551b7c072e684aa2eb55bb0f6294850a8cc24"
+    },
+    "graph_edges_sha256": "8e3be6f2599016f5e82c5742f3b9866c00051d9e1b00baf6be191b16e6ea4eec",
+    "graph_labels_sha256": "7ad5620178d137e4f1ff5a1f364db126b829decbc874bc4f52ae0ea491e082ab",
+    "degree_sha256": "06929d8436fa60b13511a981de7dbe44e1efc70977c1b8902773a8c45886d077",
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt",
+      "sha256": "9c67b1bc430963c17596004a6f3ee6e174d5e8922977b0c7daddef561eadd034"
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/vertices.pt",
+      "sha256": "9cc5882095bcde1ddbae3687fb77024bf94564622c99f3a80d961b2a5fdb51b3"
+    },
+    "dependency_sha256": {
+      "cache_validation": "ce0c9807d04e20254a5c5991af0e234a77eef2056565913a94915bf255096f62",
+      "run/cora_node_train.py": "90fcb06183596ee9ba7765ce6272f0732664bc1efa6adc1acde543e2db2aa543",
+      "run/qat/tasks.py": "f2bb6e9f4bbf52ebef1816172dc9fd66aa04b68eab292b7ee5a0b2b8cbecc128",
+      "run/eval/eval_utils.py": "bb6e6244cfe23bd3d3205bc086d01ab3154debbc031eb9bca02e0ef5798864e0",
+      "models/model.py": "55cfed9772fc3f55c6356ea3282c8f5b2af5997a930605edf7ca3a23cb65579f",
+      "ofa_datasets.py": "b56325cc2edeea0f6f0fc97cab8a1a3085b61c3853c1c6887361b58830b24fb4",
+      "data/ofa_data.py": "1ebf6a3822260cdc97442f136f1ee52b7e95f686222564a7a9585f83795e27ef",
+      "gp/nn/layer/pyg.py": "bd1de241680f87d48f81e7f236c05bc9abbf5beb61d2f16f70ef81f1025bbd62",
+      "gp/nn/models/GNN.py": "79a255c40fb17b1364f21e296e34cbf844803def86c99ec9806c78d8609a0b40",
+      "gp/nn/models/util_model.py": "364fe33571a1e78c423994352e6d9fffef80252c4dacaef7351ebdb3b80b18ec",
+      "gp/utils/graph.py": "8f079bd3e78b30033a3a451f6fcc078daa6cc8089af764478b352cee779082b0",
+      "gp/utils/utils.py": "316b9ae2acf434cdef87e28387187e0c8db5a6728b91d95ec50a86b4a883189e"
+    },
+    "schema": 1,
+    "features": {
+      "fp32": {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora_node.pt",
+        "bytes": 8691976,
+        "sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+        "identity_sha256": "0dc446fb8edfd284f2a81323cc7f59c28b8745577992ed6767ca6262b1008ef6"
+      }
+    }
+  },
+  "query_count": 2068,
+  "node_to_bin_sha256": "ceff384fad19bb935ea5b40dab776e8232eb26b279d6fbc94be25452c3f05d2e",
+  "sampling_sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9",
+  "sampling": {
+    "format": "monolithic",
+    "file": "graphs/sampling.pt",
+    "sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9",
+    "input_fingerprint": "0fd6cc1607e683c59658f8879cb71e539fc2392fb44d084c94ec0ea292c815ff"
+  },
+  "statistics": [
+    {
+      "sampled_node_occurrences": 12829,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 211,
+      "distinct_target_nodes_in_bin": 211,
+      "touched_query_count": 1723,
+      "distinct_touched_targets": 1723
+    },
+    {
+      "sampled_node_occurrences": 9358,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 199,
+      "distinct_target_nodes_in_bin": 199,
+      "touched_query_count": 1633,
+      "distinct_touched_targets": 1633
+    },
+    {
+      "sampled_node_occurrences": 9280,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 207,
+      "distinct_target_nodes_in_bin": 207,
+      "touched_query_count": 1558,
+      "distinct_touched_targets": 1558
+    },
+    {
+      "sampled_node_occurrences": 7217,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 204,
+      "distinct_target_nodes_in_bin": 204,
+      "touched_query_count": 1588,
+      "distinct_touched_targets": 1588
+    },
+    {
+      "sampled_node_occurrences": 6127,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 207,
+      "distinct_target_nodes_in_bin": 207,
+      "touched_query_count": 1527,
+      "distinct_touched_targets": 1527
+    },
+    {
+      "sampled_node_occurrences": 5833,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 202,
+      "distinct_target_nodes_in_bin": 202,
+      "touched_query_count": 1514,
+      "distinct_touched_targets": 1514
+    },
+    {
+      "sampled_node_occurrences": 5617,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 211,
+      "distinct_target_nodes_in_bin": 211,
+      "touched_query_count": 1389,
+      "distinct_touched_targets": 1389
+    },
+    {
+      "sampled_node_occurrences": 3952,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 212,
+      "distinct_target_nodes_in_bin": 212,
+      "touched_query_count": 1333,
+      "distinct_touched_targets": 1333
+    },
+    {
+      "sampled_node_occurrences": 2587,
+      "sampled_unique_nodes": 270,
+      "target_occurrences": 203,
+      "distinct_target_nodes_in_bin": 203,
+      "touched_query_count": 1123,
+      "distinct_touched_targets": 1123
+    },
+    {
+      "sampled_node_occurrences": 1368,
+      "sampled_unique_nodes": 267,
+      "target_occurrences": 212,
+      "distinct_target_nodes_in_bin": 212,
+      "touched_query_count": 887,
+      "distinct_touched_targets": 887
+    }
+  ],
+  "baseline_reference": {
+    "rgcn": {
+      "correct": 1373,
+      "total": 2068
+    },
+    "rgat": {
+      "correct": 1498,
+      "total": 2068
+    }
+  }
+}

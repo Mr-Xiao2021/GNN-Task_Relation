@@ -1,0 +1,483 @@
+{
+  "schema": 2,
+  "created_at": "2026-11-26T20:09:08.785324+08:00",
+  "note": "Measured FP32 baselines on fixed test graphs.",
+  "backends": {
+    "rgcn": {
+      "cora_node": {
+        "backend": "rgcn",
+        "task": "cora_node",
+        "repeats": {
+          "0": {
+            "accuracy": 0.663926499032882,
+            "loss": 0.3566871180308972,
+            "correct": 1373,
+            "total": 2068,
+            "loss_sum": 5163.402720615268,
+            "loss_count": 14476,
+            "seconds": 6.768810173496604
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt",
+          "sha256": "9c67b1bc430963c17596004a6f3ee6e174d5e8922977b0c7daddef561eadd034"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "cora_node",
+          "run_fingerprint": "9d820f03171357bd478b4f0e49b45c604f8264513183052a547b6d20fae32c39",
+          "input_fingerprint": "0fd6cc1607e683c59658f8879cb71e539fc2392fb44d084c94ec0ea292c815ff",
+          "sampling_sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9",
+          "repeats": 1,
+          "test_queries_per_repeat": 2068
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_node.pt",
+          "bytes": 8691976,
+          "sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+          "identity_sha256": "0dc446fb8edfd284f2a81323cc7f59c28b8745577992ed6767ca6262b1008ef6"
+        },
+        "eval_batch_size": 4,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_node/config.json",
+          "sha256": "a23832d7e5344aacba51476dfc4e8a83e2ad4cdb4bb4f49a16177ae847363cb7"
+        }
+      },
+      "cora_link": {
+        "backend": "rgcn",
+        "task": "cora_link",
+        "repeats": {
+          "0": {
+            "accuracy": 0.8181818181818182,
+            "loss": 0.6246555197180949,
+            "correct": 864,
+            "total": 1056,
+            "loss_sum": 1319.2724576446162,
+            "loss_count": 2112,
+            "seconds": 2.2301203003153205,
+            "auc": 0.9127980470657349
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/FP32/best_model.pt",
+          "sha256": "e7cc7b813dae4f736a5700e34a0f6b0ca546931de984a8b8cee9382c799af053"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "cora_link",
+          "run_fingerprint": "c240f4bedba39276214a9884b06916662d544bb018bedd91fa357dabf119e072",
+          "input_fingerprint": "8602bc69b8733757cefe8717849ee522d951db78ac27f033608f98dc6bf1099f",
+          "sampling_sha256": "fc6a7b57185ca80f4de5c0afbf56eaf440e07c5c92391de049a872ce0b259681",
+          "repeats": 1,
+          "test_queries_per_repeat": 1056
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_link.pt",
+          "bytes": 8691976,
+          "sha256": "36194b3b55e22d151ab3cca5881281c0fb835e5358f17205ff05e67a2cbaeb9c",
+          "identity_sha256": "6568b2ca79c85774a5c03379fc13afef77967baae9afb1f0a045bea79c41c7d7"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_link/config.json",
+          "sha256": "a372d9af48c03d8d57e4b081741aaa564d6ddcf56455e44b16637b7346c2975b"
+        }
+      },
+      "pubmed_node": {
+        "backend": "rgcn",
+        "task": "pubmed_node",
+        "repeats": {
+          "0": {
+            "accuracy": 0.7316907657775226,
+            "loss": 0.4565789074287377,
+            "correct": 14017,
+            "total": 19157,
+            "loss_sum": 26240.046388836985,
+            "loss_count": 57471,
+            "seconds": 37.425995846278965
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_pubmed_resume150_20261107_122357/pubmed_node/artifacts/FP32/best_model.pt",
+          "sha256": "d7bc1407a80052257825002d929167f1b5821f287217ce01d15f00caf25bf63d"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "pubmed_node",
+          "run_fingerprint": "e16d58415c6aa1af65aaeb7443a896ddd70fc788927cc6775acd74b46a420a8e",
+          "input_fingerprint": "18ebe823edc46d9f21fed0b1576068d3a1d67049b4377f11aa24d48247b6b1b0",
+          "sampling_sha256": "a42140c548e75880cea9a9c04fe76b055619b5928a33c2aedbda0c4c642f6779",
+          "repeats": 1,
+          "test_queries_per_repeat": 19157
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_node.pt",
+          "bytes": 60760200,
+          "sha256": "1e775b58037102e47a192c89f6b4d91669639bd204d8e01a56d6aa63b9eb9516",
+          "identity_sha256": "fd4918133eb7773ad06a9dbfce5b99b3be62838f28b0ceb750546f302e88bf5b"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_node/config.json",
+          "sha256": "b1b6c88c1e3e5d8eec99f1a864bf33e519135ecfc78eba037bf320bd4eb0d183"
+        }
+      },
+      "pubmed_link": {
+        "backend": "rgcn",
+        "task": "pubmed_link",
+        "repeats": {
+          "0": {
+            "accuracy": 0.9308594631175277,
+            "loss": 0.24101307516315162,
+            "correct": 8253,
+            "total": 8866,
+            "loss_sum": 4273.6438487930045,
+            "loss_count": 17732,
+            "seconds": 18.348010315559804,
+            "auc": 0.9796319603919983
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/pubmed_link/artifacts/FP32/best_model.pt",
+          "sha256": "c17368d15c30474f4f93cddca86929652b5840b6e2b97be0654790a3981568c7"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "pubmed_link",
+          "run_fingerprint": "28e0a619d705fa5c1cb19bf6683e87fa32f6d9477258fad9c0c9733ae9604ef7",
+          "input_fingerprint": "1240f3e3a4eca9854902591c5519e84995faa2422452218cdcad7dfceaf8d3c2",
+          "sampling_sha256": "6e5102d246872fb724216cdf12b0d57baafabe9be035cd726972d7edd2a9bd8e",
+          "repeats": 1,
+          "test_queries_per_repeat": 8866
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_link.pt",
+          "bytes": 60760200,
+          "sha256": "dfc566edd54963130c411c4f84127a3c248fbc940af5870466f3d769752754c7",
+          "identity_sha256": "b93fae66294489465dac9e926c70e6dcb991c40ba9f875e7036228fcce7334df"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/config.json",
+          "sha256": "60abcf2d9bf87ca3386045a17d28ed9d26f16c09e06bff2c602e644979efa049"
+        }
+      },
+      "arxiv": {
+        "backend": "rgcn",
+        "task": "arxiv",
+        "repeats": {
+          "0": {
+            "accuracy": 0.7192354381416785,
+            "loss": 0.03628339623851677,
+            "correct": 34957,
+            "total": 48603,
+            "loss_sum": 70539.27629522522,
+            "loss_count": 1944120,
+            "seconds": 104.94862851314247
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/arxiv/artifacts/FP32/best_model.pt",
+          "sha256": "eb5a6599930913f0783525e3f2bd7c5c4737efe9b983853b608c5cef681604c1"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "arxiv",
+          "run_fingerprint": "46cc7942ffb29582a1de5dc661ad732594d0cfa8aac91b4e64fffde8ee74dbcd",
+          "input_fingerprint": "1acab342025ca42d9cefcac1f893f385c3d20d0aef588b3e32f11dacc9cdd9d3",
+          "sampling_sha256": "07ee72c47214280ec41e901fd4998e26bac22c77d545a082bdbf7508772c3e63",
+          "repeats": 1,
+          "test_queries_per_repeat": 48603
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/arxiv/arxiv.pt",
+          "bytes": 531549256,
+          "sha256": "2df939f16501c8768f2161069dabd7020dcb3332f44134fbd965815cb4dcce26",
+          "identity_sha256": "0ddce35b4f9f44ea49857a569c33ccc9a059a731714037b028a742ca777ad13e"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/config.json",
+          "sha256": "e78b37821acc25049256f3f8d3e1c762471ac4ce659da5547802f833cc22ad30"
+        }
+      },
+      "wn18rr": {
+        "backend": "rgcn",
+        "task": "wn18rr",
+        "repeats": {
+          "0": {
+            "accuracy": 0.9747925973197192,
+            "loss": 0.021517447974202585,
+            "correct": 3055,
+            "total": 3134,
+            "loss_sum": 741.79250146266,
+            "loss_count": 34474,
+            "seconds": 6.4962320029735565
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/FP32/best_model.pt",
+          "sha256": "32b549613f6b2de690130807c6e395de718ffa50d0e1240c2204cc01ddb90319"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "wn18rr",
+          "run_fingerprint": "cb70e05084fd6a83925929a9d12c3d79626f9d59fe57977023ff8c6e28db83d1",
+          "input_fingerprint": "e05abf34d038499655e81c949090802a58795ca70bbd61055020048390140c76",
+          "sampling_sha256": "e87ed99d8ac82ed6dd183903eaa1d620e9e3625818eac1d905a3a268869e9c54",
+          "repeats": 1,
+          "test_queries_per_repeat": 3134
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/wn18rr/wn18rr.pt",
+          "bytes": 126228424,
+          "sha256": "c26193c8d941ac25ca25f737687a06a5595353af70005907bccfe3130df36ec6",
+          "identity_sha256": "ff1abade363565c56de0b440811b284c28851404a60eba54a7d0005e3a62915a"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/config.json",
+          "sha256": "42d6d960fc94adf7c19db20de3f07e073208ccb9d97487b0cb3866454e7b0756"
+        }
+      }
+    },
+    "rgat": {
+      "cora_node": {
+        "backend": "rgat",
+        "task": "cora_node",
+        "repeats": {
+          "0": {
+            "accuracy": 0.7243713733075435,
+            "loss": 0.2649127076247809,
+            "correct": 1498,
+            "total": 2068,
+            "loss_sum": 3834.876355576329,
+            "loss_count": 14476,
+            "seconds": 52.33776463754475
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/cora_node/best_model.pt",
+          "sha256": "ba76af67eae37078abee87040c532932804d38fc06baa7834514f3c5db6b97b8"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "cora_node",
+          "run_fingerprint": "9d820f03171357bd478b4f0e49b45c604f8264513183052a547b6d20fae32c39",
+          "input_fingerprint": "0fd6cc1607e683c59658f8879cb71e539fc2392fb44d084c94ec0ea292c815ff",
+          "sampling_sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9",
+          "repeats": 1,
+          "test_queries_per_repeat": 2068
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_node.pt",
+          "bytes": 8691976,
+          "sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+          "identity_sha256": "0dc446fb8edfd284f2a81323cc7f59c28b8745577992ed6767ca6262b1008ef6"
+        },
+        "eval_batch_size": 4,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_node/config.json",
+          "sha256": "a23832d7e5344aacba51476dfc4e8a83e2ad4cdb4bb4f49a16177ae847363cb7"
+        }
+      },
+      "cora_link": {
+        "backend": "rgat",
+        "task": "cora_link",
+        "repeats": {
+          "0": {
+            "accuracy": 0.8882575757575758,
+            "loss": 0.27746780970505136,
+            "correct": 938,
+            "total": 1056,
+            "loss_sum": 586.0120140970685,
+            "loss_count": 2112,
+            "seconds": 8.551944833248854,
+            "auc": 0.9594632387161255
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/cora_link/best_model.pt",
+          "sha256": "1d9a34623577b31e05b582c39d33337dfb83910c1b06e1cbce3213cb66abfd41"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "cora_link",
+          "run_fingerprint": "c240f4bedba39276214a9884b06916662d544bb018bedd91fa357dabf119e072",
+          "input_fingerprint": "8602bc69b8733757cefe8717849ee522d951db78ac27f033608f98dc6bf1099f",
+          "sampling_sha256": "fc6a7b57185ca80f4de5c0afbf56eaf440e07c5c92391de049a872ce0b259681",
+          "repeats": 1,
+          "test_queries_per_repeat": 1056
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_link.pt",
+          "bytes": 8691976,
+          "sha256": "36194b3b55e22d151ab3cca5881281c0fb835e5358f17205ff05e67a2cbaeb9c",
+          "identity_sha256": "6568b2ca79c85774a5c03379fc13afef77967baae9afb1f0a045bea79c41c7d7"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_link/config.json",
+          "sha256": "a372d9af48c03d8d57e4b081741aaa564d6ddcf56455e44b16637b7346c2975b"
+        }
+      },
+      "pubmed_node": {
+        "backend": "rgat",
+        "task": "pubmed_node",
+        "repeats": {
+          "0": {
+            "accuracy": 0.732369368899097,
+            "loss": 0.44261575697189276,
+            "correct": 14030,
+            "total": 19157,
+            "loss_sum": 25437.57016893165,
+            "loss_count": 57471,
+            "seconds": 263.99681570753455
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_node/best_model.pt",
+          "sha256": "91894333ceebd85fbff9c3645573f6afbc2c34608e34e433b69ae80c65e07912"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "pubmed_node",
+          "run_fingerprint": "e16d58415c6aa1af65aaeb7443a896ddd70fc788927cc6775acd74b46a420a8e",
+          "input_fingerprint": "18ebe823edc46d9f21fed0b1576068d3a1d67049b4377f11aa24d48247b6b1b0",
+          "sampling_sha256": "a42140c548e75880cea9a9c04fe76b055619b5928a33c2aedbda0c4c642f6779",
+          "repeats": 1,
+          "test_queries_per_repeat": 19157
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_node.pt",
+          "bytes": 60760200,
+          "sha256": "1e775b58037102e47a192c89f6b4d91669639bd204d8e01a56d6aa63b9eb9516",
+          "identity_sha256": "fd4918133eb7773ad06a9dbfce5b99b3be62838f28b0ceb750546f302e88bf5b"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_node/config.json",
+          "sha256": "b1b6c88c1e3e5d8eec99f1a864bf33e519135ecfc78eba037bf320bd4eb0d183"
+        }
+      },
+      "pubmed_link": {
+        "backend": "rgat",
+        "task": "pubmed_link",
+        "repeats": {
+          "0": {
+            "accuracy": 0.949695465824498,
+            "loss": 0.14526925301830598,
+            "correct": 8420,
+            "total": 8866,
+            "loss_sum": 2575.9143945206015,
+            "loss_count": 17732,
+            "seconds": 122.57779800146818,
+            "auc": 0.9879603981971741
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_link/best_model.pt",
+          "sha256": "2f5828291c71c1af99e2d1515c9ff54311e66f0e221956c1880decc653fd16c9"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "pubmed_link",
+          "run_fingerprint": "28e0a619d705fa5c1cb19bf6683e87fa32f6d9477258fad9c0c9733ae9604ef7",
+          "input_fingerprint": "1240f3e3a4eca9854902591c5519e84995faa2422452218cdcad7dfceaf8d3c2",
+          "sampling_sha256": "6e5102d246872fb724216cdf12b0d57baafabe9be035cd726972d7edd2a9bd8e",
+          "repeats": 1,
+          "test_queries_per_repeat": 8866
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_link.pt",
+          "bytes": 60760200,
+          "sha256": "dfc566edd54963130c411c4f84127a3c248fbc940af5870466f3d769752754c7",
+          "identity_sha256": "b93fae66294489465dac9e926c70e6dcb991c40ba9f875e7036228fcce7334df"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/config.json",
+          "sha256": "60abcf2d9bf87ca3386045a17d28ed9d26f16c09e06bff2c602e644979efa049"
+        }
+      },
+      "arxiv": {
+        "backend": "rgat",
+        "task": "arxiv",
+        "repeats": {
+          "0": {
+            "accuracy": 0.7291525214492932,
+            "loss": 0.036897329528242956,
+            "correct": 35439,
+            "total": 48603,
+            "loss_sum": 71732.8362824477,
+            "loss_count": 1944120,
+            "seconds": 650.4118792638183
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/arxiv/best_model.pt",
+          "sha256": "9b4dcfed9271ef8bd3dd760c7b7b5684275f822fb67fc1ab479d0fd4db481e4b"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "arxiv",
+          "run_fingerprint": "46cc7942ffb29582a1de5dc661ad732594d0cfa8aac91b4e64fffde8ee74dbcd",
+          "input_fingerprint": "1acab342025ca42d9cefcac1f893f385c3d20d0aef588b3e32f11dacc9cdd9d3",
+          "sampling_sha256": "07ee72c47214280ec41e901fd4998e26bac22c77d545a082bdbf7508772c3e63",
+          "repeats": 1,
+          "test_queries_per_repeat": 48603
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/arxiv/arxiv.pt",
+          "bytes": 531549256,
+          "sha256": "2df939f16501c8768f2161069dabd7020dcb3332f44134fbd965815cb4dcce26",
+          "identity_sha256": "0ddce35b4f9f44ea49857a569c33ccc9a059a731714037b028a742ca777ad13e"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/arxiv/config.json",
+          "sha256": "e78b37821acc25049256f3f8d3e1c762471ac4ce659da5547802f833cc22ad30"
+        }
+      },
+      "wn18rr": {
+        "backend": "rgat",
+        "task": "wn18rr",
+        "repeats": {
+          "0": {
+            "accuracy": 0.9818123803446075,
+            "loss": 0.017408760394926014,
+            "correct": 3077,
+            "total": 3134,
+            "loss_sum": 600.1496058546794,
+            "loss_count": 34474,
+            "seconds": 41.59266844019294
+          }
+        },
+        "checkpoint": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/wn18rr/best_model.pt",
+          "sha256": "104718eb85b3eca0d002d85d1be0434d1ce5d16ffa892887cb43aa822f8c4e0a"
+        },
+        "source": {
+          "strategy": "select_quant",
+          "task": "wn18rr",
+          "run_fingerprint": "cb70e05084fd6a83925929a9d12c3d79626f9d59fe57977023ff8c6e28db83d1",
+          "input_fingerprint": "e05abf34d038499655e81c949090802a58795ca70bbd61055020048390140c76",
+          "sampling_sha256": "e87ed99d8ac82ed6dd183903eaa1d620e9e3625818eac1d905a3a268869e9c54",
+          "repeats": 1,
+          "test_queries_per_repeat": 3134
+        },
+        "fp32_feature": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/wn18rr/wn18rr.pt",
+          "bytes": 126228424,
+          "sha256": "c26193c8d941ac25ca25f737687a06a5595353af70005907bccfe3130df36ec6",
+          "identity_sha256": "ff1abade363565c56de0b440811b284c28851404a60eba54a7d0005e3a62915a"
+        },
+        "eval_batch_size": 8,
+        "migrated_input_config": {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/config.json",
+          "sha256": "42d6d960fc94adf7c19db20de3f07e073208ccb9d97487b0cb3866454e7b0756"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "params": {
+    "output": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_node",
+    "device": "cuda:0",
+    "epochs": 300,
+    "early_stop_start": 200,
+    "early_stop_patience": 10,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "accumulation_steps": 8,
+    "threads": 2,
+    "num_workers": 0,
+    "seed": 1,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "num_layers": 6,
+    "heads": 8,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "feature_root": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32",
+    "progress_every": 25,
+    "memory_gb": 10.0,
+    "resume": null,
+    "preflight": false,
+    "task": "pubmed_node",
+    "emb_dim": 768,
+    "llm_name": "ST",
+    "rwpe": null,
+    "JK": "last",
+    "dropout": 0.0,
+    "share_att": false,
+    "add_self_loops": false,
+    "load_texts": false,
+    "load_text": false,
+    "train_sample_size": -1,
+    "eval_sample_size": -1,
+    "num_classes": 3
+  },
+  "architecture": {
+    "backend": "RGAT",
+    "convolution": "RGATEdgeConv",
+    "num_layers": 6,
+    "num_relations": 5,
+    "emb_dim": 768,
+    "heads": 8,
+    "head_dim": 96,
+    "share_att": false,
+    "add_self_loops": false,
+    "JK": "last",
+    "dropout": 0.0,
+    "batch_norm": true,
+    "rwpe": null,
+    "llm_name": "ST",
+    "parameter_count": 27771649
+  },
+  "data": {
+    "task": "pubmed_node",
+    "dataset": "Pubmed",
+    "num_classes": 3,
+    "metric": "accuracy",
+    "load_texts": false,
+    "load_text": false,
+    "online_text_encoding": false,
+    "node_count": 19717,
+    "counts": {
+      "train": 60,
+      "val": 500,
+      "test": 19157
+    },
+    "split_protocol": "official node splits; full transductive graph topology; held-out labels excluded from training",
+    "feature_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_node.pt",
+    "feature_sha256": "1e775b58037102e47a192c89f6b4d91669639bd204d8e01a56d6aa63b9eb9516",
+    "feature_identity_sha256": "fd4918133eb7773ad06a9dbfce5b99b3be62838f28b0ceb750546f302e88bf5b",
+    "feature_group_shapes": {
+      "node_text_feat": [
+        19717,
+        768
+      ],
+      "edge_text_feat": [
+        1,
+        768
+      ],
+      "noi_node_text_feat": [
+        2,
+        768
+      ],
+      "class_node_text_feat": [
+        5,
+        768
+      ],
+      "prompt_edge_text_feat": [
+        1,
+        768
+      ]
+    },
+    "numeric_dataset_cache": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/Pubmed/ST/processed/geometric_data_processed.pt",
+    "original_source_files": [
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/single_graph/Pubmed/pubmed.pt",
+        "sha256": "f51598398a93a91141af719a211750c5e72c17c1a5a93bca1284e61dd947aa21"
+      }
+    ],
+    "manifest_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/pubmed_node/manifest.json",
+    "manifest_sha256": "cf72abd928d6d64ffb1f0e9a8015f8bcd57eed4f010390444082af33d5cfac35",
+    "graph_edges_sha256": "bac2c8b358275783366f44a72b917be4902a1cd2870e201a4f5d24cc267e7a76",
+    "sampling_topology_sha256": "bac2c8b358275783366f44a72b917be4902a1cd2870e201a4f5d24cc267e7a76",
+    "split_sha256": {
+      "train": "3679e6ba97f425578dc39207a751e2e824ce3cf716cd09086c2bb4fe5e5eb4cc",
+      "valid": "800abd2bcb0118ee7278870311c143e196978861e1575f539efd3c621650b815",
+      "test": "cc687588ccf8cbdcf5ab9e6733d2e3529d82b7802659981c960d0340d9b01a94"
+    },
+    "negative_edges_sha256": {},
+    "degree_sha256": "9008127c3714e152affce873975b4a294de7a5d4cfc30f2884c50509cf40963b",
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "seed": 1
+  },
+  "matmul_precision": "high",
+  "precision": "FP32 parameters/features",
+  "effective_batch_size": 128,
+  "batchnorm_batch_size": 16,
+  "torch_version": "2.1.2+cu118"
+}

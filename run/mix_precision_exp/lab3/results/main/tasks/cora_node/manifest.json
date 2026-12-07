@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "task": "cora_node",
+  "backend": "RGCN",
+  "provenance": {
+    "task": "cora_node",
+    "config": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_node/config.json",
+      "sha256": "a23832d7e5344aacba51476dfc4e8a83e2ad4cdb4bb4f49a16177ae847363cb7",
+      "bytes": 6301
+    },
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/FP32/best_model.pt",
+      "sha256": "9c67b1bc430963c17596004a6f3ee6e174d5e8922977b0c7daddef561eadd034",
+      "bytes": 290574462,
+      "epoch": 48
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_full_20261017/cora_node/artifacts/vertices.pt",
+      "sha256": "9cc5882095bcde1ddbae3687fb77024bf94564622c99f3a80d961b2a5fdb51b3",
+      "bytes": 70610
+    },
+    "features": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_node.pt",
+      "sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+      "bytes": 8691976,
+      "identity_sha256": "0dc446fb8edfd284f2a81323cc7f59c28b8745577992ed6767ca6262b1008ef6",
+      "fields": [
+        "node_text_feat",
+        "edge_text_feat",
+        "noi_node_text_feat",
+        "class_node_text_feat",
+        "prompt_edge_text_feat"
+      ],
+      "group_sizes": [
+        2708,
+        1,
+        2,
+        107,
+        3
+      ],
+      "dtype": "float32",
+      "precision": "fp32"
+    },
+    "sampling": {
+      "format": "monolithic",
+      "files": [
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/cora_node/graphs/sampling.pt",
+          "sha256": "c67f860b17001eddd51674944cab9cafbe40f71ddee35009e8481079d31577c9",
+          "bytes": 13574650
+        }
+      ],
+      "query_count_per_repeat": 2068,
+      "repeats": 1,
+      "eval_batch_size": 4
+    },
+    "transformer_instantiated": false
+  },
+  "code": {
+    "run.py": "478bd1173d3370505d5862e2e2c7dca68d40d4e9fc5d16c318178e562c116716",
+    "model.py": "b10e05c1bdcb063029f2c030f62e4537295f0836ad0007768e71b9b4159adb29",
+    "data.py": "671680cfa40b19cfc34fd8919970c0ce5486652ecae081b1fe35c91e7889927f"
+  },
+  "modes": [
+    "fp32",
+    "a8w8_row"
+  ],
+  "max_batches_per_repeat": 0,
+  "device": "cuda:0",
+  "torch": "2.1.2+cu118",
+  "tf32": false,
+  "threads": 4,
+  "near_lossless_threshold_pp": 0.5,
+  "feature_precision": "FP32 Transformer outputs, reused without re-encoding",
+  "quantization": {
+    "range": [
+      -127,
+      127
+    ],
+    "weight": "symmetric absmax per mathematical output column",
+    "activation": "dynamic absmax per row (or optional per tensor)",
+    "scope": "input projection, message, mean aggregation, 6 RGCN layers, class-node MLP",
+    "fp32_operations": "BN, bias, accumulations, final logits",
+    "execution": "FP32 quantize/dequantize simulation",
+    "training": false
+  }
+}

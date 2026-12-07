@@ -1,0 +1,7 @@
+task,status,exit_code
+cora_node,success,0
+cora_link,success,0
+pubmed_node,success,0
+pubmed_link,success,0
+arxiv,success,0
+WN18RR,success,0

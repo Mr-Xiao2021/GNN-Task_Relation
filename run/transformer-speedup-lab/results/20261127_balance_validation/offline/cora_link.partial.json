@@ -1,0 +1,654 @@
+{
+  "runs": [
+    {
+      "repeat": 1,
+      "encode_total_seconds": 2.7596868462860584,
+      "tokenize_seconds": 0.8330450132489204,
+      "qkv_seconds": 0.13240207988582559,
+      "attention_seconds": 1.161885022873059,
+      "ffn_seconds": 0.421481919847429,
+      "token_h2d_seconds": 0.00575215183198452,
+      "embedding_d2h_seconds": 0.0027402490377426147,
+      "token_h2d_bytes": 21447072,
+      "embedding_d2h_bytes": 8666112,
+      "actual_tokens": 514415,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 2,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 3,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 7,
+          "L": 319,
+          "count": 1
+        },
+        {
+          "B": 8,
+          "L": 216,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 321,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 331,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 382,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 424,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 451,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 475,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 480,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 500,
+          "count": 21
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 1.8888992383480074,
+        "transformer_total_seconds": 1.8888992383480074,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.13240207988582559,
+        "attention_seconds": 1.161885022873059,
+        "ffn_seconds": 0.421481919847429,
+        "other_transformer_seconds": 0.17313021574169374,
+        "attention_inclusive_seconds": 1.2942871027588847,
+        "partition_residual_seconds": 0.17313021574169374,
+        "percent_of_transformer": {
+          "qkv_projection": 7.009483470469379,
+          "attention": 61.51122300675074,
+          "ffn": 22.31362643864733,
+          "other": 9.165667084132549
+        },
+        "calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "expected_calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 4392042496,
+      "other_seconds": 0.20238040956109726
+    },
+    {
+      "repeat": 2,
+      "encode_total_seconds": 2.84448429197073,
+      "tokenize_seconds": 0.9193232357501984,
+      "qkv_seconds": 0.1318600637894125,
+      "attention_seconds": 1.162040544362738,
+      "ffn_seconds": 0.4211101767122748,
+      "token_h2d_seconds": 0.005831381306052208,
+      "embedding_d2h_seconds": 0.00269460491836071,
+      "token_h2d_bytes": 21447072,
+      "embedding_d2h_bytes": 8666112,
+      "actual_tokens": 514415,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 2,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 3,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 7,
+          "L": 319,
+          "count": 1
+        },
+        {
+          "B": 8,
+          "L": 216,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 321,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 331,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 382,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 424,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 451,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 475,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 480,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 500,
+          "count": 21
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 1.8881454257965096,
+        "transformer_total_seconds": 1.8881454257965096,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.1318600637894125,
+        "attention_seconds": 1.162040544362738,
+        "ffn_seconds": 0.4211101767122748,
+        "other_transformer_seconds": 0.1731346409320843,
+        "attention_inclusive_seconds": 1.2939006081521505,
+        "partition_residual_seconds": 0.1731346409320843,
+        "percent_of_transformer": {
+          "qkv_projection": 6.983575628650937,
+          "attention": 61.544017133772094,
+          "ffn": 22.302846537079127,
+          "other": 9.169560700497838
+        },
+        "calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "expected_calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 4392042496,
+      "other_seconds": 0.20162428513169317
+    },
+    {
+      "repeat": 3,
+      "encode_total_seconds": 2.902163241058588,
+      "tokenize_seconds": 0.9764435272663832,
+      "qkv_seconds": 0.13213875212892895,
+      "attention_seconds": 1.1625961883701383,
+      "ffn_seconds": 0.4215914872288703,
+      "token_h2d_seconds": 0.005697725340723991,
+      "embedding_d2h_seconds": 0.002587350085377693,
+      "token_h2d_bytes": 21447072,
+      "embedding_d2h_bytes": 8666112,
+      "actual_tokens": 514415,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 2,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 3,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 7,
+          "L": 319,
+          "count": 1
+        },
+        {
+          "B": 8,
+          "L": 216,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 321,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 331,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 382,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 424,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 451,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 475,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 480,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 500,
+          "count": 21
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 1.889932627439499,
+        "transformer_total_seconds": 1.889932627439499,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.13213875212892895,
+        "attention_seconds": 1.1625961883701383,
+        "ffn_seconds": 0.4215914872288703,
+        "other_transformer_seconds": 0.17360619971156133,
+        "attention_inclusive_seconds": 1.2947349404990673,
+        "partition_residual_seconds": 0.17360619971156133,
+        "percent_of_transformer": {
+          "qkv_projection": 6.991717599370299,
+          "attention": 61.51521866391799,
+          "ffn": 22.307223078107658,
+          "other": 9.185840658604052
+        },
+        "calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "expected_calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 4392042496,
+      "other_seconds": 0.20110821063816564
+    },
+    {
+      "repeat": 4,
+      "encode_total_seconds": 2.8618131577968597,
+      "tokenize_seconds": 0.9265344273298979,
+      "qkv_seconds": 0.13312838373333222,
+      "attention_seconds": 1.1651595249995583,
+      "ffn_seconds": 0.42285632048547256,
+      "token_h2d_seconds": 0.006242154166102409,
+      "embedding_d2h_seconds": 0.00285537913441658,
+      "token_h2d_bytes": 21447072,
+      "embedding_d2h_bytes": 8666112,
+      "actual_tokens": 514415,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 2,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 3,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 7,
+          "L": 319,
+          "count": 1
+        },
+        {
+          "B": 8,
+          "L": 216,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 321,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 331,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 382,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 424,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 451,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 475,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 480,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 500,
+          "count": 21
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 1.8959759969711305,
+        "transformer_total_seconds": 1.8959759969711305,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.13312838373333222,
+        "attention_seconds": 1.1651595249995583,
+        "ffn_seconds": 0.42285632048547256,
+        "other_transformer_seconds": 0.1748317677527675,
+        "attention_inclusive_seconds": 1.2982879087328905,
+        "partition_residual_seconds": 0.1748317677527675,
+        "percent_of_transformer": {
+          "qkv_projection": 7.021628119027254,
+          "attention": 61.454339446328966,
+          "ffn": 22.302830898755904,
+          "other": 9.221201535887884
+        },
+        "calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "expected_calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 4392042496,
+      "other_seconds": 0.20503696794807968
+    },
+    {
+      "repeat": 5,
+      "encode_total_seconds": 2.8123846650123596,
+      "tokenize_seconds": 0.8805958870798349,
+      "qkv_seconds": 0.13285430394113065,
+      "attention_seconds": 1.1635086667686694,
+      "ffn_seconds": 0.4225866559669378,
+      "token_h2d_seconds": 0.006717519834637642,
+      "embedding_d2h_seconds": 0.0029063429683446884,
+      "token_h2d_bytes": 21447072,
+      "embedding_d2h_bytes": 8666112,
+      "actual_tokens": 514415,
+      "shape_histogram": [
+        {
+          "B": 1,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 2,
+          "L": 14,
+          "count": 1
+        },
+        {
+          "B": 3,
+          "L": 13,
+          "count": 1
+        },
+        {
+          "B": 7,
+          "L": 319,
+          "count": 1
+        },
+        {
+          "B": 8,
+          "L": 216,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 321,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 331,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 382,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 424,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 451,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 475,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 480,
+          "count": 1
+        },
+        {
+          "B": 100,
+          "L": 500,
+          "count": 21
+        }
+      ],
+      "transformer_profile": {
+        "backend": "cuda_event",
+        "device": "cuda:0",
+        "model_type": "distilbert",
+        "attention_implementation": "eager",
+        "discovered_layers": 6,
+        "model_forward_seconds": 1.89315993976593,
+        "transformer_total_seconds": 1.89315993976593,
+        "model_wrapper_or_head_seconds": 0.0,
+        "qkv_projection_seconds": 0.13285430394113065,
+        "attention_seconds": 1.1635086667686694,
+        "ffn_seconds": 0.4225866559669378,
+        "other_transformer_seconds": 0.1742103130891921,
+        "attention_inclusive_seconds": 1.2963629707098,
+        "partition_residual_seconds": 0.1742103130891921,
+        "percent_of_transformer": {
+          "qkv_projection": 7.01759535211572,
+          "attention": 61.45855098288872,
+          "ffn": 22.321761996463245,
+          "other": 9.202091668532319
+        },
+        "calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "expected_calls": {
+          "model_forward": 33,
+          "transformer": 33,
+          "attention": 198,
+          "qkv_projection": 594,
+          "ffn": 198
+        },
+        "coverage_complete": true,
+        "cross_architecture_component_comparison_supported": false,
+        "semantics": {
+          "model_forward": "Complete Hugging Face model call. For LlamaForCausalLM this includes lm_head logits that the current LLMModel discards.",
+          "transformer_total": "Transformer backbone forward. It excludes the Llama lm_head.",
+          "qkv_projection": "Sum of Q, K, and V projection modules over all layers.",
+          "attention": "Inclusive attention modules minus Q/K/V projections. This also includes O projection, dropout, and architecture-specific residual/norm work; it is not pure QK^T + softmax + AV time.",
+          "ffn": "Sum of complete FFN/MLP modules over all layers.",
+          "other": "Transformer total minus inclusive attention and FFN; includes embeddings, remaining norms, pooler, and backbone framework overhead.",
+          "overhead": "This is a separate diagnostic replay. Hooks and CUDA Events do not affect the unprofiled encode_seconds baseline.",
+          "comparability": "Component boundaries differ across BERT, DistilBERT, and Llama. Compare precision strategies within the same encoder architecture, not component percentages across architectures."
+        }
+      },
+      "peak_allocated_bytes": 4392042496,
+      "other_seconds": 0.2032152884528049
+    }
+  ]
+}

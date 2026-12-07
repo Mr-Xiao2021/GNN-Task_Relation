@@ -1,0 +1,13 @@
+{
+  "stage": "completed",
+  "tasks": [
+    "cora_node",
+    "cora_link",
+    "pubmed_node",
+    "pubmed_link",
+    "arxiv",
+    "wn18rr"
+  ],
+  "time": "2026-11-29T12:39:09+08:00",
+  "pid": 3732574
+}

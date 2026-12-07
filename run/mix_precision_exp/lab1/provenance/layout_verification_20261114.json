@@ -1,0 +1,68 @@
+{
+  "all_original_files_accounted_for": 406,
+  "protected_result_files_unchanged": 359,
+  "strategies": {
+    "select_quant": {
+      "cora_node": 30,
+      "cora_link": 30,
+      "pubmed_node": 30,
+      "pubmed_link": 30,
+      "arxiv": 30,
+      "wn18rr": 30
+    },
+    "escape_quant": {
+      "cora_node": 20,
+      "cora_link": 20,
+      "pubmed_node": 20,
+      "pubmed_link": 20,
+      "arxiv": 20,
+      "wn18rr": 20
+    },
+    "all_a8w8": {
+      "cora_node": 1,
+      "cora_link": 1,
+      "pubmed_node": 1,
+      "pubmed_link": 1,
+      "arxiv": 1,
+      "wn18rr": 1
+    }
+  },
+  "source_checks": {
+    "cora_node": {
+      "passed": true,
+      "queries": 2068
+    },
+    "cora_link": {
+      "passed": true,
+      "queries": 1056
+    },
+    "pubmed_node": {
+      "passed": true,
+      "queries": 19157
+    },
+    "pubmed_link": {
+      "passed": true,
+      "queries": 8866
+    },
+    "arxiv": {
+      "passed": true,
+      "queries": 48603
+    },
+    "wn18rr": {
+      "passed": true,
+      "queries": 3134
+    }
+  },
+  "entrypoint_help_checks": "all three passed",
+  "bash_syntax": "all three launchers and queues passed",
+  "plot_checks": {
+    "select_quant": {
+      "tasks": 6,
+      "rows": 180
+    },
+    "escape_quant": {
+      "tasks": 6,
+      "rows": 120
+    }
+  }
+}

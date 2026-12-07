@@ -1,0 +1,201 @@
+{
+  "status": "passed",
+  "architecture": {
+    "backend": "RGAT",
+    "convolution": "RGATEdgeConv",
+    "num_layers": 6,
+    "num_relations": 5,
+    "emb_dim": 768,
+    "heads": 8,
+    "head_dim": 96,
+    "share_att": false,
+    "add_self_loops": false,
+    "JK": "last",
+    "dropout": 0.0,
+    "batch_norm": true,
+    "rwpe": null,
+    "llm_name": "ST",
+    "parameter_count": 27771649
+  },
+  "input_nodes": 12,
+  "input_edges": 120,
+  "output_shape": [
+    6,
+    1
+  ],
+  "loss": 0.6401740908622742,
+  "optimizer_updates_attention": true,
+  "state_dict_round_trip_exact": true,
+  "empty_relations_eval": true,
+  "torch_version": "2.1.2+cu118",
+  "gradients": [
+    {
+      "layer": 0,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 39.545894622802734,
+      "minimum_relation_head_gradient_l1": 0.4842262268066406
+    },
+    {
+      "layer": 0,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 5853.607421875
+    },
+    {
+      "layer": 0,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 3.062330484390259
+    },
+    {
+      "layer": 1,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 37.5412712097168,
+      "minimum_relation_head_gradient_l1": 0.46411094069480896
+    },
+    {
+      "layer": 1,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 4723.419921875
+    },
+    {
+      "layer": 1,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 1.8248602151870728
+    },
+    {
+      "layer": 2,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 33.125667572021484,
+      "minimum_relation_head_gradient_l1": 0.4349910020828247
+    },
+    {
+      "layer": 2,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 3865.64990234375
+    },
+    {
+      "layer": 2,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 1.630846619606018
+    },
+    {
+      "layer": 3,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 27.559532165527344,
+      "minimum_relation_head_gradient_l1": 0.28719210624694824
+    },
+    {
+      "layer": 3,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 3257.487060546875
+    },
+    {
+      "layer": 3,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 1.3808754682540894
+    },
+    {
+      "layer": 4,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 22.297454833984375,
+      "minimum_relation_head_gradient_l1": 0.2753933370113373
+    },
+    {
+      "layer": 4,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 2749.14453125
+    },
+    {
+      "layer": 4,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 1.124731421470642
+    },
+    {
+      "layer": 5,
+      "parameter": "att",
+      "shape": [
+        5,
+        8,
+        96
+      ],
+      "gradient_l1": 20.007776260375977,
+      "minimum_relation_head_gradient_l1": 0.21950189769268036
+    },
+    {
+      "layer": 5,
+      "parameter": "lin_edge.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "gradient_l1": 2443.126953125
+    },
+    {
+      "layer": 5,
+      "parameter": "lin_edge.bias",
+      "shape": [
+        768
+      ],
+      "gradient_l1": 1.0276143550872803
+    }
+  ]
+}

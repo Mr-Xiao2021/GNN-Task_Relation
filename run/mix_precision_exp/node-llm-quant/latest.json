@@ -1,0 +1,7 @@
+{
+  "session": "balanced-cache-20261126-155254",
+  "run_dir": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/node-llm-quant/log/20261126-155254",
+  "gpu": 0,
+  "status": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/node-llm-quant/log/20261126-155254/status.json",
+  "queue_log": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/node-llm-quant/log/20261126-155254/queue.log"
+}

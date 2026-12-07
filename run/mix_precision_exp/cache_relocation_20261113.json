@@ -1,0 +1,97 @@
+{
+  "started_at": "2026-11-13T17:01:16.666388+08:00",
+  "status": "completed",
+  "task": "cora_node",
+  "dataset": "cora",
+  "note": "Path-only relocation. Original tensor bytes and embedded encoding provenance retained. Historical result manifests, sampling, CSV and figures are unchanged. Use stage=evaluate and a new output directory for subsequent inference.",
+  "source_archive": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/provenance/cache_layout_before_20261113",
+  "files": [
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora_node.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_node.pt",
+      "sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+      "bytes": 8691976,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a8w8/cora_node.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a8w8/cora/cora_node.pt",
+      "sha256": "4b4fcfa09d30fa6dc2bed893746e2018affc6b376e754f536c2250ffa3727f6c",
+      "bytes": 8692168,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a8w8/quant_state.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a8w8/cora/cora_node_quant_state.pt",
+      "sha256": "1bc1a35319456d31ed0b5f12d71f2b4b831e6f5fb2a610e8d049dcb307184e7c",
+      "bytes": 322610,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a4w4/cora_node.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a4w4/cora/cora_node.pt",
+      "sha256": "9b7f663cb7280ac554e99d5f5fc48fed2ec9db5b1198c7aad596c4597fcfacb5",
+      "bytes": 8692168,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a4w4/quant_state.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a4w4/cora/cora_node_quant_state.pt",
+      "sha256": "e38d40747370bc7d4324e299e50b2f4f295091368af0a9d4a75310446b72fc9a",
+      "bytes": 230258,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a10w8/cora_node.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a10w8/cora/cora_node.pt",
+      "sha256": "479fee5a796b8d86219adc2ae3451e3f003d723b4ed1d79dece931c6f4fe4f26",
+      "bytes": 8692168,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a10w8/quant_state.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/a10w8/cora/cora_node_quant_state.pt",
+      "sha256": "578ce8b32fa53a500c94b09cda494560b493d820ba8b4ef7b5c9a90f2d075a03",
+      "bytes": 506930,
+      "moved": true
+    },
+    {
+      "old_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/calibration_statistics.pt",
+      "new_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/calibration/cora/cora_node.pt",
+      "sha256": "77ba6c84eb3112446eb53f9425785bd47908e2be0c28a0f0c982123ee1fed871",
+      "bytes": 2004610,
+      "moved": true
+    }
+  ],
+  "code": {
+    "encode.py": {
+      "before_sha256": "ce0c9807d04e20254a5c5991af0e234a77eef2056565913a94915bf255096f62",
+      "after_sha256": "9a1f5e82c3115906d46be13b61d9071dd5cadf9d67490bff3566f47e7bb37957"
+    },
+    "evaluate.py": {
+      "before_sha256": "3da74557e5491dac662279fd051ffa67185ba315a3f13d4eaf5093f116fadede",
+      "after_sha256": "701191b4b9cdc6c2de2ed473a470c5793532d15926f94e46bb1d52b19e6971e5"
+    },
+    "test_lab1.py": {
+      "before_sha256": "2ce917f5d2f45755cb0abcf0557845269de4d2575d862a6da6ba9b976a87f67d",
+      "after_sha256": "ef9d1339ea0e387271cc81adb0a04e3f45b665a13bee91d6ba0ff1e4ad0eccba"
+    },
+    "test_encode_cpu.py": {
+      "before_sha256": "d94933d646f8738097d7a78bc3f91b47aa180cb7b853698a140e5eef95ca8eff",
+      "after_sha256": "8d11d3c2cb3d4c1c3ff4837a015afce6b060a63077463def40bfdc4e28e75730"
+    },
+    "check_evaluate_cpu.py": {
+      "before_sha256": "3149eb398bc0092880e7140ef129d093c34decac42afecff9ef8c3caff515180",
+      "after_sha256": "d122bb5d0cb63adec8e5fc04a2ac24693d78c9c43acb670dce40842153585b2c"
+    },
+    "README.md": {
+      "before_sha256": "23f42947802879ac82a3deb019dc1108f2eb1a7c35460e249af62796b3f45e77",
+      "after_sha256": "12a46e24e23756d8279927a298a132242471d0fe4b19b213ab8a5e6d138e0161"
+    },
+    "launch.sh": {
+      "before_sha256": "833b6e206578638166f3b79d70ccc85e1ec8559c0cab03d131a2d0274a721aca",
+      "after_sha256": "b2a51eb6b388914724bf9498a0d13ddbb1f6c53ef2cc25b3a0fa667d5b3abd91"
+    }
+  },
+  "finished_at": "2026-11-13T17:01:16.767237+08:00"
+}

@@ -1,0 +1,22 @@
+{
+  "task": "cora_node",
+  "backend": "RGAT",
+  "completed_epochs": 210,
+  "best_epoch": 86,
+  "metric": "accuracy",
+  "best_valid_score": 0.734,
+  "test": {
+    "score": 0.7248549323017408,
+    "loss": 0.2647980809557599,
+    "samples": 2068
+  },
+  "load_texts": false,
+  "early_stopped": true,
+  "early_stop_bad_epochs": 10,
+  "checkpoint": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/cora_node/best_model.pt",
+  "full_split_counts": {
+    "train": 140,
+    "val": 500,
+    "test": 2068
+  }
+}

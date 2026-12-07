@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-11-27T16:03:15.201Z",
+  "finished_at": "2026-11-27T16:03:48.729Z",
+  "root": "/data1/xxr_data/GNN/GNN-Task_Relation",
+  "node_version": "v22.23.2",
+  "script_sha256": "03327c635ceb328eeeeac993b55d2063a85ae5ad171978fae620d3f06dabb26a",
+  "parameters": {
+    "graph_batches": [
+      4,
+      16,
+      128
+    ],
+    "window_batches": 8,
+    "encoder_chunks": [
+      16,
+      32,
+      100
+    ],
+    "outer_policies": [
+      "original",
+      "window_greedy_nodes",
+      "window_greedy_tokens",
+      "window_node_budget"
+    ],
+    "inner_policies": [
+      "original",
+      "bucket64",
+      "length_sorted"
+    ],
+    "length_bucket_width": 64,
+    "max_length": 500,
+    "model_proxy": {
+      "layers": 6,
+      "D": 768,
+      "FFN": 3072,
+      "linear_coefficient": 14155776,
+      "quadratic_coefficient": 3072
+    },
+    "cpu_affinity_requested": "8",
+    "nice_requested": 19,
+    "gpu": false,
+    "graph_sampling": {
+      "seed": 10001,
+      "hop": 2,
+      "max_nodes_per_hop": 100,
+      "replace": true,
+      "visited_before_truncation": true,
+      "rng": "numpy.random.RandomState"
+    },
+    "source_tokenizer_class": "DistilBertTokenizerFast",
+    "source_tokenizer_sha256": "a6e96008760d45bdd1bad3896c137e3bcce8a8f8727e9fa4e5973940198ec8b4"
+  },
+  "sources": [
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/manifest.json",
+      "bytes": 6376,
+      "sha256": "f527106df14438821740e0abf9b5c175b08fafd2961059e669f402ee8343c15e"
+    },
+    {
+      "path": "outputs/vertex_text_lengths_20261112/summary.json",
+      "bytes": 7899,
+      "sha256": "3bfaf9d65f172d1acbb8fa3fcea9fd82db1bf2211eaa94e36ffa31dfe47da73a"
+    },
+    {
+      "path": "outputs/vertex_text_lengths_20261112/cora_vertex_lengths.csv.gz",
+      "bytes": 18275,
+      "sha256": "321cf9a3059845cc307b1f0ce03f19be87dfd5bbd3b0e0bd243d6a0be6a7016e"
+    },
+    {
+      "path": "outputs/vertex_text_lengths_20261112/pubmed_vertex_lengths.csv.gz",
+      "bytes": 135561,
+      "sha256": "40c7773355559b47fdeff44d06102c020a30b2a32d8a3ed866e0d623536d32e5"
+    },
+    {
+      "path": "outputs/vertex_text_lengths_20261112/arxiv_vertex_lengths.csv.gz",
+      "bytes": 1135046,
+      "sha256": "23b558d2cd062f02cd84b9c311c97a5c31d8f548397a274acc0ab14cb1a0a191"
+    },
+    {
+      "path": "outputs/vertex_text_lengths_20261112/wn18rr_vertex_lengths.csv.gz",
+      "bytes": 203499,
+      "sha256": "0c5c9247f001ea9e771574cbf5cf4198db01e76576fc88808ae5e18973b98d15"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/cora_node_subgraph.txt",
+      "bytes": 295951,
+      "sha256": "287184040e400cc395e2e12dac230443837485af7067732897f6ea7377dc16d4"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/cora_link_subgraph.txt",
+      "bytes": 259181,
+      "sha256": "5d828bbf9975a73ca9abbd789a19b20e2dc3176e8cef7d05a5ac2497297de3be"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/pubmed_node_subgraph.txt",
+      "bytes": 4697196,
+      "sha256": "fbc7d60be5fb33d85f7b37370131a644956ceb6d8ac97a6e4a8283ddff70ecb9"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/pubmed_link_subgraph.txt",
+      "bytes": 4198839,
+      "sha256": "09cc2cbfbb416ed54266d622c78cb359be9f893359128cf28293cddeebe6551d"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/arxiv_subgraph.txt",
+      "bytes": 28917694,
+      "sha256": "eff80ab649053fb3880f3711e4f4435758a653f774e8235b2062b1b2bbd1bd83"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/TestSubgraph/wn18rr_subgraph.txt",
+      "bytes": 1459074,
+      "sha256": "4e4562b0520cca0d1292c388d1cfe8f9f7d54de424b9d98ad960031b00bc9108"
+    }
+  ],
+  "output_rows": {
+    "outer_summary": 72,
+    "inner_padding_summary": 648,
+    "subgraph_padding_summary": 54
+  }
+}

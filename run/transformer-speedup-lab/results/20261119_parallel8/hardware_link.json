@@ -1,0 +1,8 @@
+{
+  "physical_gpu": 1,
+  "pcie_generation_current": 4,
+  "pcie_lanes_current": 8,
+  "pcie_generation_max": 4,
+  "pcie_lanes_max": 16,
+  "source": "nvidia-smi --query-gpu=index,pcie.link.gen.current,pcie.link.width.current,pcie.link.gen.max,pcie.link.width.max --format=csv,noheader"
+}

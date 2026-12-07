@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>顶点度数分布 · 六任务图数据分析</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#18304c;--muted:#65758a;--blue:#2378ac;--blue-dark:#14527c;--line:#dfe6ef;--orange:#e59a45;--orange-light:#fff0de;--white:#fff;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button,select,input{color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #83bce6;outline-offset:3px}main{max-width:1530px;margin:auto;padding:42px 36px 30px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:12px;letter-spacing:.13em;font-weight:750}.eyebrow:before{content:"";width:25px;height:3px;background:var(--orange);border-radius:4px}h1{font-size:clamp(28px,3.3vw,43px);line-height:1.25;letter-spacing:-.035em;margin:14px 0 10px}h1 span{font-weight:400;color:#637892;font-size:.57em;letter-spacing:0;margin-left:12px;white-space:nowrap}.intro{margin:0;color:var(--muted);max-width:900px;font-size:14px}.header-line{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}.badge{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:100px;color:var(--muted);font-size:12px;white-space:nowrap}.controls{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px 21px;margin-bottom:20px;box-shadow:0 3px 18px #17365504}.toolbar{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.control-group{display:flex;align-items:center;gap:10px}.control-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}.segmented{display:inline-flex;background:#edf2f7;border-radius:9px;padding:3px;gap:2px}.segmented button{background:none;border:0;border-radius:7px;padding:7px 14px;font-size:13px;color:var(--muted)}.segmented button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px #1736551c;color:var(--blue-dark);font-weight:700}select{max-width:100%;background:#fff;border:1px solid #d2dce8;border-radius:8px;padding:7px 28px 7px 10px;font-size:13px}.axis-controls{display:flex;gap:16px;align-items:center;margin-left:auto;font-size:12px;color:#50657d}.axis-controls label{display:flex;gap:6px;align-items:center;cursor:pointer}.axis-controls input{accent-color:var(--blue);width:15px;height:15px}.toolbar-bottom{border-top:1px solid #edf1f6;margin-top:15px;padding-top:14px;justify-content:space-between;gap:14px}.threshold{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.threshold input{width:82px;border:1px solid #d2dce8;border-radius:7px;padding:5px 8px}.button{border:1px solid #d7e0eb;border-radius:8px;background:#fff;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap}.button:hover{background:#f2f7fb;border-color:#b4cbdc}.button.primary{color:#fff;border-color:var(--blue-dark);background:var(--blue-dark)}.button.primary:hover{background:#1b678f}.hint{color:var(--muted);font-size:12px}.method-line{padding:3px 3px 15px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:12px}.method-line strong{color:var(--blue-dark)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px #17365504;overflow:hidden}.card-top{padding:21px 22px 0;display:flex;justify-content:space-between;gap:12px;align-items:start}.card h2{font-size:22px;letter-spacing:-.025em;margin:0;line-height:1.3}.task-tags{color:var(--muted);font-size:11px;margin-top:5px;min-height:17px}.nodes{font-size:11px;text-align:right;white-space:nowrap;color:var(--muted)}.nodes strong{display:block;font-size:21px;color:var(--ink);line-height:1.35;font-variant-numeric:tabular-nums}.graph-note{padding:10px 22px 0;font-size:11px;color:var(--muted);min-height:27px}.selection-banner{margin:13px 22px 0;border-radius:10px;background:var(--orange-light);border:1px solid #f3dfc6;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 13px}.selection-label{font-size:12px;color:#835c2b}.selection-label strong{font-size:14px;display:block;font-variant-numeric:tabular-nums;color:#614421}.selection-result{text-align:right;font-size:11px;color:#826449}.selection-result strong{font-size:24px;color:#a65c18;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.selection-result span{display:block}.chart-wrap{position:relative;margin:10px 12px 0;min-width:0}.chart{display:block;width:100%;height:auto;touch-action:none;user-select:none;overflow:visible}.chart .plot-area{cursor:crosshair}.chart .selection-hit{cursor:grab}.chart .brush-handle{cursor:ew-resize}.chart.dragging,.chart.dragging .selection-hit{cursor:grabbing}.tooltip{position:absolute;z-index:5;max-width:220px;background:#17314af2;color:#fff;padding:8px 11px;border-radius:8px;box-shadow:0 3px 15px #1234;font-size:11px;pointer-events:none;line-height:1.6;display:none;white-space:nowrap}.tooltip strong{display:block;font-size:12px}.axis-caption{display:flex;justify-content:space-between;padding:0 23px 8px;color:var(--muted);font-size:10px}.range-controls{margin:0 22px 12px;padding-top:9px;border-top:1px solid #eef2f7}.range-row{display:grid;grid-template-columns:46px minmax(0,1fr) 80px;align-items:center;gap:10px;margin-bottom:7px}.range-row label{font-size:11px;color:var(--muted)}input[type=range]{width:100%;min-width:0;height:19px;accent-color:var(--blue);cursor:ew-resize;margin:0}input[type=number]{min-width:0;font-variant-numeric:tabular-nums}.range-number{width:100%;padding:3px 6px;font-size:12px;border:1px solid #dbe3ed;border-radius:6px;background:#fafbfd}.card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.card-actions .export{margin-left:auto}.card-footer{display:flex;flex-wrap:wrap;gap:7px 17px;background:#fafbfd;border-top:1px solid #edf1f6;padding:11px 22px;font-size:11px;color:var(--muted)}.card-footer b{font-weight:650;color:#405773;margin-left:4px}.details{margin-top:22px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px 18px;font-size:12px;color:var(--muted)}.details summary{cursor:pointer;color:#405773;font-weight:650}.details p{margin:10px 0 0}.details code{background:#f0f4f8;padding:1px 5px;border-radius:3px}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#7c8b9c;font-size:11px;margin-top:22px}.empty{padding:50px;text-align:center;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.status{min-height:1em;color:#34765e;margin-left:5px;font-size:11px}
+@media(min-width:1400px){main{padding-left:48px;padding-right:48px}}
+@media(max-width:1000px){main{padding:28px 22px}.toolbar{gap:14px}.axis-controls{margin-left:0}.grid{gap:16px}.card-top{padding:18px 17px 0}.graph-note{padding-left:17px;padding-right:17px}.selection-banner{margin-left:17px;margin-right:17px}.range-controls{margin-left:17px;margin-right:17px}.card-footer{padding-left:17px;padding-right:17px}}
+@media(max-width:720px){main{padding:23px 14px}.header-line{align-items:start;margin-bottom:21px}.header-line .badge{display:none}h1 span{display:block;margin:7px 0 0;font-size:15px;letter-spacing:.01em}.intro{font-size:12px}.controls{padding:14px}.toolbar{align-items:start;gap:13px}.control-group{flex-wrap:wrap}.axis-controls{width:100%;justify-content:flex-start}.toolbar-bottom{gap:10px}.grid{grid-template-columns:1fr}.card h2{font-size:21px}.segmented button{padding:6px 10px}.selection-result strong{font-size:23px}.threshold{font-size:12px}.threshold input{width:65px}.card-actions .button{font-size:11px}.range-row{grid-template-columns:40px minmax(0,1fr) 74px}.axis-caption{font-size:9px;padding-left:16px;padding-right:16px}.chart-wrap{margin-left:6px;margin-right:6px}.hint.desktop-only{display:none}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}.card{animation:appear .25s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media print{body{background:#fff}main{padding:10px;max-width:none}.controls,.range-controls,.details,.tooltip,footer{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{break-inside:avoid;box-shadow:none}.selection-banner{margin-top:7px}.chart-wrap{margin-top:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="header-line"><div><div class="eyebrow">GRAPH DATA / DEGREE DISTRIBUTION</div><h1>顶点度数分布<span>六任务 · 四数据集</span></h1><p class="intro">观察低度顶点与长尾分布。拖动图中选区或调整滑块，即时查看任意度数区间内的顶点数量与占比。</p></div><div class="badge">离线可用 · 精确区间统计</div></header>
+<section class="controls" aria-label="统计设置">
+<div class="toolbar"><div class="control-group"><span class="control-label">统计范围</span><div id="scopeControls" class="segmented" role="group" aria-label="统计范围"></div></div><div class="control-group"><label class="control-label" for="metricSelect">度数定义</label><select id="metricSelect"></select></div><div class="axis-controls"><label><input id="logX" type="checkbox" checked>横轴 log(1+d)</label><label><input id="logY" type="checkbox">纵轴 log(1+n)</label></div></div>
+<div class="toolbar toolbar-bottom"><div class="threshold"><label for="globalThreshold">统一低度阈值：度 ≤</label><input id="globalThreshold" type="number" min="0" step="1" value="25"><button id="applyThreshold" class="button primary" type="button">应用到所有图</button><span id="status" class="status" role="status"></span></div><button id="exportSummary" class="button" type="button">↓ 导出当前区间汇总 CSV</button></div>
+</section>
+<div class="method-line"><strong id="scopeCaption"></strong><span id="metricCaption"></span><span class="hint desktop-only">图中拖动：新建选区 · 拖动边界：调整范围 · 拖动选区：平移</span></div>
+<section id="grid" class="grid" aria-label="各图度数分布"></section>
+<details class="details"><summary>数据范围、统计口径与文件说明</summary><p id="scopeExplanation"></p><p id="metricExplanation"></p><p>所有顶点均计入分母，包括度为 0 的顶点；不包含 NOI、ClassNode 等辅助节点。区间采用整数闭区间 [最小度, 最大度]。长尾直方图在显示时合并相邻度数，悬停可查看柱子的实际区间；选区数量始终按精确逐度计数求和。</p><p>页面内嵌完整统计数据，可直接双击打开；不需要网络或本地服务器。目录中的 <code>degree_distribution.csv</code> 提供完整逐度统计；页面导出的 CSV 保存当前选择。</p></details>
+<footer><span id="generatedAt"></span><span>顶点数量 / Vertex count · 度数 / Vertex degree</span></footer>
+</main>
+<script>
+'use strict';
+const DATA=__DEGREE_DATA_JSON__;
+(() => {
+  const fmt = new Intl.NumberFormat('zh-CN');
+  const number = x => fmt.format(x);
+  const pct = x => `${Number(x).toFixed(2)}%`;
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const state = {scope:DATA.default_scope || 'datasets',metric:DATA.default_metric || 'neighbors',logX:true,logY:false,selections:new Map(),cards:new Map()};
+  const grid = document.getElementById('grid');
+  const metricSelect = document.getElementById('metricSelect');
+  const prepared = new Map();
+  const plot = {left:69,right:948,top:29,bottom:290,width:879,height:261};
+  const visibleGraphs = () => DATA.graphs.filter(g => g.scope === state.scope);
+  const metricInfo = () => DATA.metrics.find(m => m.id === state.metric);
+  const selectionKey = id => `${id}:${state.metric}`;
+  function stats(graph) {
+    const key = selectionKey(graph.id);
+    if (prepared.has(key)) return prepared.get(key);
+    const raw=graph.metrics[state.metric], max=Math.max(0,Number(raw.max_degree)), counts=new Float64Array(max+1);
+    for (const [degree,count] of raw.histogram) {
+      if (degree<0 || degree>max || !Number.isInteger(degree) || count<0) throw new Error(`无效直方图：${graph.id}`);
+      counts[degree]+=Number(count);
+    }
+    const prefix=new Float64Array(max+2);
+    for(let i=0;i<=max;i++) prefix[i+1]=prefix[i]+counts[i];
+    if(prefix[max+1]!==graph.node_count) throw new Error(`顶点总数校验失败：${graph.id}`);
+    const result={...raw,max,counts,prefix};prepared.set(key,result);return result;
+  }
+  function getRange(graph) {
+    const key=selectionKey(graph.id), m=stats(graph);
+    if(!state.selections.has(key)) state.selections.set(key,[0,Math.min(25,m.max)]);
+    return state.selections.get(key);
+  }
+  function rangeCount(m,lo,hi) { return m.prefix[hi+1]-m.prefix[lo]; }
+  function selectionRecord(graph) {
+    const [lo,hi]=getRange(graph), count=rangeCount(stats(graph),lo,hi);
+    return {graph_id:graph.id,name:graph.name,scope:graph.scope,metric:state.metric,lower:lo,upper:hi,count,total:graph.node_count,percent:graph.node_count?100*count/graph.node_count:0};
+  }
+  function setRange(id,a,b) {
+    const graph=DATA.graphs.find(g=>g.id===id); if(!graph) throw new Error(`未知图：${id}`);
+    const m=stats(graph), finite=(v,fallback)=>Number.isFinite(Number(v))?Math.round(Number(v)):fallback;
+    a=Math.max(0,Math.min(m.max,finite(a,0)));b=Math.max(0,Math.min(m.max,finite(b,m.max)));
+    const lo=Math.min(a,b), hi=Math.max(a,b);state.selections.set(selectionKey(id),[lo,hi]);
+    const card=state.cards.get(id); if(card) updateSelection(card);
+    return selectionRecord(graph);
+  }
+  function download(filename,rows) {
+    const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    const csv='\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function exportRange(graph) {
+    const m=stats(graph),[lo,hi]=getRange(graph), rows=[['图','统计范围','度数定义','度数','顶点数量','占全图顶点比例(%)']];
+    for(let d=lo;d<=hi;d++) rows.push([graph.name,state.scope,metricInfo().label,d,m.counts[d],graph.node_count?100*m.counts[d]/graph.node_count:0]);
+    download(`${graph.id}_${state.metric}_${lo}-${hi}.csv`,rows);
+  }
+  function xAt(value,m) {return plot.left+plot.width*(state.logX?Math.log1p(value)/Math.log1p(m.max+1):value/(m.max+1));}
+  function degreeBoundaryAt(x,m) {
+    const t=Math.max(0,Math.min(1,(x-plot.left)/plot.width));
+    return state.logX?Math.expm1(t*Math.log1p(m.max+1)):t*(m.max+1);
+  }
+  function degreeAt(x,m) {return Math.max(0,Math.min(m.max,Math.floor(degreeBoundaryAt(x,m))));}
+  function ticks(max,log) {
+    if(max<=5) return Array.from({length:max+1},(_,i)=>i);
+    if(log) {const values=[0];for(let scale=1;scale<=max;scale*=10)for(const k of [1,2,5]) if(k*scale<=max)values.push(k*scale);return values;}
+    const raw=max/6, base=Math.pow(10,Math.floor(Math.log10(raw))), factor=raw/base;
+    const step=(factor<=1?1:factor<=2?2:factor<=5?5:10)*base;
+    const values=[];for(let v=0;v<=max;v+=step)values.push(v);return values;
+  }
+  function compact(n) {return n>=1e6?`${+(n/1e6).toFixed(1)}M`:n>=10000?`${+(n/1000).toFixed(1)}k`:number(n);}
+  function chartBins(m) {
+    const bounds=[0], steps=240;
+    for(let i=1;i<steps;i++) {
+      const v=Math.ceil(state.logX?Math.expm1(i/steps*Math.log1p(m.max+1)):i/steps*(m.max+1));
+      if(v>bounds[bounds.length-1] && v<=m.max)bounds.push(v);
+    }
+    bounds.push(m.max+1);
+    return bounds.slice(0,-1).map((lo,i)=>({lo,hi:bounds[i+1]-1,count:rangeCount(m,lo,bounds[i+1]-1)}));
+  }
+  function paintChart(card) {
+    const {graph,svg}=card,m=stats(graph),bins=chartBins(m);card.bins=bins;
+    const maxY=Math.max(1,...bins.map(b=>b.count));
+    const y=v=>plot.bottom-plot.height*.94*(state.logY?Math.log1p(v)/Math.log1p(maxY):v/maxY);
+    let html=`<title>${esc(graph.name)} 的顶点度数分布</title><desc>横轴为度数，纵轴为区间内顶点数量。可拖动选择闭区间，也可使用图下方的滑块和数值输入。</desc><rect x="${plot.left}" y="${plot.top}" width="${plot.width}" height="${plot.height}" fill="#fbfdff"/>`;
+    html+=`<rect class="selection-fill" y="${plot.top}" height="${plot.height}" fill="#f8d8b0" opacity=".57"/>`;
+    const yt=ticks(maxY,state.logY); let lastY=Infinity;
+    for(let i=0;i<yt.length;i++){const v=yt[i],pos=y(v);if(lastY-pos<28)continue;lastY=pos;html+=`<line x1="${plot.left}" x2="${plot.right}" y1="${pos}" y2="${pos}" stroke="#e5ecf3"/><text x="${plot.left-10}" y="${pos+4}" text-anchor="end" fill="#687b90" font-size="13">${compact(v)}</text>`;}
+    for(const b of bins){if(!b.count)continue;const left=xAt(b.lo,m),right=xAt(b.hi+1,m);html+=`<rect x="${left.toFixed(3)}" y="${y(b.count).toFixed(3)}" width="${Math.max(.2,right-left-.45).toFixed(3)}" height="${(plot.bottom-y(b.count)).toFixed(3)}" fill="#3183b4" opacity=".91"/>`;}
+    html+=`<line x1="${plot.left}" x2="${plot.right}" y1="${plot.bottom}" y2="${plot.bottom}" stroke="#90a4b8"/><text x="${plot.left}" y="15" fill="#65758a" font-size="12">顶点数量${state.logY?' · log(1+n)':''}</text>`;
+    let lastX=-100;for(const tick of ticks(m.max,state.logX)){const pos=xAt(tick,m);if(pos-lastX<43)continue;lastX=pos;html+=`<line x1="${pos}" x2="${pos}" y1="${plot.bottom}" y2="${plot.bottom+5}" stroke="#90a4b8"/><text x="${pos}" y="${plot.bottom+21}" text-anchor="middle" fill="#687b90" font-size="13">${compact(tick)}</text>`;}
+    html+=`<text x="${plot.right}" y="${plot.bottom+44}" text-anchor="end" fill="#65758a" font-size="12">顶点度数${state.logX?' · log(1+d)':''}</text><rect class="plot-area" x="${plot.left}" y="${plot.top}" width="${plot.width}" height="${plot.height}" fill="transparent"/><rect class="selection-hit" y="${plot.top}" height="${plot.height}" fill="transparent"/>`;
+    for(const side of ['lo','hi'])html+=`<g class="brush-handle" data-handle="${side}" data-role="brush-handle-${side==='lo'?'lower':'upper'}"><line y1="${plot.top}" y2="${plot.bottom}" stroke="#c27d31" stroke-width="1.7"/><rect x="-8" y="${plot.top+plot.height/2-21}" width="16" height="42" rx="5" fill="#fff" stroke="#c27d31" stroke-width="1.4"/><line x1="-2.5" x2="-2.5" y1="${plot.top+plot.height/2-7}" y2="${plot.top+plot.height/2+7}" stroke="#c27d31"/><line x1="2.5" x2="2.5" y1="${plot.top+plot.height/2-7}" y2="${plot.top+plot.height/2+7}" stroke="#c27d31"/></g>`;
+    svg.innerHTML=html;
+    updateSelection(card);
+  }
+  function updateSelection(card) {
+    const record=selectionRecord(card.graph),m=stats(card.graph),lo=record.lower,hi=record.upper;
+    card.element.querySelector('.selected-range').textContent=`${number(lo)} ≤ 度数 ≤ ${number(hi)}`;
+    card.element.querySelector('.selected-percent').textContent=pct(record.percent);
+    card.element.querySelector('.selected-count').textContent=`${number(record.count)} / ${number(record.total)} 个顶点`;
+    for(const [selector,value] of [['.range-lo',lo],['.number-lo',lo],['.range-hi',hi],['.number-hi',hi]])card.element.querySelector(selector).value=value;
+    const left=xAt(lo,m),right=xAt(hi+1,m);
+    for(const name of ['selection-fill','selection-hit']){const e=card.svg.querySelector('.'+name);if(e){e.setAttribute('x',left);e.setAttribute('width',Math.max(.5,right-left));}}
+    for(const [side,x] of [['lo',left],['hi',right]]){const e=card.svg.querySelector(`[data-handle="${side}"]`);if(e)e.setAttribute('transform',`translate(${x},0)`);}
+    card.element.querySelector('.selection-banner').setAttribute('aria-label',`度数 ${lo} 到 ${hi}，${record.count} 个顶点，占 ${record.percent.toFixed(2)}%`);
+  }
+  function connectChart(card) {
+    const {svg,tooltip}=card;
+    let dragging=null;
+    const point=e=>{const box=svg.getBoundingClientRect();return {x:(e.clientX-box.left)*980/box.width,y:(e.clientY-box.top)*344/box.height};};
+    svg.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;const p=point(e);if(p.x<plot.left-12||p.x>plot.right+12||p.y<plot.top||p.y>plot.bottom)return;
+      const m=stats(card.graph),[lo,hi]=getRange(card.graph),degree=degreeAt(p.x,m),left=xAt(lo,m),right=xAt(hi+1,m);
+      const handle=e.target.closest('[data-handle]');let mode;
+      if(handle)mode=handle.dataset.handle;
+      else if(Math.min(Math.abs(p.x-left),Math.abs(p.x-right))<10)mode=Math.abs(p.x-left)<Math.abs(p.x-right)?'lo':'hi';
+      else mode=p.x>=left&&p.x<=right?'move':'new';
+      dragging={mode,anchor:degree,lo,hi};svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');tooltip.style.display='none';e.preventDefault();
+      if(mode==='new')setRange(card.graph.id,degree,degree);
+    });
+    svg.addEventListener('pointermove',e=>{
+      const p=point(e),m=stats(card.graph),degree=degreeAt(p.x,m);
+      if(dragging){
+        const d=dragging;if(d.mode==='lo')setRange(card.graph.id,Math.min(Math.round(degreeBoundaryAt(p.x,m)),d.hi),d.hi);
+        else if(d.mode==='hi')setRange(card.graph.id,d.lo,Math.max(Math.round(degreeBoundaryAt(p.x,m))-1,d.lo));
+        else if(d.mode==='new')setRange(card.graph.id,d.anchor,degree);
+        else {const delta=Math.max(-d.lo,Math.min(m.max-d.hi,degree-d.anchor));setRange(card.graph.id,d.lo+delta,d.hi+delta);}return;
+      }
+      if(p.x<plot.left||p.x>plot.right||p.y<plot.top||p.y>plot.bottom){tooltip.style.display='none';return;}
+      const bin=card.bins.find(b=>degree>=b.lo&&degree<=b.hi);if(!bin)return;
+      tooltip.innerHTML=`<strong>度数 ${number(bin.lo)}${bin.lo===bin.hi?'':`–${number(bin.hi)}`}</strong>${number(bin.count)} 个顶点 · ${pct(card.graph.node_count?100*bin.count/card.graph.node_count:0)}`;
+      tooltip.style.display='block';const box=card.element.querySelector('.chart-wrap').getBoundingClientRect();
+      tooltip.style.left=`${Math.max(0,Math.min(e.clientX-box.left+13,box.width-tooltip.offsetWidth-4))}px`;tooltip.style.top=`${Math.max(0,e.clientY-box.top-tooltip.offsetHeight-10)}px`;
+    });
+    const stop=e=>{dragging=null;svg.classList.remove('dragging');if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);};
+    svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('pointerleave',()=>{if(!dragging)tooltip.style.display='none';});
+  }
+  function createCard(graph) {
+    const m=stats(graph),element=document.createElement('article');element.className='card';element.dataset.graphId=graph.id;
+    element.innerHTML=`<div class="card-top"><div><h2>${esc(graph.name)}</h2><div class="task-tags">${esc((graph.task_labels||[]).join(' · '))}</div></div><div class="nodes"><strong>${number(graph.node_count)}</strong>原始顶点</div></div><div class="graph-note">${esc(graph.description||'')} · ${number(graph.edge_record_count)} 条边记录</div><div class="selection-banner"><div class="selection-label">已选闭区间<strong class="selected-range"></strong></div><div class="selection-result"><strong class="selected-percent"></strong><span class="selected-count"></span></div></div><div class="chart-wrap"><svg class="chart degree-chart" viewBox="0 0 980 344" role="img" aria-label="${esc(graph.name)}度数直方图"></svg><div class="tooltip" role="tooltip"></div></div><div class="axis-caption"><span>橙色区域为当前选择 · 拖动两端调整</span><span>完整度数范围 0–${number(m.max)}</span></div><div class="range-controls"><div class="range-row"><label for="${graph.id}-lo">最小度</label><input id="${graph.id}-lo" class="range-lo" type="range" min="0" max="${m.max}" step="1" aria-label="${esc(graph.name)}最小度数"><input class="range-number number-lo" type="number" min="0" max="${m.max}" step="1" aria-label="${esc(graph.name)}最小度数数值"></div><div class="range-row"><label for="${graph.id}-hi">最大度</label><input id="${graph.id}-hi" class="range-hi" type="range" min="0" max="${m.max}" step="1" aria-label="${esc(graph.name)}最大度数"><input class="range-number number-hi" type="number" min="0" max="${m.max}" step="1" aria-label="${esc(graph.name)}最大度数数值"></div><div class="card-actions"><button class="button low25" type="button">度 ≤ 25</button><button class="button isolated" type="button">度 = 0</button><button class="button all" type="button">全部</button><button class="button export" type="button">↓ 区间 CSV</button></div></div><div class="card-footer"><span>平均度<b>${Number(m.mean_degree).toFixed(2)}</b></span><span>中位数<b>${number(m.median_degree)}</b></span><span>最大度<b>${number(m.max)}</b></span><span>零度顶点<b>${number(m.isolated_nodes)}</b></span></div>`;
+    const card={graph,element,svg:element.querySelector('svg'),tooltip:element.querySelector('.tooltip'),bins:[]};state.cards.set(graph.id,card);
+    for(const selector of ['.range-lo','.number-lo'])element.querySelector(selector).addEventListener('input',e=>{if(e.target.value==='')return;const [,hi]=getRange(graph);setRange(graph.id,Math.min(Number(e.target.value),hi),hi);});
+    for(const selector of ['.range-hi','.number-hi'])element.querySelector(selector).addEventListener('input',e=>{if(e.target.value==='')return;const [lo]=getRange(graph);setRange(graph.id,lo,Math.max(Number(e.target.value),lo));});
+    element.querySelector('.low25').onclick=()=>setRange(graph.id,0,25);element.querySelector('.isolated').onclick=()=>setRange(graph.id,0,0);element.querySelector('.all').onclick=()=>setRange(graph.id,0,m.max);element.querySelector('.export').onclick=()=>exportRange(graph);
+    paintChart(card);connectChart(card);return element;
+  }
+  function render() {
+    state.cards.clear();grid.replaceChildren(...visibleGraphs().map(createCard));
+    document.querySelectorAll('#scopeControls button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===state.scope)));
+    metricSelect.value=state.metric;
+    document.getElementById('scopeCaption').textContent=`${visibleGraphs().length} 张图 · ${DATA.scopes.find(s=>s.id===state.scope)?.label||state.scope}`;
+    document.getElementById('metricCaption').textContent=metricInfo().description;
+    document.getElementById('scopeExplanation').textContent=state.scope==='datasets'?'数据集全图：Cora、Pubmed 各对应 node/link 两项任务；Arxiv 和 WN18RR 各对应一项任务。WN18RR 全图包含训练、验证和测试三元组，仅用于描述数据集分布。':'任务采样底图：节点任务使用完整原图；Cora_link / Pubmed_link 使用各自训练边底图；WN18RR 使用训练三元组底图。顶点总数仍包含该数据集全部原始顶点。';
+    document.getElementById('metricExplanation').textContent=`当前度数定义：${metricInfo().description}。两种口径可能因反向边记录、自环或多重关系而不同。`;
+  }
+  function setScope(scope) {if(!DATA.scopes.some(s=>s.id===scope))throw new Error('未知统计范围');state.scope=scope;render();return getSelections();}
+  function setMetric(metric) {if(!DATA.metrics.some(m=>m.id===metric))throw new Error('未知度数定义');state.metric=metric;render();return getSelections();}
+  function getSelections(){return visibleGraphs().map(selectionRecord);}
+  document.getElementById('scopeControls').innerHTML=DATA.scopes.map(s=>`<button type="button" data-scope="${esc(s.id)}" aria-pressed="false">${esc(s.label)}</button>`).join('');
+  document.querySelectorAll('#scopeControls button').forEach(b=>b.onclick=()=>setScope(b.dataset.scope));
+  metricSelect.innerHTML=DATA.metrics.map(m=>`<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');metricSelect.onchange=()=>setMetric(metricSelect.value);
+  for(const [id,key] of [['logX','logX'],['logY','logY']])document.getElementById(id).onchange=e=>{state[key]=e.target.checked;for(const card of state.cards.values())paintChart(card);};
+  document.getElementById('applyThreshold').onclick=()=>{const input=document.getElementById('globalThreshold'),v=Number(input.value);if(input.value===''||!Number.isFinite(v)||v<0){input.reportValidity();return;}const limit=Math.round(v);input.value=limit;for(const graph of visibleGraphs())setRange(graph.id,0,limit);document.getElementById('status').textContent=`已应用到 ${visibleGraphs().length} 张图`;};
+  document.getElementById('globalThreshold').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('applyThreshold').click();});
+  document.getElementById('exportSummary').onclick=()=>{const rows=[['图','统计范围','度数定义','最小度(含)','最大度(含)','区间顶点数量','全图顶点数量','占比(%)']];for(const r of getSelections())rows.push([r.name,state.scope,metricInfo().label,r.lower,r.upper,r.count,r.total,r.percent]);download(`degree_selection_${state.scope}_${state.metric}.csv`,rows);};
+  document.getElementById('generatedAt').textContent=`统计生成时间：${DATA.generated_at||'—'}`;
+  window.degreeDashboard={getSelections,setRange,setScope,setMetric};
+  render();
+})();
+</script>
+</body>
+</html>

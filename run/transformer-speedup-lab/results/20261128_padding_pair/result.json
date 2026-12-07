@@ -1,0 +1,125 @@
+{
+  "model": "sentence-transformers/multi-qa-distilbert-cos-v1",
+  "eval": true,
+  "tokenizer": "DistilBertTokenizerFast",
+  "device": "NVIDIA H100 PCIe",
+  "dtype": "torch.float32",
+  "torch": "2.1.2+cu118",
+  "matmul_precision": "high",
+  "cora_node_ids": [
+    2579,
+    332,
+    503
+  ],
+  "token_lengths_including_special": [
+    100,
+    400,
+    500
+  ],
+  "comparisons": {
+    "asked_400_vs_500": {
+      "left": "width400",
+      "right": "width500",
+      "same_100_input_ids": true,
+      "valid_last_hidden": {
+        "shape": [
+          100,
+          768
+        ],
+        "equal": false,
+        "number_different": 76793,
+        "max_abs": 0.00141143798828125,
+        "mean_abs": 0.0002223914912153191,
+        "cosine_flattened": 0.9999998346516683
+      },
+      "sentence_embedding": {
+        "shape": [
+          768
+        ],
+        "equal": false,
+        "number_different": 768,
+        "max_abs": 4.024803638458252e-05,
+        "mean_abs": 9.133100462577204e-06,
+        "cosine_flattened": 0.9999999495529736
+      }
+    },
+    "only_padding_changes": {
+      "left": "width400",
+      "right": "width500_same_companion400",
+      "same_100_input_ids": true,
+      "valid_last_hidden": {
+        "shape": [
+          100,
+          768
+        ],
+        "equal": false,
+        "number_different": 76793,
+        "max_abs": 0.00141143798828125,
+        "mean_abs": 0.0002223914912153191,
+        "cosine_flattened": 0.9999998346516683
+      },
+      "sentence_embedding": {
+        "shape": [
+          768
+        ],
+        "equal": false,
+        "number_different": 768,
+        "max_abs": 4.024803638458252e-05,
+        "mean_abs": 9.133100462577204e-06,
+        "cosine_flattened": 0.9999999495529736
+      }
+    },
+    "only_companion_changes": {
+      "left": "width500_same_companion400",
+      "right": "width500",
+      "same_100_input_ids": true,
+      "valid_last_hidden": {
+        "shape": [
+          100,
+          768
+        ],
+        "equal": true,
+        "number_different": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine_flattened": 0.9999999999999757
+      },
+      "sentence_embedding": {
+        "shape": [
+          768
+        ],
+        "equal": true,
+        "number_different": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine_flattened": 1.0000000000000009
+      }
+    },
+    "repeat_identical_batch": {
+      "left": "width400",
+      "right": "width400_repeat",
+      "same_100_input_ids": true,
+      "valid_last_hidden": {
+        "shape": [
+          100,
+          768
+        ],
+        "equal": true,
+        "number_different": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine_flattened": 0.9999999999999821
+      },
+      "sentence_embedding": {
+        "shape": [
+          768
+        ],
+        "equal": true,
+        "number_different": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine_flattened": 1.0000000000000009
+      }
+    }
+  }
+}

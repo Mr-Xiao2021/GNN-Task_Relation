@@ -1,0 +1,70 @@
+{
+  "task": "WN18RR",
+  "runs": [
+    {
+      "encode_seconds": 6.185266960412264,
+      "encode_wall_seconds_including_transfer": 6.279430005699396,
+      "embedding_d2h_seconds_excluded": 0.09416304528713226,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.9289110861718655,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.2563558742403984,
+      "repeat": 1
+    },
+    {
+      "encode_seconds": 5.814444604329765,
+      "encode_wall_seconds_including_transfer": 5.895305318757892,
+      "embedding_d2h_seconds_excluded": 0.08086071442812681,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.602796190418303,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.211648413911462,
+      "repeat": 2
+    },
+    {
+      "encode_seconds": 5.88592233043164,
+      "encode_wall_seconds_including_transfer": 5.971468680538237,
+      "embedding_d2h_seconds_excluded": 0.08554635010659695,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.651758343912661,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.234163986518979,
+      "repeat": 3
+    },
+    {
+      "encode_seconds": 6.092665841802955,
+      "encode_wall_seconds_including_transfer": 6.177846306934953,
+      "embedding_d2h_seconds_excluded": 0.08518046513199806,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.769473720341921,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.323192121461034,
+      "repeat": 4
+    },
+    {
+      "encode_seconds": 5.882425664924085,
+      "encode_wall_seconds_including_transfer": 5.9676164528355,
+      "embedding_d2h_seconds_excluded": 0.0851907879114151,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.6221677707508206,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.2602578941732645,
+      "repeat": 5
+    }
+  ]
+}

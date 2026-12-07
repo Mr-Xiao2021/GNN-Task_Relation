@@ -1,0 +1,49 @@
+{
+  "summary": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab3/results/rgat_main/summary.csv",
+  "threshold_pp": 0.5,
+  "repeat_aggregation": "arithmetic mean per task and mode",
+  "tasks": [
+    {
+      "task": "cora_node",
+      "repeats": 1,
+      "fp32": 72.43713733075435,
+      "a8w8_row": 72.678916827853,
+      "drop": -0.24177949709864865
+    },
+    {
+      "task": "cora_link",
+      "repeats": 1,
+      "fp32": 88.82575757575758,
+      "a8w8_row": 88.92045454545455,
+      "drop": -0.09469696969696129
+    },
+    {
+      "task": "pubmed_node",
+      "repeats": 1,
+      "fp32": 73.2369368899097,
+      "a8w8_row": 73.24737693793392,
+      "drop": -0.010440048024218385
+    },
+    {
+      "task": "pubmed_link",
+      "repeats": 1,
+      "fp32": 94.96954658244981,
+      "a8w8_row": 94.98082562598692,
+      "drop": -0.01127904353711573
+    },
+    {
+      "task": "arxiv",
+      "repeats": 1,
+      "fp32": 72.91525214492933,
+      "a8w8_row": 72.84529761537354,
+      "drop": 0.06995452955578241
+    },
+    {
+      "task": "wn18rr",
+      "repeats": 1,
+      "fp32": 98.18123803446075,
+      "a8w8_row": 98.18123803446075,
+      "drop": 0.0
+    }
+  ]
+}

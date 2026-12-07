@@ -1,0 +1,3 @@
+[submodule "heat/HEAT_opt"]
+	path = heat/HEAT_opt
+	url = ../HEAT_opt.git

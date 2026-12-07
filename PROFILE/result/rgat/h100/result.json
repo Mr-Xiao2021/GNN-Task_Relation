@@ -1,0 +1,2702 @@
+{
+  "cora_node": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_node",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 615.7333333333333,
+      "avg_feat_nodes": 487.73333333333335,
+      "avg_edges": 1766.6,
+      "avg_rel_edges": [
+        1510.6,
+        16.0,
+        112.0,
+        16.0,
+        112.0
+      ],
+      "clean_gnn_total_ms": 6.827688535054524,
+      "clean_gnn_p50_ms": 6.803951978683472,
+      "instrumented_sum_ms": 8.943058127661546,
+      "stage_mean_ms": {
+        "Input_Proj": 0.1850816011428833,
+        "Message": 5.009321592499813,
+        "Aggregation": 0.8325408002982537,
+        "Combination": 2.202070401608944,
+        "Norm_Act_JK": 0.42294933361311754,
+        "MLP_Readout": 0.29109439849853513
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 2.069556056785677,
+        "Message": 56.013519324062166,
+        "Aggregation": 9.30935244313288,
+        "Combination": 24.623237042346574,
+        "Norm_Act_JK": 4.729359102619536,
+        "MLP_Readout": 3.2549760310531632
+      },
+      "conv_core_ms": 8.043932794407011,
+      "conv_core_pct": {
+        "Message": 62.27453312368324,
+        "Aggregation": 10.349922377237212,
+        "Combination": 27.375544499079542,
+        "Message_plus_Combination": 89.65007762276278,
+        "Pure_GEMM_Combination": 27.375544499079542,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 72.62445550092045
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 5.009321592499813,
+          "gflops": 12.568920883199999,
+          "traffic_mb": 293.14337768554685,
+          "arithmetic_intensity": 40.89008295492868,
+          "effective_tflops": 2.5091064031542247,
+          "effective_bw_gbs": 61.36222335180639,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.8325408002982537,
+          "gflops": 0.0081404928,
+          "traffic_mb": 170.42227478027343,
+          "arithmetic_intensity": 0.04555378055045548,
+          "effective_tflops": 0.009777890521502016,
+          "effective_bw_gbs": 214.6449845292643,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 2.202070401608944,
+          "gflops": 26.165573222400003,
+          "traffic_mb": 275.82187500000003,
+          "arithmetic_intensity": 90.46938411338839,
+          "effective_tflops": 11.882260078189196,
+          "effective_bw_gbs": 131.34012345321983,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=616, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 29.366778831446922
+        },
+        "Input_Proj": {
+          "time_ms": 0.1850816011428833,
+          "gflops": 2.8103147519999996,
+          "traffic_mb": 18.458984375,
+          "arithmetic_intensity": 145.19352449476244,
+          "effective_tflops": 15.18419299728465,
+          "effective_bw_gbs": 104.57899586170863,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.42294933361311754,
+          "gflops": 0.014186496,
+          "traffic_mb": 43.29375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.03354183319975803,
+          "effective_bw_gbs": 107.3338662392257,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.29109439849853513,
+          "gflops": 0.528654336,
+          "traffic_mb": 11.6279296875,
+          "arithmetic_intensity": 43.358024691358025,
+          "effective_tflops": 1.8160924384900532,
+          "effective_bw_gbs": 41.88595886039132,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=112 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_node",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 1208.0333333333333,
+      "avg_feat_nodes": 952.0333333333333,
+      "avg_edges": 3467.0,
+      "avg_rel_edges": [
+        2955.0,
+        32.0,
+        224.0,
+        32.0,
+        224.0
+      ],
+      "clean_gnn_total_ms": 7.024379746119181,
+      "clean_gnn_p50_ms": 7.018095970153809,
+      "instrumented_sum_ms": 9.175153067366532,
+      "stage_mean_ms": {
+        "Input_Proj": 0.2621098682284355,
+        "Message": 4.6157568003982306,
+        "Aggregation": 0.8096757329069078,
+        "Combination": 2.9952266650895276,
+        "Norm_Act_JK": 0.20225386631985506,
+        "MLP_Readout": 0.2901301344235738
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 2.856735645759278,
+        "Message": 50.30713674756222,
+        "Aggregation": 8.824656405860946,
+        "Combination": 32.64497761615243,
+        "Norm_Act_JK": 2.204365037126365,
+        "MLP_Readout": 3.1621285475387437
+      },
+      "conv_core_ms": 8.420659198394667,
+      "conv_core_pct": {
+        "Message": 54.81467295669903,
+        "Aggregation": 9.615348559187222,
+        "Combination": 35.56997848411374,
+        "Message_plus_Combination": 90.38465144081277,
+        "Pure_GEMM_Combination": 35.56997848411374,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 64.43002151588625
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.6157568003982306,
+          "gflops": 24.666845184,
+          "traffic_mb": 562.3076477050781,
+          "arithmetic_intensity": 41.83499337908357,
+          "effective_tflops": 5.344052178371234,
+          "effective_bw_gbs": 127.74119813876017,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.8096757329069078,
+          "gflops": 0.015975936,
+          "traffic_mb": 334.39503479003906,
+          "arithmetic_intensity": 0.04556239853655819,
+          "effective_tflops": 0.01973127679477684,
+          "effective_bw_gbs": 433.0605373846799,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 2.9952266650895276,
+          "gflops": 51.3353475072,
+          "traffic_mb": 463.229296875,
+          "arithmetic_intensity": 105.68675766338046,
+          "effective_tflops": 17.139052648513193,
+          "effective_bw_gbs": 162.1684024322351,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=1208, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 17.485940666196125
+        },
+        "Input_Proj": {
+          "time_ms": 0.2621098682284355,
+          "gflops": 5.514893721599999,
+          "traffic_mb": 31.892773437499997,
+          "arithmetic_intensity": 164.9092234109657,
+          "effective_tflops": 21.0403895086988,
+          "effective_bw_gbs": 127.58770597242237,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.20225386631985506,
+          "gflops": 0.027833088,
+          "traffic_mb": 84.93984375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.13761461526764224,
+          "effective_bw_gbs": 440.36676885645517,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.2901301344235738,
+          "gflops": 1.057308672,
+          "traffic_mb": 14.2529296875,
+          "arithmetic_intensity": 70.7453237410072,
+          "effective_tflops": 3.64425665090131,
+          "effective_bw_gbs": 51.512332663041214,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=224 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_node",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 2487.6,
+      "avg_feat_nodes": 1975.6,
+      "avg_edges": 7229.8,
+      "avg_rel_edges": [
+        6205.8,
+        64.0,
+        448.0,
+        64.0,
+        448.0
+      ],
+      "clean_gnn_total_ms": 10.772696495056152,
+      "clean_gnn_p50_ms": 11.556303977966309,
+      "instrumented_sum_ms": 10.961676800965021,
+      "stage_mean_ms": {
+        "Input_Proj": 0.47571946879227955,
+        "Message": 4.693582931160927,
+        "Aggregation": 0.6165589327613513,
+        "Combination": 4.7695658661425115,
+        "Norm_Act_JK": 0.12005866713201006,
+        "MLP_Readout": 0.286190934975942
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.339842137567851,
+        "Message": 42.81811091846572,
+        "Aggregation": 5.624677172629939,
+        "Combination": 43.51127982283348,
+        "Norm_Act_JK": 1.095258228389297,
+        "MLP_Readout": 2.610831720113723
+      },
+      "conv_core_ms": 10.07970773006479,
+      "conv_core_pct": {
+        "Message": 46.564672874009595,
+        "Aggregation": 6.116833436770574,
+        "Combination": 47.318493689219835,
+        "Message_plus_Combination": 93.88316656322944,
+        "Pure_GEMM_Combination": 47.318493689219835,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 52.681506310780165
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.693582931160927,
+          "gflops": 51.43823400960001,
+          "traffic_mb": 1157.9388610839844,
+          "arithmetic_intensity": 42.364346085014986,
+          "effective_tflops": 10.959268167629265,
+          "effective_bw_gbs": 258.69083747065673,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.6165589327613513,
+          "gflops": 0.033314918400000004,
+          "traffic_mb": 691.7770477294922,
+          "arithmetic_intensity": 0.04592748796093875,
+          "effective_tflops": 0.05403363187164309,
+          "effective_bw_gbs": 1176.4987433581955,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 4.7695658661425115,
+          "gflops": 105.71050229759999,
+          "traffic_mb": 868.0921874999999,
+          "arithmetic_intensity": 116.13212567429655,
+          "effective_tflops": 22.1635480595838,
+          "effective_bw_gbs": 190.8476912042715,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=2488, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 9.330806239976674
+        },
+        "Input_Proj": {
+          "time_ms": 0.47571946879227955,
+          "gflops": 11.463111475199998,
+          "traffic_mb": 61.437890624999994,
+          "arithmetic_intensity": 177.9370171858012,
+          "effective_tflops": 24.096368190063096,
+          "effective_bw_gbs": 135.4207717492631,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.12005866713201006,
+          "gflops": 0.057314304,
+          "traffic_mb": 174.90937499999998,
+          "arithmetic_intensity": 0.31250000000000006,
+          "effective_tflops": 0.47738580953077103,
+          "effective_bw_gbs": 1527.6345904984673,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.286190934975942,
+          "gflops": 2.114617344,
+          "traffic_mb": 19.5029296875,
+          "arithmetic_intensity": 103.40273396424816,
+          "effective_tflops": 7.388834115859611,
+          "effective_bw_gbs": 71.45685450071683,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=448 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_node",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 4998.233333333334,
+      "avg_feat_nodes": 3974.233333333333,
+      "avg_edges": 14532.8,
+      "avg_rel_edges": [
+        12484.8,
+        128.0,
+        896.0,
+        128.0,
+        896.0
+      ],
+      "clean_gnn_total_ms": 17.927404753367107,
+      "clean_gnn_p50_ms": 18.01908779144287,
+      "instrumented_sum_ms": 18.03443306734164,
+      "stage_mean_ms": {
+        "Input_Proj": 0.829828264315923,
+        "Message": 7.404109871139129,
+        "Aggregation": 1.0171839998414118,
+        "Combination": 8.262692265212536,
+        "Norm_Act_JK": 0.18059200011193752,
+        "MLP_Readout": 0.3400266667207082
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.60135487052626,
+        "Message": 41.055406862482144,
+        "Aggregation": 5.640232748338617,
+        "Combination": 45.81620189755427,
+        "Norm_Act_JK": 1.0013733142461219,
+        "MLP_Readout": 1.8854303068526108
+      },
+      "conv_core_ms": 16.683986136193077,
+      "conv_core_pct": {
+        "Message": 44.37854245801109,
+        "Aggregation": 6.096768431345096,
+        "Combination": 49.52468911064381,
+        "Message_plus_Combination": 93.9032315686549,
+        "Pure_GEMM_Combination": 49.52468911064381,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 50.475310889356194
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 7.404109871139129,
+          "gflops": 103.39726786559999,
+          "traffic_mb": 2313.964892578125,
+          "arithmetic_intensity": 42.61400813222181,
+          "effective_tflops": 13.964847856814993,
+          "effective_bw_gbs": 327.7055707476557,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.0171839998414118,
+          "gflops": 0.06696714239999998,
+          "traffic_mb": 1390.1797119140624,
+          "arithmetic_intensity": 0.04593999121312739,
+          "effective_tflops": 0.06583581968497418,
+          "effective_bw_gbs": 1433.0829838330824,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 8.262692265212536,
+          "gflops": 212.39980554240003,
+          "traffic_mb": 1662.472265625,
+          "arithmetic_intensity": 121.84277809850683,
+          "effective_tflops": 25.705883593976086,
+          "effective_bw_gbs": 210.97584932931784,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=4998, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 4.872261731809906
+        },
+        "Input_Proj": {
+          "time_ms": 0.829828264315923,
+          "gflops": 23.039744409599997,
+          "traffic_mb": 118.9396484375,
+          "arithmetic_intensity": 184.73581172174045,
+          "effective_tflops": 27.764472964286213,
+          "effective_bw_gbs": 150.29285716462294,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.18059200011193752,
+          "gflops": 0.115159296,
+          "traffic_mb": 351.43828125000005,
+          "arithmetic_intensity": 0.31249999999999994,
+          "effective_tflops": 0.6376766187240855,
+          "effective_bw_gbs": 2040.5651799170741,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.3400266667207082,
+          "gflops": 4.229234688,
+          "traffic_mb": 30.0029296875,
+          "arithmetic_intensity": 134.4306220095694,
+          "effective_tflops": 12.437950025472023,
+          "effective_bw_gbs": 92.52319032330769,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "类别节点 MLP (仅 M=896 行)"
+        }
+      }
+    }
+  },
+  "cora_link": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_link",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 924.0333333333333,
+      "avg_feat_nodes": 876.0333333333333,
+      "avg_edges": 2681.866666666667,
+      "avg_rel_edges": [
+        2553.866666666667,
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "clean_gnn_total_ms": 6.805149841308594,
+      "clean_gnn_p50_ms": 6.81059193611145,
+      "instrumented_sum_ms": 8.997837866128732,
+      "stage_mean_ms": {
+        "Input_Proj": 0.23386453290780385,
+        "Message": 4.774654930954179,
+        "Aggregation": 0.8141375991515816,
+        "Combination": 2.595433601612846,
+        "Norm_Act_JK": 0.2918698663512866,
+        "MLP_Readout": 0.2878773351510366
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 2.5991192149411635,
+        "Message": 53.06446950914494,
+        "Aggregation": 9.04814702447911,
+        "Combination": 28.84508078749719,
+        "Norm_Act_JK": 3.2437777907734398,
+        "MLP_Readout": 3.1994056731641707
+      },
+      "conv_core_ms": 8.184226131718606,
+      "conv_core_pct": {
+        "Message": 58.339723928810216,
+        "Aggregation": 9.947643015340544,
+        "Combination": 31.71263305584924,
+        "Message_plus_Combination": 90.05235698465944,
+        "Pure_GEMM_Combination": 31.71263305584924,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 68.28736694415076
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.774654930954179,
+          "gflops": 19.0808162304,
+          "traffic_mb": 438.0252197265625,
+          "arithmetic_intensity": 41.54300609987575,
+          "effective_tflops": 3.9962712502423385,
+          "effective_bw_gbs": 96.19600566782987,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.8141375991515816,
+          "gflops": 0.012358041600000001,
+          "traffic_mb": 256.8348754882812,
+          "arithmetic_intensity": 0.045887642216011076,
+          "effective_tflops": 0.01517930336699644,
+          "effective_bw_gbs": 330.792837329526,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 2.595433601612846,
+          "gflops": 39.266774323199996,
+          "traffic_mb": 373.369921875,
+          "arithmetic_intensity": 100.2965476493131,
+          "effective_tflops": 15.12917698946294,
+          "effective_bw_gbs": 150.84444424111297,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=924, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 21.69430242083557
+        },
+        "Input_Proj": {
+          "time_ms": 0.23386453290780385,
+          "gflops": 4.2536927232,
+          "traffic_mb": 25.6283203125,
+          "arithmetic_intensity": 158.28729509133726,
+          "effective_tflops": 18.188703820587147,
+          "effective_bw_gbs": 114.9094360990352,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.2918698663512866,
+          "gflops": 0.021289728,
+          "traffic_mb": 64.97109375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.07294253519949286,
+          "effective_bw_gbs": 233.41611263837714,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.2878773351510366,
+          "gflops": 0.151044096,
+          "traffic_mb": 9.7529296875,
+          "arithmetic_intensity": 14.769600480624812,
+          "effective_tflops": 0.5246821390810562,
+          "effective_bw_gbs": 35.5244638993011,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=32 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_link",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 1781.2666666666667,
+      "avg_feat_nodes": 1685.2666666666667,
+      "avg_edges": 5115.0,
+      "avg_rel_edges": [
+        4859.0,
+        64.0,
+        64.0,
+        64.0,
+        64.0
+      ],
+      "clean_gnn_total_ms": 8.398391548792521,
+      "clean_gnn_p50_ms": 8.557008266448975,
+      "instrumented_sum_ms": 9.458435206239422,
+      "stage_mean_ms": {
+        "Input_Proj": 0.36209600071112313,
+        "Message": 4.350267738476395,
+        "Aggregation": 0.6812330661651989,
+        "Combination": 3.652275199443102,
+        "Norm_Act_JK": 0.11069759990399082,
+        "MLP_Readout": 0.30186560153961184
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 3.8282865274824758,
+        "Message": 45.993524759853145,
+        "Aggregation": 7.202386560895523,
+        "Combination": 38.61394744274207,
+        "Norm_Act_JK": 1.1703584947219094,
+        "MLP_Readout": 3.1914962143048875
+      },
+      "conv_core_ms": 8.683776004084695,
+      "conv_core_pct": {
+        "Message": 50.09649876309691,
+        "Aggregation": 7.844894500327494,
+        "Combination": 42.05860673657561,
+        "Message_plus_Combination": 92.1551054996725,
+        "Pure_GEMM_Combination": 42.05860673657561,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 57.94139326342439
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.350267738476395,
+          "gflops": 36.39195648,
+          "traffic_mb": 823.1772766113281,
+          "arithmetic_intensity": 42.16111790842939,
+          "effective_tflops": 8.365452121056265,
+          "effective_bw_gbs": 198.41627869605747,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.6812330661651989,
+          "gflops": 0.02356992,
+          "traffic_mb": 493.17164611816406,
+          "arithmetic_intensity": 0.04557850703842828,
+          "effective_tflops": 0.03459890773165186,
+          "effective_bw_gbs": 759.1057711144582,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 3.652275199443102,
+          "gflops": 75.69488424960001,
+          "traffic_mb": 644.6039062499999,
+          "arithmetic_intensity": 111.98856583439688,
+          "effective_tflops": 20.72540542978304,
+          "effective_bw_gbs": 185.06715641336763,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=1781, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 12.565856212572402
+        },
+        "Input_Proj": {
+          "time_ms": 0.36209600071112313,
+          "gflops": 8.1351671808,
+          "traffic_mb": 44.9078125,
+          "arithmetic_intensity": 172.76058592254967,
+          "effective_tflops": 22.466879404421153,
+          "effective_bw_gbs": 130.04632558084333,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.11069759990399082,
+          "gflops": 0.041040384,
+          "traffic_mb": 125.24531250000001,
+          "arithmetic_intensity": 0.31249999999999994,
+          "effective_tflops": 0.3707432142665672,
+          "effective_bw_gbs": 1186.3782856530152,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.30186560153961184,
+          "gflops": 0.302088192,
+          "traffic_mb": 10.5029296875,
+          "arithmetic_intensity": 27.42984658298466,
+          "effective_tflops": 1.000737382660538,
+          "effective_bw_gbs": 36.483520957106535,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=64 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_link",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 3577.9,
+      "avg_feat_nodes": 3385.9,
+      "avg_edges": 10276.6,
+      "avg_rel_edges": [
+        9764.6,
+        128.0,
+        128.0,
+        128.0,
+        128.0
+      ],
+      "clean_gnn_total_ms": 13.845797316233318,
+      "clean_gnn_p50_ms": 13.381855964660645,
+      "instrumented_sum_ms": 13.937866667502872,
+      "stage_mean_ms": {
+        "Input_Proj": 0.6249727964401245,
+        "Message": 5.887208536267281,
+        "Aggregation": 0.7938933323137463,
+        "Combination": 6.189672535161177,
+        "Norm_Act_JK": 0.13848640030870835,
+        "MLP_Readout": 0.3036330670118332
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.48399178546666,
+        "Message": 42.23895002521244,
+        "Aggregation": 5.695945809015127,
+        "Combination": 44.4090382181144,
+        "Norm_Act_JK": 0.9935982572684472,
+        "MLP_Readout": 2.17847590492292
+      },
+      "conv_core_ms": 12.870774403742203,
+      "conv_core_pct": {
+        "Message": 45.74090378396784,
+        "Aggregation": 6.168186213278046,
+        "Combination": 48.09091000275413,
+        "Message_plus_Combination": 93.83181378672197,
+        "Pure_GEMM_Combination": 48.09091000275413,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 51.90908999724587
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 5.887208536267281,
+          "gflops": 73.11546040320002,
+          "traffic_mb": 1640.2310852050782,
+          "arithmetic_intensity": 42.51128840789642,
+          "effective_tflops": 12.419376679589826,
+          "effective_bw_gbs": 292.1430317619576,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.7938933323137463,
+          "gflops": 0.0473545728,
+          "traffic_mb": 990.6848785400391,
+          "arithmetic_intensity": 0.045585474071536264,
+          "effective_tflops": 0.05964853321287941,
+          "effective_bw_gbs": 1308.498692352619,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 6.189672535161177,
+          "gflops": 152.04277463040003,
+          "traffic_mb": 1213.069921875,
+          "arithmetic_intensity": 119.53085848178966,
+          "effective_tflops": 24.56394482368862,
+          "effective_bw_gbs": 205.50295660622982,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=3578, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 6.677273794308666
+        },
+        "Input_Proj": {
+          "time_ms": 0.6249727964401245,
+          "gflops": 16.343433216,
+          "traffic_mb": 85.6787109375,
+          "arithmetic_intensity": 181.9158146691742,
+          "effective_tflops": 26.150631370026012,
+          "effective_bw_gbs": 143.75128087452234,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.13848640030870835,
+          "gflops": 0.082434816,
+          "traffic_mb": 251.57109375000002,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.5952556772090227,
+          "effective_bw_gbs": 1904.8181670688728,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.3036330670118332,
+          "gflops": 0.604176384,
+          "traffic_mb": 12.0029296875,
+          "arithmetic_intensity": 48.00390529655846,
+          "effective_tflops": 1.9898240660871565,
+          "effective_bw_gbs": 41.45129555177697,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=128 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "cora_link",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 7148.266666666666,
+      "avg_feat_nodes": 6764.266666666666,
+      "avg_edges": 20562.533333333333,
+      "avg_rel_edges": [
+        19538.533333333333,
+        256.0,
+        256.0,
+        256.0,
+        256.0
+      ],
+      "clean_gnn_total_ms": 23.70744743347168,
+      "clean_gnn_p50_ms": 23.559232711791992,
+      "instrumented_sum_ms": 23.72361920851593,
+      "stage_mean_ms": {
+        "Input_Proj": 1.0915541330973306,
+        "Message": 9.254028791934251,
+        "Aggregation": 1.362089601624757,
+        "Combination": 11.426979216933251,
+        "Norm_Act_JK": 0.2749290660644571,
+        "MLP_Readout": 0.31403839886188506
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.601128198455916,
+        "Message": 39.0076603008886,
+        "Aggregation": 5.741491589680446,
+        "Combination": 48.16709927982394,
+        "Norm_Act_JK": 1.1588833206603124,
+        "MLP_Readout": 1.3237373104907892
+      },
+      "conv_core_ms": 22.04309761049226,
+      "conv_core_pct": {
+        "Message": 41.98152616957718,
+        "Aggregation": 6.17921140528098,
+        "Combination": 51.83926242514183,
+        "Message_plus_Combination": 93.820788594719,
+        "Pure_GEMM_Combination": 51.83926242514183,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 48.16073757485816
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 9.254028791934251,
+          "gflops": 146.29732515839999,
+          "traffic_mb": 3268.439587402343,
+          "arithmetic_intensity": 42.6870369886158,
+          "effective_tflops": 15.8090414940044,
+          "effective_bw_gbs": 370.347595177911,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.362089601624757,
+          "gflops": 0.0947521536,
+          "traffic_mb": 1980.3740905761715,
+          "arithmetic_intensity": 0.04562910398722183,
+          "effective_tflops": 0.06956381833249126,
+          "effective_bw_gbs": 1524.5492953789364,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 11.426979216933251,
+          "gflops": 303.7654204416,
+          "traffic_mb": 2342.75625,
+          "arithmetic_intensity": 123.65489567576653,
+          "effective_tflops": 26.58317781758633,
+          "effective_bw_gbs": 214.97877356420761,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=7148, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 3.4574659655694013
+        },
+        "Input_Proj": {
+          "time_ms": 1.0915541330973306,
+          "gflops": 32.688989798399994,
+          "traffic_mb": 166.86796875,
+          "arithmetic_intensity": 186.82225374664662,
+          "effective_tflops": 29.947199875139145,
+          "effective_bw_gbs": 160.29781931520395,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.2749290660644571,
+          "gflops": 0.164696064,
+          "traffic_mb": 502.61249999999995,
+          "arithmetic_intensity": 0.31250000000000006,
+          "effective_tflops": 0.5990492979064899,
+          "effective_bw_gbs": 1916.9577533007673,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.31403839886188506,
+          "gflops": 1.208352768,
+          "traffic_mb": 15.0029296875,
+          "arithmetic_intensity": 76.8099980472564,
+          "effective_tflops": 3.8477866795246167,
+          "effective_bw_gbs": 50.09486756082605,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=256 行)"
+        }
+      }
+    }
+  },
+  "pubmed_node": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_node",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 764.2333333333333,
+      "avg_feat_nodes": 700.2333333333333,
+      "avg_edges": 2401.733333333333,
+      "avg_rel_edges": [
+        2273.733333333333,
+        16.0,
+        48.0,
+        16.0,
+        48.0
+      ],
+      "clean_gnn_total_ms": 7.047809108098348,
+      "clean_gnn_p50_ms": 6.934672117233276,
+      "instrumented_sum_ms": 9.037509338495633,
+      "stage_mean_ms": {
+        "Input_Proj": 0.21536533236503602,
+        "Message": 4.955465603619814,
+        "Aggregation": 0.8314826663583517,
+        "Combination": 2.392963202049335,
+        "Norm_Act_JK": 0.36120319943875073,
+        "MLP_Readout": 0.28102933466434477
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 2.383016429622692,
+        "Message": 54.8322045158151,
+        "Aggregation": 9.200351946709675,
+        "Combination": 26.47812701953637,
+        "Norm_Act_JK": 3.9967117699142087,
+        "MLP_Readout": 3.1095883184019413
+      },
+      "conv_core_ms": 8.1799114720275,
+      "conv_core_pct": {
+        "Message": 60.580919739361626,
+        "Aggregation": 10.164934782017362,
+        "Combination": 29.25414547862102,
+        "Message_plus_Combination": 89.83506521798265,
+        "Pure_GEMM_Combination": 29.25414547862102,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 70.74585452137899
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.955465603619814,
+          "gflops": 17.0877370368,
+          "traffic_mb": 393.68160400390616,
+          "arithmetic_intensity": 41.39420224811497,
+          "effective_tflops": 3.4482606486700136,
+          "effective_bw_gbs": 83.30298595927265,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.8314826663583517,
+          "gflops": 0.0110671872,
+          "traffic_mb": 218.88377075195308,
+          "arithmetic_intensity": 0.04821961971525394,
+          "effective_tflops": 0.013310183901332553,
+          "effective_bw_gbs": 276.0325357174472,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 2.392963202049335,
+          "gflops": 32.476077158399995,
+          "traffic_mb": 322.80820312500003,
+          "arithmetic_intensity": 95.94428017555894,
+          "effective_tflops": 13.571490414306192,
+          "effective_bw_gbs": 141.45179253492822,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=764, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 25.092299147253893
+        },
+        "Input_Proj": {
+          "time_ms": 0.21536533236503602,
+          "gflops": 3.7347262463999993,
+          "traffic_mb": 23.050585937499996,
+          "arithmetic_intensity": 154.51722180326897,
+          "effective_tflops": 17.341352971655535,
+          "effective_bw_gbs": 112.22925683801456,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.36120319943875073,
+          "gflops": 0.017607936,
+          "traffic_mb": 53.735156249999996,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.048748006737924204,
+          "effective_bw_gbs": 155.99362156135746,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.28102933466434477,
+          "gflops": 0.226566144,
+          "traffic_mb": 10.1279296875,
+          "arithmetic_intensity": 21.334104715070872,
+          "effective_tflops": 0.8062010475547174,
+          "effective_bw_gbs": 37.789307698728955,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=48 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_node",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 1593.6666666666667,
+      "avg_feat_nodes": 1465.6666666666667,
+      "avg_edges": 5019.266666666666,
+      "avg_rel_edges": [
+        4763.266666666666,
+        32.0,
+        96.0,
+        32.0,
+        96.0
+      ],
+      "clean_gnn_total_ms": 8.052348788579305,
+      "clean_gnn_p50_ms": 8.154784202575684,
+      "instrumented_sum_ms": 9.30881813329955,
+      "stage_mean_ms": {
+        "Input_Proj": 0.3412234644095103,
+        "Message": 4.476068265860279,
+        "Aggregation": 0.7017397333557407,
+        "Combination": 3.392663468668858,
+        "Norm_Act_JK": 0.1197440001492699,
+        "MLP_Readout": 0.2773792008558909
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 3.6655938436361115,
+        "Message": 48.08417354130559,
+        "Aggregation": 7.538440683951853,
+        "Combination": 36.44569503976671,
+        "Norm_Act_JK": 1.2863501943487443,
+        "MLP_Readout": 2.979746696990982
+      },
+      "conv_core_ms": 8.570471467884879,
+      "conv_core_pct": {
+        "Message": 52.22662816897442,
+        "Aggregation": 8.187877831287201,
+        "Combination": 39.585493999738375,
+        "Message_plus_Combination": 91.81212216871279,
+        "Pure_GEMM_Combination": 39.585493999738375,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 60.41450600026161
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.476068265860279,
+          "gflops": 35.710837555199994,
+          "traffic_mb": 808.0231994628906,
+          "arithmetic_intensity": 42.14793413900498,
+          "effective_tflops": 7.978170893320042,
+          "effective_bw_gbs": 189.28972573146353,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.7017397333557407,
+          "gflops": 0.0231287808,
+          "traffic_mb": 456.82507629394536,
+          "arithmetic_intensity": 0.0482839611119709,
+          "effective_tflops": 0.032959200827060865,
+          "effective_bw_gbs": 682.6117838722512,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 3.392663468668858,
+          "gflops": 67.722826752,
+          "traffic_mb": 585.24609375,
+          "arithmetic_intensity": 110.35617528683846,
+          "effective_tflops": 19.96155155895013,
+          "effective_bw_gbs": 180.88295926409137,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=1594, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 13.840331591277707
+        },
+        "Input_Proj": {
+          "time_ms": 0.3412234644095103,
+          "gflops": 7.800933580799999,
+          "traffic_mb": 43.24765625,
+          "arithmetic_intensity": 172.02203876655165,
+          "effective_tflops": 22.86165634681534,
+          "effective_bw_gbs": 132.89957793047975,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.1197440001492699,
+          "gflops": 0.03671808,
+          "traffic_mb": 112.0546875,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.3066381610287626,
+          "effective_bw_gbs": 981.2421152920404,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.2773792008558909,
+          "gflops": 0.453132288,
+          "traffic_mb": 11.2529296875,
+          "arithmetic_intensity": 38.40249934912783,
+          "effective_tflops": 1.633620280835042,
+          "effective_bw_gbs": 42.539426040564294,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=96 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_node",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 3189.6666666666665,
+      "avg_feat_nodes": 2933.6666666666665,
+      "avg_edges": 10225.933333333332,
+      "avg_rel_edges": [
+        9713.933333333332,
+        64.0,
+        192.0,
+        64.0,
+        192.0
+      ],
+      "clean_gnn_total_ms": 13.169573402404785,
+      "clean_gnn_p50_ms": 13.128288269042969,
+      "instrumented_sum_ms": 13.309269338628898,
+      "stage_mean_ms": {
+        "Input_Proj": 0.6096864104270935,
+        "Message": 5.857217059532801,
+        "Aggregation": 0.7831477338758608,
+        "Combination": 5.621223469575246,
+        "Norm_Act_JK": 0.132225066733857,
+        "MLP_Readout": 0.3057695984840393
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.580915713062747,
+        "Message": 44.008554568302124,
+        "Aggregation": 5.884227856166743,
+        "Combination": 42.23540245939855,
+        "Norm_Act_JK": 0.9934810346807411,
+        "MLP_Readout": 2.2974183683891036
+      },
+      "conv_core_ms": 12.261588262983908,
+      "conv_core_pct": {
+        "Message": 47.7688284250659,
+        "Aggregation": 6.387000746388449,
+        "Combination": 45.84417082854565,
+        "Message_plus_Combination": 93.61299925361155,
+        "Pure_GEMM_Combination": 45.84417082854565,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 54.15582917145435
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 5.857217059532801,
+          "gflops": 72.7549796352,
+          "traffic_mb": 1632.2108215332028,
+          "arithmetic_intensity": 42.5095548647167,
+          "effective_tflops": 12.421424525626726,
+          "effective_bw_gbs": 292.2031191612552,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.7831477338758608,
+          "gflops": 0.047121100799999996,
+          "traffic_mb": 920.6571685791014,
+          "arithmetic_intensity": 0.04881098537809189,
+          "effective_tflops": 0.06016885290185786,
+          "effective_bw_gbs": 1232.6908058869838,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 5.621223469575246,
+          "gflops": 135.544808448,
+          "traffic_mb": 1090.23046875,
+          "arithmetic_intensity": 118.56722614556125,
+          "effective_tflops": 24.113043927471207,
+          "effective_bw_gbs": 203.37022895237828,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=3190, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 7.429621747121989
+        },
+        "Input_Proj": {
+          "time_ms": 0.6096864104270935,
+          "gflops": 15.8256857088,
+          "traffic_mb": 83.10703124999999,
+          "arithmetic_intensity": 181.60376773174653,
+          "effective_tflops": 25.957091117897633,
+          "effective_bw_gbs": 142.93255829493467,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.132225066733857,
+          "gflops": 0.07348992,
+          "traffic_mb": 224.2734375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.5557941607843596,
+          "effective_bw_gbs": 1778.541314509951,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.3057695984840393,
+          "gflops": 0.906264576,
+          "traffic_mb": 13.5029296875,
+          "arithmetic_intensity": 64.00694293773053,
+          "effective_tflops": 2.9638805835934194,
+          "effective_bw_gbs": 46.30561072846184,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=192 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_node",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 6378.133333333333,
+      "avg_feat_nodes": 5866.133333333333,
+      "avg_edges": 20558.666666666668,
+      "avg_rel_edges": [
+        19534.666666666668,
+        128.0,
+        384.0,
+        128.0,
+        384.0
+      ],
+      "clean_gnn_total_ms": 22.474070358276368,
+      "clean_gnn_p50_ms": 22.541312217712402,
+      "instrumented_sum_ms": 22.544630387208112,
+      "stage_mean_ms": {
+        "Input_Proj": 1.0708437323570252,
+        "Message": 9.316565341750781,
+        "Aggregation": 1.3260287999175489,
+        "Combination": 10.256885314484437,
+        "Norm_Act_JK": 0.23833919999500117,
+        "MLP_Readout": 0.33596799870332084
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.749883737125382,
+        "Message": 41.32498595779609,
+        "Aggregation": 5.881794365854591,
+        "Combination": 45.49591250031858,
+        "Norm_Act_JK": 1.057188323345658,
+        "MLP_Readout": 1.4902351155597122
+      },
+      "conv_core_ms": 20.89947945615277,
+      "conv_core_pct": {
+        "Message": 44.577977941015185,
+        "Aggregation": 6.344793432293685,
+        "Combination": 49.077228626691124,
+        "Message_plus_Combination": 93.6552065677063,
+        "Pure_GEMM_Combination": 49.077228626691124,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 50.92277137330886
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 9.316565341750781,
+          "gflops": 146.269814784,
+          "traffic_mb": 3267.8275146484375,
+          "arithmetic_intensity": 42.68700382737525,
+          "effective_tflops": 15.69997197663756,
+          "effective_bw_gbs": 367.79278396131286,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.3260287999175489,
+          "gflops": 0.094734336,
+          "traffic_mb": 1844.8629760742188,
+          "arithmetic_intensity": 0.048971497773374686,
+          "effective_tflops": 0.0714421406276323,
+          "effective_bw_gbs": 1458.8514518842155,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 10.256885314484437,
+          "gflops": 271.0386229248,
+          "traffic_mb": 2099.0812499999997,
+          "arithmetic_intensity": 123.14081383819709,
+          "effective_tflops": 26.42504177579603,
+          "effective_bw_gbs": 214.59206701782603,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=6378, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 3.858831095747247
+        },
+        "Input_Proj": {
+          "time_ms": 1.0708437323570252,
+          "gflops": 31.775942246400003,
+          "traffic_mb": 162.33281250000002,
+          "arithmetic_intensity": 186.67760099332966,
+          "effective_tflops": 29.673743503599948,
+          "effective_bw_gbs": 158.95717186048608,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.23833919999500117,
+          "gflops": 0.146952192,
+          "traffic_mb": 448.46250000000003,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.6165674467443127,
+          "effective_bw_gbs": 1973.015829581801,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.33596799870332084,
+          "gflops": 1.812529152,
+          "traffic_mb": 18.0029296875,
+          "arithmetic_intensity": 96.01562245728235,
+          "effective_tflops": 5.394945825184285,
+          "effective_bw_gbs": 56.18820861766025,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=384 行)"
+        }
+      }
+    }
+  },
+  "pubmed_link": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_link",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 1395.6666666666667,
+      "avg_feat_nodes": 1347.6666666666667,
+      "avg_edges": 4651.8,
+      "avg_rel_edges": [
+        4523.8,
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "clean_gnn_total_ms": 7.475184027353922,
+      "clean_gnn_p50_ms": 7.255759954452515,
+      "instrumented_sum_ms": 9.169104000522445,
+      "stage_mean_ms": {
+        "Input_Proj": 0.3216576019922892,
+        "Message": 4.535387729977568,
+        "Aggregation": 0.7441376000642776,
+        "Combination": 3.1598165335754556,
+        "Norm_Act_JK": 0.13837226626152793,
+        "MLP_Readout": 0.2697322686513265
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 3.5080592604682153,
+        "Message": 49.463805075383014,
+        "Aggregation": 8.11570683484316,
+        "Combination": 34.461562802596774,
+        "Norm_Act_JK": 1.50911437206562,
+        "MLP_Readout": 2.9417516546432174
+      },
+      "conv_core_ms": 8.439341863617301,
+      "conv_core_pct": {
+        "Message": 53.7410120750055,
+        "Aggregation": 8.817483781197634,
+        "Combination": 37.44150414379687,
+        "Message_plus_Combination": 91.18251621880236,
+        "Pure_GEMM_Combination": 37.44150414379687,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 62.55849585620313
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.535387729977568,
+          "gflops": 33.0964033536,
+          "traffic_mb": 749.8551818847657,
+          "arithmetic_intensity": 42.092380777333204,
+          "effective_tflops": 7.297370219274217,
+          "effective_bw_gbs": 173.3655850420288,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.7441376000642776,
+          "gflops": 0.0214354944,
+          "traffic_mb": 409.08481750488284,
+          "arithmetic_intensity": 0.049971251911606326,
+          "effective_tflops": 0.028805820856449713,
+          "effective_bw_gbs": 576.447852605415,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 3.1598165335754556,
+          "gflops": 59.308821504,
+          "traffic_mb": 522.59765625,
+          "arithmetic_intensity": 108.23106289942818,
+          "effective_tflops": 18.76970415016145,
+          "effective_bw_gbs": 173.4225244337004,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=1396, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 15.49949545913219
+        },
+        "Input_Proj": {
+          "time_ms": 0.3216576019922892,
+          "gflops": 7.133881958400001,
+          "traffic_mb": 39.934375,
+          "arithmetic_intensity": 170.36450426480945,
+          "effective_tflops": 22.178496370718495,
+          "effective_bw_gbs": 130.18261325284584,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.13837226626152793,
+          "gflops": 0.03215616,
+          "traffic_mb": 98.1328125,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.23238876451747814,
+          "effective_bw_gbs": 743.64404645593,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.2697322686513265,
+          "gflops": 0.151044096,
+          "traffic_mb": 9.7529296875,
+          "arithmetic_intensity": 14.769600480624812,
+          "effective_tflops": 0.5599778504634513,
+          "effective_bw_gbs": 37.91421786920008,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=32 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_link",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 2904.4666666666667,
+      "avg_feat_nodes": 2808.4666666666667,
+      "avg_edges": 9787.0,
+      "avg_rel_edges": [
+        9531.0,
+        64.0,
+        64.0,
+        64.0,
+        64.0
+      ],
+      "clean_gnn_total_ms": 12.69184856414795,
+      "clean_gnn_p50_ms": 12.661776065826416,
+      "instrumented_sum_ms": 12.85320638725534,
+      "stage_mean_ms": {
+        "Input_Proj": 0.5869087984164556,
+        "Message": 5.710542923957109,
+        "Aggregation": 0.7551701323750118,
+        "Combination": 5.350898132969935,
+        "Norm_Act_JK": 0.1276800001040101,
+        "MLP_Readout": 0.3220063994328181
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.566244256362427,
+        "Message": 44.42893665521022,
+        "Aggregation": 5.875344327496402,
+        "Combination": 41.630842699885726,
+        "Norm_Act_JK": 0.9933708076967614,
+        "MLP_Readout": 2.5052612533484653
+      },
+      "conv_core_ms": 11.816611189302057,
+      "conv_core_pct": {
+        "Message": 48.32640113543755,
+        "Aggregation": 6.390750446783683,
+        "Combination": 45.28284841777877,
+        "Message_plus_Combination": 93.60924955321632,
+        "Pure_GEMM_Combination": 45.28284841777877,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 54.717151582221234
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 5.710542923957109,
+          "gflops": 69.632077824,
+          "traffic_mb": 1562.7300109863281,
+          "arithmetic_intensity": 42.49379211501619,
+          "effective_tflops": 12.193600284812954,
+          "effective_bw_gbs": 286.9501561971461,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.7551701323750118,
+          "gflops": 0.045098496,
+          "traffic_mb": 855.0730133056641,
+          "arithmetic_intensity": 0.05029895304200814,
+          "effective_tflops": 0.059719650005443305,
+          "effective_bw_gbs": 1187.2940964709003,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 5.350898132969935,
+          "gflops": 123.42524129279998,
+          "traffic_mb": 999.9914062500001,
+          "arithmetic_intensity": 117.70849417455929,
+          "effective_tflops": 23.066266302530913,
+          "effective_bw_gbs": 195.9609326776716,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=2904, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 8.10006960997321
+        },
+        "Input_Proj": {
+          "time_ms": 0.5869087984164556,
+          "gflops": 14.971463270400001,
+          "traffic_mb": 78.8640625,
+          "arithmetic_intensity": 181.04443960137104,
+          "effective_tflops": 25.509011469575263,
+          "effective_bw_gbs": 140.8991710860701,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.1276800001040101,
+          "gflops": 0.066918912,
+          "traffic_mb": 204.22031249999998,
+          "arithmetic_intensity": 0.31250000000000006,
+          "effective_tflops": 0.5241142852873342,
+          "effective_bw_gbs": 1677.1657129194693,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.3220063994328181,
+          "gflops": 0.302088192,
+          "traffic_mb": 10.5029296875,
+          "arithmetic_intensity": 27.42984658298466,
+          "effective_tflops": 0.9381434422797124,
+          "effective_bw_gbs": 34.201556302603,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=64 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_link",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 5787.0,
+      "avg_feat_nodes": 5595.0,
+      "avg_edges": 19561.733333333334,
+      "avg_rel_edges": [
+        19049.733333333334,
+        128.0,
+        128.0,
+        128.0,
+        128.0
+      ],
+      "clean_gnn_total_ms": 21.375595728556316,
+      "clean_gnn_p50_ms": 21.46507167816162,
+      "instrumented_sum_ms": 21.502599475005017,
+      "stage_mean_ms": {
+        "Input_Proj": 1.0437183916568755,
+        "Message": 9.122545069704453,
+        "Aggregation": 1.2666261315035323,
+        "Combination": 9.48783681790034,
+        "Norm_Act_JK": 0.21373226642608642,
+        "MLP_Readout": 0.36814079781373343
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.853917280420497,
+        "Message": 42.425312717695604,
+        "Aggregation": 5.890572128155388,
+        "Combination": 44.12413870671386,
+        "Norm_Act_JK": 0.9939833864018739,
+        "MLP_Readout": 1.7120757806127884
+      },
+      "conv_core_ms": 19.877008019108324,
+      "conv_core_pct": {
+        "Message": 45.894960956572014,
+        "Aggregation": 6.372317857324851,
+        "Combination": 47.73272118610314,
+        "Message_plus_Combination": 93.62768214267516,
+        "Pure_GEMM_Combination": 47.73272118610314,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 52.26727881389686
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 9.122545069704453,
+          "gflops": 139.17688135679998,
+          "traffic_mb": 3110.0182739257816,
+          "arithmetic_intensity": 42.678018422044644,
+          "effective_tflops": 15.256365443345402,
+          "effective_bw_gbs": 357.4759561813435,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.2666261315035323,
+          "gflops": 0.09014046719999999,
+          "traffic_mb": 1705.8587463378908,
+          "arithmetic_intensity": 0.05039376714047834,
+          "effective_tflops": 0.07116580414537943,
+          "effective_bw_gbs": 1412.194566581948,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 9.48783681790034,
+          "gflops": 245.918426112,
+          "traffic_mb": 1912.04296875,
+          "arithmetic_intensity": 122.65733079596227,
+          "effective_tflops": 25.919335548439776,
+          "effective_bw_gbs": 211.3150137887479,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=5787, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 4.236306470296211
+        },
+        "Input_Proj": {
+          "time_ms": 1.0437183916568755,
+          "gflops": 29.902582579199997,
+          "traffic_mb": 153.027734375,
+          "arithmetic_intensity": 186.3539646356997,
+          "effective_tflops": 28.650048536301476,
+          "effective_bw_gbs": 153.73994640955982,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.21373226642608642,
+          "gflops": 0.13333248,
+          "traffic_mb": 406.8984375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.6238294396513568,
+          "effective_bw_gbs": 1996.254206884342,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.36814079781373343,
+          "gflops": 0.604176384,
+          "traffic_mb": 12.0029296875,
+          "arithmetic_intensity": 48.00390529655846,
+          "effective_tflops": 1.6411557414663194,
+          "effective_bw_gbs": 34.187963069412575,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=128 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "pubmed_link",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 11545.966666666667,
+      "avg_feat_nodes": 11161.966666666667,
+      "avg_edges": 38819.2,
+      "avg_rel_edges": [
+        37795.2,
+        256.0,
+        256.0,
+        256.0,
+        256.0
+      ],
+      "clean_gnn_total_ms": 36.807332102457686,
+      "clean_gnn_p50_ms": 37.043745040893555,
+      "instrumented_sum_ms": 36.93956588469446,
+      "stage_mean_ms": {
+        "Input_Proj": 1.7703146616617838,
+        "Message": 14.762663490573566,
+        "Aggregation": 2.405570130671064,
+        "Combination": 17.14325866897901,
+        "Norm_Act_JK": 0.47330666730801263,
+        "MLP_Readout": 0.38445226550102235
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.792462009942829,
+        "Message": 39.96436649162227,
+        "Aggregation": 6.5121775880636115,
+        "Combination": 46.40893377710794,
+        "Norm_Act_JK": 1.2813000260626304,
+        "MLP_Readout": 1.0407601072007084
+      },
+      "conv_core_ms": 34.31149229022364,
+      "conv_core_pct": {
+        "Message": 43.02541948832662,
+        "Aggregation": 7.010974953591519,
+        "Combination": 49.963605558081866,
+        "Message_plus_Combination": 92.98902504640849,
+        "Pure_GEMM_Combination": 49.963605558081866,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 50.03639444191814
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 14.762663490573566,
+          "gflops": 276.1889808384,
+          "traffic_mb": 6158.372753906249,
+          "arithmetic_intensity": 42.77011931973901,
+          "effective_tflops": 18.70861454064543,
+          "effective_bw_gbs": 437.4225472878478,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 2.405570130671064,
+          "gflops": 0.1788788736,
+          "traffic_mb": 3396.0789550781246,
+          "arithmetic_intensity": 0.050232102891752596,
+          "effective_tflops": 0.0743602821299163,
+          "effective_bw_gbs": 1480.333847264141,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 17.14325866897901,
+          "gflops": 490.64557639680004,
+          "traffic_mb": 3734.216015625,
+          "arithmetic_intensity": 125.30503932018864,
+          "effective_tflops": 28.62032160108689,
+          "effective_bw_gbs": 228.40519229202064,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=11546, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 2.1691300037564356
+        },
+        "Input_Proj": {
+          "time_ms": 1.7703146616617838,
+          "gflops": 59.413168128,
+          "traffic_mb": 299.6083984375,
+          "arithmetic_intensity": 189.11623571132893,
+          "effective_tflops": 33.56079538551029,
+          "effective_bw_gbs": 177.46120664509317,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.47330666730801263,
+          "gflops": 0.266019072,
+          "traffic_mb": 811.8257812500001,
+          "arithmetic_intensity": 0.31249999999999994,
+          "effective_tflops": 0.5620437876208565,
+          "effective_bw_gbs": 1798.5401203867407,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.38445226550102235,
+          "gflops": 1.208352768,
+          "traffic_mb": 15.0029296875,
+          "arithmetic_intensity": 76.8099980472564,
+          "effective_tflops": 3.1430501948668756,
+          "effective_bw_gbs": 40.919805686404956,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=256 行)"
+        }
+      }
+    }
+  },
+  "arxiv": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "arxiv",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 2151.633333333333,
+      "avg_feat_nodes": 1495.6333333333334,
+      "avg_edges": 7546.266666666666,
+      "avg_rel_edges": [
+        6234.266666666666,
+        16.0,
+        640.0,
+        16.0,
+        640.0
+      ],
+      "clean_gnn_total_ms": 9.96476806004842,
+      "clean_gnn_p50_ms": 9.865344047546387,
+      "instrumented_sum_ms": 10.15763946203515,
+      "stage_mean_ms": {
+        "Input_Proj": 0.4641045331954956,
+        "Message": 4.778828800221285,
+        "Aggregation": 0.6782058661182722,
+        "Combination": 3.7822901296118894,
+        "Norm_Act_JK": 0.11622720016166568,
+        "MLP_Readout": 0.3379829327265422
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.569019553510607,
+        "Message": 47.04664718690276,
+        "Aggregation": 6.676805852906195,
+        "Combination": 37.23591631449856,
+        "Norm_Act_JK": 1.1442343528343624,
+        "MLP_Readout": 3.3273767393475207
+      },
+      "conv_core_ms": 9.239324795951447,
+      "conv_core_pct": {
+        "Message": 51.72270599595444,
+        "Aggregation": 7.340426720526734,
+        "Combination": 40.936867283518815,
+        "Message_plus_Combination": 92.65957327947326,
+        "Pure_GEMM_Combination": 40.936867283518815,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 59.06313271648118
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.778828800221285,
+          "gflops": 53.689815859199996,
+          "traffic_mb": 1208.0338500976563,
+          "arithmetic_intensity": 42.3850692870575,
+          "effective_tflops": 11.234931842863649,
+          "effective_bw_gbs": 265.0681485683991,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.6782058661182722,
+          "gflops": 0.034773196799999996,
+          "traffic_mb": 643.8606750488282,
+          "arithmetic_intensity": 0.05150540477562958,
+          "effective_tflops": 0.051272332690109626,
+          "effective_bw_gbs": 995.4748033427701,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 3.7822901296118894,
+          "gflops": 91.43360686079998,
+          "traffic_mb": 761.790234375,
+          "arithmetic_intensity": 114.46442679994645,
+          "effective_tflops": 24.17413887553418,
+          "effective_bw_gbs": 211.19346465416876,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=2152, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 10.63284830192859
+        },
+        "Input_Proj": {
+          "time_ms": 0.4641045331954956,
+          "gflops": 11.440108339199998,
+          "traffic_mb": 61.323632812499994,
+          "arithmetic_intensity": 177.91081512340077,
+          "effective_tflops": 24.649852610642483,
+          "effective_bw_gbs": 138.55173781057152,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.11622720016166568,
+          "gflops": 0.049573632,
+          "traffic_mb": 151.28671874999998,
+          "arithmetic_intensity": 0.31250000000000006,
+          "effective_tflops": 0.42652349820907487,
+          "effective_bw_gbs": 1364.8751942690394,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.3379829327265422,
+          "gflops": 3.02088192,
+          "traffic_mb": 24.0029296875,
+          "arithmetic_intensity": 120.02441108263152,
+          "effective_tflops": 8.937971795292274,
+          "effective_bw_gbs": 74.46794960017654,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=640 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "arxiv",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 4324.9,
+      "avg_feat_nodes": 3012.9,
+      "avg_edges": 14948.2,
+      "avg_rel_edges": [
+        12324.2,
+        32.0,
+        1280.0,
+        32.0,
+        1280.0
+      ],
+      "clean_gnn_total_ms": 17.214293193817138,
+      "clean_gnn_p50_ms": 17.192543983459473,
+      "instrumented_sum_ms": 17.4003562625808,
+      "stage_mean_ms": {
+        "Input_Proj": 0.8074890653292338,
+        "Message": 7.569911471630136,
+        "Aggregation": 1.022083200297008,
+        "Combination": 7.340840526421865,
+        "Norm_Act_JK": 0.15332373355825743,
+        "MLP_Readout": 0.5067082653443019
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.640646738168957,
+        "Message": 43.50434759723348,
+        "Aggregation": 5.87392111329917,
+        "Combination": 42.1878748667246,
+        "Norm_Act_JK": 0.8811528410368111,
+        "MLP_Readout": 2.912056843536993
+      },
+      "conv_core_ms": 15.93283519834901,
+      "conv_core_pct": {
+        "Message": 47.51139001559838,
+        "Aggregation": 6.414948674062217,
+        "Combination": 46.073661310339396,
+        "Message_plus_Combination": 93.58505132593777,
+        "Pure_GEMM_Combination": 46.073661310339396,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 53.926338689660604
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 7.569911471630136,
+          "gflops": 106.35273584640001,
+          "traffic_mb": 2379.7205017089846,
+          "arithmetic_intensity": 42.62091812185991,
+          "effective_tflops": 14.049402855631755,
+          "effective_bw_gbs": 329.63632588726273,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.022083200297008,
+          "gflops": 0.06888130560000001,
+          "traffic_mb": 1286.4432586669923,
+          "arithmetic_intensity": 0.05106352852229028,
+          "effective_tflops": 0.06739305134844574,
+          "effective_bw_gbs": 1319.7883753573215,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 7.340840526421865,
+          "gflops": 183.7865217024,
+          "traffic_mb": 1449.4253906249999,
+          "arithmetic_intensity": 120.92549680921508,
+          "effective_tflops": 25.036168684076124,
+          "effective_bw_gbs": 207.03796423988106,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=4325, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 5.5884214892270085
+        },
+        "Input_Proj": {
+          "time_ms": 0.8074890653292338,
+          "gflops": 22.7354738688,
+          "traffic_mb": 117.42832031249999,
+          "arithmetic_intensity": 184.64232003233357,
+          "effective_tflops": 28.155766864199173,
+          "effective_bw_gbs": 152.48815579910763,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.15332373355825743,
+          "gflops": 0.09964569599999999,
+          "traffic_mb": 304.09453125,
+          "arithmetic_intensity": 0.31249999999999994,
+          "effective_tflops": 0.6499039234662144,
+          "effective_bw_gbs": 2079.6925550918863,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.5067082653443019,
+          "gflops": 6.04176384,
+          "traffic_mb": 39.0029296875,
+          "arithmetic_intensity": 147.72928716292347,
+          "effective_tflops": 11.923554939240427,
+          "effective_bw_gbs": 80.71219436732622,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "类别节点 MLP (仅 M=1280 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "arxiv",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 8759.2,
+      "avg_feat_nodes": 6135.2,
+      "avg_edges": 30451.533333333333,
+      "avg_rel_edges": [
+        25203.533333333333,
+        64.0,
+        2560.0,
+        64.0,
+        2560.0
+      ],
+      "clean_gnn_total_ms": 30.73706143697103,
+      "clean_gnn_p50_ms": 30.879584312438965,
+      "instrumented_sum_ms": 30.79703462086618,
+      "stage_mean_ms": {
+        "Input_Proj": 1.4049194733301797,
+        "Message": 11.931823985030254,
+        "Aggregation": 1.8776223991066217,
+        "Combination": 14.476767964164416,
+        "Norm_Act_JK": 0.3472533335288366,
+        "MLP_Readout": 0.7586474657058716
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.561866071281721,
+        "Message": 38.74341842297369,
+        "Aggregation": 6.0967636079951015,
+        "Combination": 47.00701915747384,
+        "Norm_Act_JK": 1.12755444738033,
+        "MLP_Readout": 2.463378292895312
+      },
+      "conv_core_ms": 28.286214348301293,
+      "conv_core_pct": {
+        "Message": 42.18247036562816,
+        "Aggregation": 6.637941634700866,
+        "Combination": 51.17958799967097,
+        "Message_plus_Combination": 93.36205836529913,
+        "Pure_GEMM_Combination": 51.17958799967097,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 48.82041200032903
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 11.931823985030254,
+          "gflops": 216.65510768640004,
+          "traffic_mb": 4833.815655517577,
+          "arithmetic_intensity": 42.74437141244819,
+          "effective_tflops": 18.15775257481312,
+          "effective_bw_gbs": 424.798680500075,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.8776223991066217,
+          "gflops": 0.14032066560000003,
+          "traffic_mb": 2611.658804321289,
+          "arithmetic_intensity": 0.05123954730316576,
+          "effective_tflops": 0.07473316555382221,
+          "effective_bw_gbs": 1458.5055779601892,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 14.476767964164416,
+          "gflops": 372.22199377920003,
+          "traffic_mb": 2852.4656250000003,
+          "arithmetic_intensity": 124.44621675984263,
+          "effective_tflops": 25.711677820670538,
+          "effective_bw_gbs": 206.60875428852253,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=8759, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 2.839648593486556
+        },
+        "Input_Proj": {
+          "time_ms": 1.4049194733301797,
+          "gflops": 46.254863155200006,
+          "traffic_mb": 234.25039062500002,
+          "arithmetic_intensity": 188.31163902141304,
+          "effective_tflops": 32.923497775683074,
+          "effective_bw_gbs": 174.83517188196382,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.3472533335288366,
+          "gflops": 0.201811968,
+          "traffic_mb": 615.88125,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.5811663950037822,
+          "effective_bw_gbs": 1859.7324640121033,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.7586474657058716,
+          "gflops": 12.08352768,
+          "traffic_mb": 69.0029296875,
+          "arithmetic_intensity": 167.0037787118414,
+          "effective_tflops": 15.927724307043023,
+          "effective_bw_gbs": 95.37343663657875,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "类别节点 MLP (仅 M=2560 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "arxiv",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 17333.866666666665,
+      "avg_feat_nodes": 12085.866666666667,
+      "avg_edges": 59913.73333333333,
+      "avg_rel_edges": [
+        49417.73333333333,
+        128.0,
+        5120.0,
+        128.0,
+        5120.0
+      ],
+      "clean_gnn_total_ms": 56.059578323364256,
+      "clean_gnn_p50_ms": 55.41662406921387,
+      "instrumented_sum_ms": 55.54427089554568,
+      "stage_mean_ms": {
+        "Input_Proj": 2.6678463935852053,
+        "Message": 21.397130620727935,
+        "Aggregation": 3.670151466007034,
+        "Combination": 25.973040010531744,
+        "Norm_Act_JK": 0.7001258676250776,
+        "MLP_Readout": 1.135976537068685
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.803099132586059,
+        "Message": 38.522659989482115,
+        "Aggregation": 6.607614803170201,
+        "Combination": 46.760970288683055,
+        "Norm_Act_JK": 1.2604825958409034,
+        "MLP_Readout": 2.0451731902376693
+      },
+      "conv_core_ms": 51.04032209726671,
+      "conv_core_pct": {
+        "Message": 41.92201330538583,
+        "Aggregation": 7.190690252723889,
+        "Combination": 50.887296441890285,
+        "Message_plus_Combination": 92.80930974727613,
+        "Pure_GEMM_Combination": 50.887296441890285,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 49.11270355810972
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 21.397130620727935,
+          "gflops": 426.27135406080004,
+          "traffic_mb": 9497.52510986328,
+          "arithmetic_intensity": 42.80315529414295,
+          "effective_tflops": 19.921893342458745,
+          "effective_bw_gbs": 465.4304853358509,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 3.670151466007034,
+          "gflops": 0.2760824832,
+          "traffic_mb": 5156.05357055664,
+          "arithmetic_intensity": 0.051064786242916264,
+          "effective_tflops": 0.07522373007138197,
+          "effective_bw_gbs": 1473.1037884608213,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 25.973040010531744,
+          "gflops": 736.6022479871999,
+          "traffic_mb": 5565.54375,
+          "arithmetic_intensity": 126.21922975854784,
+          "effective_tflops": 28.360263091594856,
+          "effective_bw_gbs": 224.69050988384942,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=17334, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 1.4553834025651131
+        },
+        "Input_Proj": {
+          "time_ms": 2.6678463935852053,
+          "gflops": 91.12497684479999,
+          "traffic_mb": 457.12265625,
+          "arithmetic_intensity": 190.1099164782428,
+          "effective_tflops": 34.156755450354474,
+          "effective_bw_gbs": 179.66845750660016,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.7001258676250776,
+          "gflops": 0.39937228799999996,
+          "traffic_mb": 1218.7875,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.5704292706034777,
+          "effective_bw_gbs": 1825.3736659311287,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 1.135976537068685,
+          "gflops": 24.16705536,
+          "traffic_mb": 129.0029296875,
+          "arithmetic_intensity": 178.65873322281016,
+          "effective_tflops": 21.27425573626859,
+          "effective_bw_gbs": 119.07761435729473,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "类别节点 MLP (仅 M=5120 行)"
+        }
+      }
+    }
+  },
+  "WN18RR": {
+    "16": {
+      "mode": "gnn_fine_grained",
+      "task": "WN18RR",
+      "backbone": "rgat",
+      "batch_size": 16,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 1521.3666666666666,
+      "avg_feat_nodes": 1329.3666666666666,
+      "avg_edges": 4037.733333333333,
+      "avg_rel_edges": [
+        3621.733333333333,
+        32.0,
+        176.0,
+        32.0,
+        176.0
+      ],
+      "clean_gnn_total_ms": 7.441899792353312,
+      "clean_gnn_p50_ms": 7.359231948852539,
+      "instrumented_sum_ms": 9.202847998589277,
+      "stage_mean_ms": {
+        "Input_Proj": 0.29600213120381036,
+        "Message": 4.338400001327197,
+        "Aggregation": 0.769138134115686,
+        "Combination": 3.3967679981142282,
+        "Norm_Act_JK": 0.12136853315557043,
+        "MLP_Readout": 0.28117120067278545
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 3.216418778721382,
+        "Message": 47.1419282595153,
+        "Aggregation": 8.357609885913456,
+        "Combination": 36.90996524809413,
+        "Norm_Act_JK": 1.3188149274461043,
+        "MLP_Readout": 3.0552629003096294
+      },
+      "conv_core_ms": 8.504306133557112,
+      "conv_core_pct": {
+        "Message": 51.014156042764256,
+        "Aggregation": 9.044102152916938,
+        "Combination": 39.941741804318795,
+        "Message_plus_Combination": 90.95589784708305,
+        "Pure_GEMM_Combination": 39.941741804318795,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 60.058258195681205
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 4.338400001327197,
+          "gflops": 28.727471308800002,
+          "traffic_mb": 652.6516967773437,
+          "arithmetic_intensity": 41.977446312909144,
+          "effective_tflops": 6.621674188643679,
+          "effective_bw_gbs": 157.74361640020356,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.769138134115686,
+          "gflops": 0.0186058752,
+          "traffic_mb": 409.56412963867183,
+          "arithmetic_intensity": 0.043323973044597855,
+          "effective_tflops": 0.02419055092280926,
+          "effective_bw_gbs": 558.3640931986414,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 3.3967679981142282,
+          "gflops": 64.6504399872,
+          "traffic_mb": 562.3699218749999,
+          "arithmetic_intensity": 109.63506717178349,
+          "effective_tflops": 19.03292777813844,
+          "effective_bw_gbs": 173.6025549956237,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=1521, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 14.403330770240618
+        },
+        "Input_Proj": {
+          "time_ms": 0.29600213120381036,
+          "gflops": 6.557781196799999,
+          "traffic_mb": 37.0728515625,
+          "arithmetic_intensity": 168.69453620141928,
+          "effective_tflops": 22.154506692672022,
+          "effective_bw_gbs": 131.32913010424835,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.12136853315557043,
+          "gflops": 0.035052288,
+          "traffic_mb": 106.97109375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.28880869768006434,
+          "effective_bw_gbs": 924.1878325762057,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.28117120067278545,
+          "gflops": 0.830742528,
+          "traffic_mb": 13.1279296875,
+          "arithmetic_intensity": 60.34902923454586,
+          "effective_tflops": 2.954579010980507,
+          "effective_bw_gbs": 48.958186212036104,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=176 行)"
+        }
+      }
+    },
+    "32": {
+      "mode": "gnn_fine_grained",
+      "task": "WN18RR",
+      "backbone": "rgat",
+      "batch_size": 32,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 3010.366666666667,
+      "avg_feat_nodes": 2626.366666666667,
+      "avg_edges": 8047.2,
+      "avg_rel_edges": [
+        7215.2,
+        64.0,
+        352.0,
+        64.0,
+        352.0
+      ],
+      "clean_gnn_total_ms": 12.039916833241781,
+      "clean_gnn_p50_ms": 11.923664093017578,
+      "instrumented_sum_ms": 12.131650142216435,
+      "stage_mean_ms": {
+        "Input_Proj": 0.5212362676858902,
+        "Message": 5.025201065341632,
+        "Aggregation": 0.6585653338581323,
+        "Combination": 5.515426140030225,
+        "Norm_Act_JK": 0.12918933328861992,
+        "MLP_Readout": 0.2820320020119349
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.296499335008527,
+        "Message": 41.42223857787194,
+        "Aggregation": 5.4284893327612345,
+        "Combination": 45.463115696333176,
+        "Norm_Act_JK": 1.0648949794476783,
+        "MLP_Readout": 2.324762078577449
+      },
+      "conv_core_ms": 11.19919253922999,
+      "conv_core_pct": {
+        "Message": 44.87110162396711,
+        "Aggregation": 5.880471574635616,
+        "Combination": 49.248426801397265,
+        "Message_plus_Combination": 94.11952842536438,
+        "Pure_GEMM_Combination": 49.248426801397265,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 50.75157319860273
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 5.025201065341632,
+          "gflops": 57.253832294399984,
+          "traffic_mb": 1287.3289306640627,
+          "arithmetic_intensity": 42.414574918963446,
+          "effective_tflops": 11.39334158970765,
+          "effective_bw_gbs": 268.61854943673416,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 0.6585653338581323,
+          "gflops": 0.03708149759999999,
+          "traffic_mb": 812.4437622070313,
+          "arithmetic_intensity": 0.043527532021334456,
+          "effective_tflops": 0.05630648273385745,
+          "effective_bw_gbs": 1293.583167229871,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 5.515426140030225,
+          "gflops": 127.92545925120001,
+          "traffic_mb": 1033.498828125,
+          "arithmetic_intensity": 118.0448604123508,
+          "effective_tflops": 23.194120636070913,
+          "effective_bw_gbs": 196.485645838793,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=3010, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 7.837454460103478
+        },
+        "Input_Proj": {
+          "time_ms": 0.5212362676858902,
+          "gflops": 13.044036403199998,
+          "traffic_mb": 69.2904296875,
+          "arithmetic_intensity": 179.53074553157424,
+          "effective_tflops": 25.025189557724055,
+          "effective_bw_gbs": 139.3922221156423,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.12918933328861992,
+          "gflops": 0.069358848,
+          "traffic_mb": 211.66640625000002,
+          "arithmetic_intensity": 0.31249999999999994,
+          "effective_tflops": 0.5368775132931947,
+          "effective_bw_gbs": 1718.0080425382232,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.2820320020119349,
+          "gflops": 1.661485056,
+          "traffic_mb": 17.2529296875,
+          "arithmetic_intensity": 91.84038037018169,
+          "effective_tflops": 5.891122440529604,
+          "effective_bw_gbs": 64.14523128915857,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=352 行)"
+        }
+      }
+    },
+    "64": {
+      "mode": "gnn_fine_grained",
+      "task": "WN18RR",
+      "backbone": "rgat",
+      "batch_size": 64,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 6054.8,
+      "avg_feat_nodes": 5286.8,
+      "avg_edges": 16245.4,
+      "avg_rel_edges": [
+        14581.4,
+        128.0,
+        704.0,
+        128.0,
+        704.0
+      ],
+      "clean_gnn_total_ms": 20.54587720235189,
+      "clean_gnn_p50_ms": 20.868351936340332,
+      "instrumented_sum_ms": 20.655013330622268,
+      "stage_mean_ms": {
+        "Input_Proj": 0.9570485373338063,
+        "Message": 8.106071458756924,
+        "Aggregation": 1.1269418673900267,
+        "Combination": 9.892402133345604,
+        "Norm_Act_JK": 0.22460160019497077,
+        "MLP_Readout": 0.34794773360093434
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.633492711984484,
+        "Message": 39.24505556594921,
+        "Aggregation": 5.456021012193051,
+        "Combination": 47.893467677793936,
+        "Norm_Act_JK": 1.0873950870899982,
+        "MLP_Readout": 1.6845679449893232
+      },
+      "conv_core_ms": 19.125415459492555,
+      "conv_core_pct": {
+        "Message": 42.383766647712854,
+        "Aggregation": 5.892378493826075,
+        "Combination": 51.723854858461074,
+        "Message_plus_Combination": 94.10762150617393,
+        "Pure_GEMM_Combination": 51.723854858461074,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 48.27614514153893
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 8.106071458756924,
+          "gflops": 115.58199214079997,
+          "traffic_mb": 2585.060357666016,
+          "arithmetic_intensity": 42.640233531441254,
+          "effective_tflops": 14.258693959074055,
+          "effective_bw_gbs": 334.39530645535154,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 1.1269418673900267,
+          "gflops": 0.07485880319999999,
+          "traffic_mb": 1636.191311645508,
+          "arithmetic_intensity": 0.04363237810922768,
+          "effective_tflops": 0.06642649933076973,
+          "effective_bw_gbs": 1522.4129925827121,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 9.892402133345604,
+          "gflops": 257.2985806848,
+          "traffic_mb": 1996.7765625000002,
+          "arithmetic_intensity": 122.88758424711077,
+          "effective_tflops": 26.00971707544018,
+          "effective_bw_gbs": 211.65455594877722,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=6055, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 4.056537998352031
+        },
+        "Input_Proj": {
+          "time_ms": 0.9570485373338063,
+          "gflops": 26.306386329600002,
+          "traffic_mb": 135.165234375,
+          "arithmetic_intensity": 185.6078237573803,
+          "effective_tflops": 27.48699287800559,
+          "effective_bw_gbs": 148.0917793311104,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.22460160019497077,
+          "gflops": 0.139502592,
+          "traffic_mb": 425.72812500000003,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.6211113005379367,
+          "effective_bw_gbs": 1987.5561617213978,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.34794773360093434,
+          "gflops": 3.322970112,
+          "traffic_mb": 25.5029296875,
+          "arithmetic_intensity": 124.26145893164848,
+          "effective_tflops": 9.550199041707673,
+          "effective_bw_gbs": 76.85568094738753,
+          "bound_diagnosis": "权重访存/小矩阵延迟受限 (Skinny-GEMM Memory-Bound)",
+          "description": "类别节点 MLP (仅 M=704 行)"
+        }
+      }
+    },
+    "128": {
+      "mode": "gnn_fine_grained",
+      "task": "WN18RR",
+      "backbone": "rgat",
+      "batch_size": 128,
+      "num_layers": 6,
+      "hidden_dim": 768,
+      "jk_mode": "last",
+      "num_items_measured": 30,
+      "is_synthetic": false,
+      "avg_nodes": 12044.833333333334,
+      "avg_feat_nodes": 10508.833333333334,
+      "avg_edges": 32299.0,
+      "avg_rel_edges": [
+        28971.0,
+        256.0,
+        1408.0,
+        256.0,
+        1408.0
+      ],
+      "clean_gnn_total_ms": 35.69765981038412,
+      "clean_gnn_p50_ms": 35.09324836730957,
+      "instrumented_sum_ms": 35.656663498468696,
+      "stage_mean_ms": {
+        "Input_Proj": 1.6004149278004964,
+        "Message": 12.728596283495426,
+        "Aggregation": 2.172432003729045,
+        "Combination": 18.18731415172418,
+        "Norm_Act_JK": 0.4910410666217407,
+        "MLP_Readout": 0.47686506509780885
+      },
+      "stage_pct_of_gnn": {
+        "Input_Proj": 4.488403486964582,
+        "Message": 35.697664993366715,
+        "Aggregation": 6.092639609486575,
+        "Combination": 51.00677508007795,
+        "Norm_Act_JK": 1.3771368895545395,
+        "MLP_Readout": 1.3373799405496485
+      },
+      "conv_core_ms": 33.08834243894865,
+      "conv_core_pct": {
+        "Message": 38.468521978642414,
+        "Aggregation": 6.565551017665521,
+        "Combination": 54.96592700369207,
+        "Message_plus_Combination": 93.43444898233449,
+        "Pure_GEMM_Combination": 54.96592700369207,
+        "Gather_Elem_Scatter_Msg_plus_Aggr": 45.03407299630793
+      },
+      "roofline": {
+        "Message": {
+          "time_ms": 12.728596283495426,
+          "gflops": 229.799374848,
+          "traffic_mb": 5126.259796142578,
+          "arithmetic_intensity": 42.7512007650606,
+          "effective_tflops": 18.053787686390063,
+          "effective_bw_gbs": 422.2989615099871,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "lin_edge GEMM + Gather(x[src]) + Edge-Softmax + 加权"
+        },
+        "Aggregation": {
+          "time_ms": 2.172432003729045,
+          "gflops": 0.148833792,
+          "traffic_mb": 3254.246109008789,
+          "arithmetic_intensity": 0.043616542845612616,
+          "effective_tflops": 0.06851021884437455,
+          "effective_bw_gbs": 1570.739319869456,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "index_add_(dst) 稀疏求和归约"
+        },
+        "Combination": {
+          "time_ms": 18.18731415172418,
+          "gflops": 511.844903424,
+          "traffic_mb": 3892.060546875,
+          "arithmetic_intensity": 125.41771447282252,
+          "effective_tflops": 28.142962680142432,
+          "effective_bw_gbs": 224.39384100115214,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "每层 6 次 [N=12045, 768]x[768, 768] 稠密 GEMM",
+          "weight_traffic_pct": 2.081159813020798
+        },
+        "Input_Proj": {
+          "time_ms": 1.6004149278004964,
+          "gflops": 52.310114304,
+          "traffic_mb": 264.3271484375,
+          "arithmetic_intensity": 188.73132326699204,
+          "effective_tflops": 32.68534515351686,
+          "effective_bw_gbs": 173.1845280779279,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "点边共享线性投影 llm_proj"
+        },
+        "Norm_Act_JK": {
+          "time_ms": 0.4910410666217407,
+          "gflops": 0.27751296,
+          "traffic_mb": 846.90234375,
+          "arithmetic_intensity": 0.3125,
+          "effective_tflops": 0.5651522425796905,
+          "effective_bw_gbs": 1808.48717625501,
+          "bound_diagnosis": "强访存/延迟受限 (Memory/Latency-Bound)",
+          "description": "BatchNorm1d + ReLU + JK"
+        },
+        "MLP_Readout": {
+          "time_ms": 0.47686506509780885,
+          "gflops": 6.645940224,
+          "traffic_mb": 42.0029296875,
+          "arithmetic_intensity": 150.89572434958498,
+          "effective_tflops": 13.93673118544942,
+          "effective_bw_gbs": 92.36001381431952,
+          "bound_diagnosis": "计算受限 (Compute-Bound)",
+          "description": "类别节点 MLP (仅 M=1408 行)"
+        }
+      }
+    }
+  }
+}

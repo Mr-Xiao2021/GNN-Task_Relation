@@ -1,0 +1,190 @@
+{
+  "task": "cora_link",
+  "launch": {
+    "task": "cora_link",
+    "checkpoint": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/FP32/best_model.pt",
+    "vertices": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/vertices.pt",
+    "eval_batch_size": 8,
+    "encode_batch_size": 8,
+    "repeats": 1,
+    "sampling_shard_size": 1024
+  },
+  "original": {
+    "architecture_sampling": {
+      "seed": 1,
+      "hop": 2,
+      "max_nodes_per_hop": 100,
+      "eval_batch_size": 8,
+      "num_classes": 2,
+      "emb_dim": 768,
+      "num_layers": 6,
+      "rwpe": null,
+      "dropout": 0.0,
+      "JK": "last",
+      "llm_name": "ST"
+    },
+    "splits": {
+      "train": "7b8d98600bc94c89ce41a50bbef0d494107f3bafb13c006c2907693ee250c519",
+      "valid": "83da49601ece107b80c10d69498888bfed57752d3231dc90788ba1d9db810b0c",
+      "test": "892ad3b1b24d0673c3d24188a3350c5ce3ee81f839bcf2a8aef723736f66c476"
+    },
+    "negative_edges": {
+      "train": "ac8a4e488458e373d9bfb4d449fc0e2e13720e5e74d1027f300bcaa128a0f650",
+      "valid": "1cd6fbb9620fb33a206b4a23f0ff343f900797881a5cd0cd00446fec21e24449",
+      "test": "d3f6c27e9e55e1c532fd3431213c3cfa90cea1d906735283a3c020080fbfc273"
+    },
+    "knowledge_graph_queries": null,
+    "split_protocol": "85/5/10 by undirected pair; preserve directed records; fixed disjoint non-edges",
+    "offline_text_source": null,
+    "graph_edges_sha256": "8e3be6f2599016f5e82c5742f3b9866c00051d9e1b00baf6be191b16e6ea4eec",
+    "graph_labels_sha256": "7ad5620178d137e4f1ff5a1f364db126b829decbc874bc4f52ae0ea491e082ab",
+    "sampling_topology_sha256": "fddd6b563e4a45c893bb9e9324940a118e50e2ee28d742856483863f1f04c0eb",
+    "degree_sha256": "853206253d031e71dca96cf34b5943bca37ea33dec6fe1ca37f26bdd04aaf914",
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/FP32/best_model.pt",
+      "sha256": "e7cc7b813dae4f736a5700e34a0f6b0ca546931de984a8b8cee9382c799af053"
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/vertices.pt",
+      "sha256": "1f97a0c1bd7bf4c5bcc96774105bc99b26cd746974ddab7cc2167a90802c5871"
+    },
+    "dependency_sha256": {
+      "cache_validation": "51d85b46e81426ef8dc08b0201e0f1af9b23e88dfea86dda38f8f938269e5126",
+      "run_task.py": "8006bcd5084cc627e9ec49866ec5abca3d9bccc7844e020c33576a18a2bafa8c",
+      "run/cora_link_train.py": "9fbfb6f8ae8f5c0f73d6d8d42fd6d10a54ca7faccf27f92fba32bef7ccd652c3",
+      "run/cora_node_train.py": "90fcb06183596ee9ba7765ce6272f0732664bc1efa6adc1acde543e2db2aa543",
+      "run/qat/tasks.py": "f2bb6e9f4bbf52ebef1816172dc9fd66aa04b68eab292b7ee5a0b2b8cbecc128",
+      "run/eval/eval_utils.py": "bb6e6244cfe23bd3d3205bc086d01ab3154debbc031eb9bca02e0ef5798864e0",
+      "models/model.py": "55cfed9772fc3f55c6356ea3282c8f5b2af5997a930605edf7ca3a23cb65579f",
+      "ofa_datasets.py": "b56325cc2edeea0f6f0fc97cab8a1a3085b61c3853c1c6887361b58830b24fb4",
+      "data/ofa_data.py": "1ebf6a3822260cdc97442f136f1ee52b7e95f686222564a7a9585f83795e27ef",
+      "gp/nn/layer/pyg.py": "bd1de241680f87d48f81e7f236c05bc9abbf5beb61d2f16f70ef81f1025bbd62",
+      "gp/nn/models/GNN.py": "79a255c40fb17b1364f21e296e34cbf844803def86c99ec9806c78d8609a0b40",
+      "gp/nn/models/util_model.py": "364fe33571a1e78c423994352e6d9fffef80252c4dacaef7351ebdb3b80b18ec",
+      "gp/utils/graph.py": "8f079bd3e78b30033a3a451f6fcc078daa6cc8089af764478b352cee779082b0",
+      "gp/utils/utils.py": "316b9ae2acf434cdef87e28387187e0c8db5a6728b91d95ec50a86b4a883189e"
+    },
+    "schema": 2,
+    "features": {
+      "fp32": {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_link.pt",
+        "bytes": 8691976,
+        "sha256": "36194b3b55e22d151ab3cca5881281c0fb835e5358f17205ff05e67a2cbaeb9c",
+        "identity_sha256": "6568b2ca79c85774a5c03379fc13afef77967baae9afb1f0a045bea79c41c7d7"
+      }
+    }
+  },
+  "query_count": 1056,
+  "node_to_bin_sha256": "e975e99aeba51f47fcb495437bfdba2b2765f36055fe8088e59110bd2ee44c47",
+  "sampling_sha256": "fc6a7b57185ca80f4de5c0afbf56eaf440e07c5c92391de049a872ce0b259681",
+  "sampling": {
+    "format": "sharded",
+    "directory": "graphs",
+    "shards": [
+      {
+        "file": "shard_000000.pt",
+        "count": 1024,
+        "sha256": "6d0e836343449fc9fcd21023073d15b01b1f9a1546223c2f582d78dff46795e8"
+      },
+      {
+        "file": "shard_000001.pt",
+        "count": 32,
+        "sha256": "b7218b96778bca08c416c70c8fb6440c01cd2bcfe3b3d95e182b515e0f980a6a"
+      }
+    ]
+  },
+  "statistics": [
+    {
+      "sampled_node_occurrences": 11934,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 394,
+      "distinct_target_nodes_in_bin": 186,
+      "touched_query_count": 993,
+      "distinct_touched_targets": 1345
+    },
+    {
+      "sampled_node_occurrences": 8500,
+      "sampled_unique_nodes": 271,
+      "target_occurrences": 188,
+      "distinct_target_nodes_in_bin": 136,
+      "touched_query_count": 961,
+      "distinct_touched_targets": 1301
+    },
+    {
+      "sampled_node_occurrences": 7554,
+      "sampled_unique_nodes": 270,
+      "target_occurrences": 170,
+      "distinct_target_nodes_in_bin": 121,
+      "touched_query_count": 954,
+      "distinct_touched_targets": 1292
+    },
+    {
+      "sampled_node_occurrences": 6676,
+      "sampled_unique_nodes": 269,
+      "target_occurrences": 195,
+      "distinct_target_nodes_in_bin": 140,
+      "touched_query_count": 933,
+      "distinct_touched_targets": 1280
+    },
+    {
+      "sampled_node_occurrences": 6116,
+      "sampled_unique_nodes": 268,
+      "target_occurrences": 200,
+      "distinct_target_nodes_in_bin": 137,
+      "touched_query_count": 938,
+      "distinct_touched_targets": 1282
+    },
+    {
+      "sampled_node_occurrences": 5287,
+      "sampled_unique_nodes": 267,
+      "target_occurrences": 183,
+      "distinct_target_nodes_in_bin": 129,
+      "touched_query_count": 929,
+      "distinct_touched_targets": 1274
+    },
+    {
+      "sampled_node_occurrences": 3775,
+      "sampled_unique_nodes": 266,
+      "target_occurrences": 180,
+      "distinct_target_nodes_in_bin": 129,
+      "touched_query_count": 883,
+      "distinct_touched_targets": 1212
+    },
+    {
+      "sampled_node_occurrences": 2799,
+      "sampled_unique_nodes": 254,
+      "target_occurrences": 184,
+      "distinct_target_nodes_in_bin": 133,
+      "touched_query_count": 870,
+      "distinct_touched_targets": 1210
+    },
+    {
+      "sampled_node_occurrences": 1749,
+      "sampled_unique_nodes": 243,
+      "target_occurrences": 154,
+      "distinct_target_nodes_in_bin": 117,
+      "touched_query_count": 749,
+      "distinct_touched_targets": 1082
+    },
+    {
+      "sampled_node_occurrences": 1666,
+      "sampled_unique_nodes": 239,
+      "target_occurrences": 264,
+      "distinct_target_nodes_in_bin": 182,
+      "touched_query_count": 702,
+      "distinct_touched_targets": 1007
+    }
+  ],
+  "baseline_reference": {
+    "rgcn": {
+      "correct": 864,
+      "total": 1056,
+      "auc": 0.9127980470657349
+    },
+    "rgat": {
+      "correct": 938,
+      "total": 1056,
+      "auc": 0.9594632387161255
+    }
+  }
+}

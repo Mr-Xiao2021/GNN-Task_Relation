@@ -1,0 +1,233 @@
+{
+  "task": "WN18RR",
+  "completed_at": "2026-11-10T16:14:38+08:00",
+  "mode": "offline_encode_cpu_only",
+  "reference_log": "/data1/xxr_data/GNN/GNN-Task_Relation/exp/encode/tf_profile/results/offline_tf_profile_260923005943/WN18RR.log",
+  "reference_log_sha256": "3821917a6af7e04de7ebc72acb25b0060e6daca4aabd84963fef8aaca43f7dca",
+  "device": "cuda:0",
+  "device_name": "NVIDIA H100 PCIe",
+  "cuda_visible_devices": "0",
+  "tokenizer_parallelism": "true",
+  "rayon_num_threads": "8",
+  "tokenizer_class": "DistilBertTokenizerFast",
+  "tokenizer_is_fast": true,
+  "tokenizer_output_check": {
+    "outputs_match_serial": true,
+    "groups_checked": 5,
+    "texts_checked": 30,
+    "token_tensor_sha256": "efcb61e77a53bd11b4842ef063c7c67893682a724b96a0dd0650d8d2b82bf1ca"
+  },
+  "comparison_baseline_dir": "/data1/xxr_data/GNN/GNN-Task_Relation/exp/encode/tf_profile/results/encode_cpu_20261110_132600",
+  "torch_version": "2.1.2+cu118",
+  "transformers_version": "4.36.2",
+  "model_dtype": "torch.float32",
+  "llm_name": "ST",
+  "model_name": "sentence-transformers/multi-qa-distilbert-cos-v1",
+  "model_commit": "bc2339dca6eba2b116cc7c2cfa06f63e4ff87e3f",
+  "text_batch_size": 100,
+  "max_text_length": 500,
+  "torch_num_threads": 64,
+  "torch_num_interop_threads": 64,
+  "float32_matmul_precision": "high",
+  "repeats": 5,
+  "baseline_repeats": 1,
+  "warmup_batches": 1,
+  "seed": 1,
+  "encoded_text_entries": 40982,
+  "text_encoder_micro_batches": 414,
+  "embedding_d2h_bytes_per_repeat": 125896704,
+  "text_manifest": [
+    {
+      "dataset": "WN18RR",
+      "text_path": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/WN18RR/ST/processed/texts.pkl",
+      "text_entries": 40982,
+      "text_leaf_groups": 5,
+      "text_encoder_micro_batches": 414
+    }
+  ],
+  "text_files": [
+    {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/WN18RR/ST/processed/texts.pkl",
+      "sha256": "21be52ab816cfd6af5ac31af5a27972050edf3b90db16429e258f443d0509f83"
+    }
+  ],
+  "workload_matches_history": true,
+  "history_tolerance_percent": 10.0,
+  "summary": {
+    "encode_total_seconds": 5.971468680538237,
+    "tokenize_seconds": 2.651758343912661,
+    "tokenize_percent": 44.40713810582434,
+    "embedding_d2h_seconds": 0.0851907879114151,
+    "embedding_d2h_percent": 1.4266304065038895,
+    "encode_remaining_seconds": 3.234519548714161,
+    "legacy_uninstrumented_seconds": 6.400584150105715,
+    "historical_encode_seconds": 6.7399677550420165,
+    "total_vs_history_percent": -11.402117969019699,
+    "uninstrumented_vs_history_percent": -5.035389148299951,
+    "instrumented_vs_uninstrumented_percent": -6.704317285796336,
+    "within_history_tolerance": false
+  },
+  "timing_stats": {
+    "encode_wall_seconds_including_transfer": {
+      "median": 5.971468680538237,
+      "q1": 5.9676164528355,
+      "q3": 6.177846306934953,
+      "iqr": 0.2102298540994525,
+      "min": 5.895305318757892,
+      "max": 6.279430005699396,
+      "samples": [
+        6.279430005699396,
+        5.895305318757892,
+        5.971468680538237,
+        6.177846306934953,
+        5.9676164528355
+      ]
+    },
+    "tokenize_seconds": {
+      "median": 2.651758343912661,
+      "q1": 2.6221677707508206,
+      "q3": 2.769473720341921,
+      "iqr": 0.14730594959110022,
+      "min": 2.602796190418303,
+      "max": 2.9289110861718655,
+      "samples": [
+        2.9289110861718655,
+        2.602796190418303,
+        2.651758343912661,
+        2.769473720341921,
+        2.6221677707508206
+      ]
+    },
+    "embedding_d2h_seconds_excluded": {
+      "median": 0.0851907879114151,
+      "q1": 0.08518046513199806,
+      "q3": 0.08554635010659695,
+      "iqr": 0.0003658849745988846,
+      "min": 0.08086071442812681,
+      "max": 0.09416304528713226,
+      "samples": [
+        0.09416304528713226,
+        0.08086071442812681,
+        0.08554635010659695,
+        0.08518046513199806,
+        0.0851907879114151
+      ]
+    },
+    "encode_seconds": {
+      "median": 5.88592233043164,
+      "q1": 5.882425664924085,
+      "q3": 6.092665841802955,
+      "iqr": 0.21024017687886953,
+      "min": 5.814444604329765,
+      "max": 6.185266960412264,
+      "samples": [
+        6.185266960412264,
+        5.814444604329765,
+        5.88592233043164,
+        6.092665841802955,
+        5.882425664924085
+      ]
+    },
+    "encode_remaining_seconds": {
+      "median": 3.2563558742403984,
+      "q1": 3.234163986518979,
+      "q3": 3.2602578941732645,
+      "iqr": 0.02609390765428543,
+      "min": 3.211648413911462,
+      "max": 3.323192121461034,
+      "samples": [
+        3.2563558742403984,
+        3.211648413911462,
+        3.234163986518979,
+        3.323192121461034,
+        3.2602578941732645
+      ]
+    },
+    "legacy_uninstrumented_seconds": {
+      "median": 6.400584150105715,
+      "q1": 6.400584150105715,
+      "q3": 6.400584150105715,
+      "iqr": 0.0,
+      "min": 6.400584150105715,
+      "max": 6.400584150105715,
+      "samples": [
+        6.400584150105715
+      ]
+    }
+  },
+  "runs": [
+    {
+      "encode_seconds": 6.185266960412264,
+      "encode_wall_seconds_including_transfer": 6.279430005699396,
+      "embedding_d2h_seconds_excluded": 0.09416304528713226,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.9289110861718655,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.2563558742403984,
+      "repeat": 1
+    },
+    {
+      "encode_seconds": 5.814444604329765,
+      "encode_wall_seconds_including_transfer": 5.895305318757892,
+      "embedding_d2h_seconds_excluded": 0.08086071442812681,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.602796190418303,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.211648413911462,
+      "repeat": 2
+    },
+    {
+      "encode_seconds": 5.88592233043164,
+      "encode_wall_seconds_including_transfer": 5.971468680538237,
+      "embedding_d2h_seconds_excluded": 0.08554635010659695,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.651758343912661,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.234163986518979,
+      "repeat": 3
+    },
+    {
+      "encode_seconds": 6.092665841802955,
+      "encode_wall_seconds_including_transfer": 6.177846306934953,
+      "embedding_d2h_seconds_excluded": 0.08518046513199806,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.769473720341921,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.323192121461034,
+      "repeat": 4
+    },
+    {
+      "encode_seconds": 5.882425664924085,
+      "encode_wall_seconds_including_transfer": 5.9676164528355,
+      "embedding_d2h_seconds_excluded": 0.0851907879114151,
+      "embedding_d2h_batches_measured": 414,
+      "embedding_d2h_bytes_measured": 125896704,
+      "tokenize_seconds": 2.6221677707508206,
+      "tokenize_batches_measured": 414,
+      "gpu_peak_allocated_bytes": 1043268608,
+      "gpu_peak_increment_bytes": 743126016,
+      "encode_remaining_seconds": 3.2602578941732645,
+      "repeat": 5
+    }
+  ],
+  "timing_scope": {
+    "total": "Synchronized dataset.text2feature wall time including embedding D2H; disk reads, model load, warmup, and cleanup excluded.",
+    "tokenize": "CPU tokenizer call including padding, truncation, and token tensor construction; token H2D excluded.",
+    "embedding_d2h": "Blocking embeddings.cpu() after CUDA synchronization; includes CPU target allocation; pending Transformer/pooling compute excluded.",
+    "remaining": "Total minus tokenize and D2H. Includes Transformer, token H2D, pooling, CPU output concatenation, and scheduling.",
+    "baseline": "One additional uninstrumented replay by default, using the original v4 Encode boundary."
+  },
+  "warnings": []
+}

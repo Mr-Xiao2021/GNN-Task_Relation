@@ -164,12 +164,41 @@ cython_debug/
 # Local model and dataset caches
 /cache_data/
 
+# Graph dataset payloads
+/data/single_graph/*/*.pt
+/data/single_graph/wikics/metadata.json
+/data/single_graph/arxiv/nodeidx2paperid.csv.gz
+/data/KG/FB15K237/*.txt
+/data/KG/FB15K237/entity2wikidata.json
+/data/KG/WN18RR/*.txt
+/PROFILE/compact_topo_cache/*.npz
+
+# Offline vertex features, quantization states and calibration tensors
+/run/mix_precision_exp/fp32/**/*.pt
+/run/mix_precision_exp/a[0-9]*w[0-9]*/**/*.pt
+/run/mix_precision_exp/calibration/**/*.pt
+/run/mix_precision_exp/lab1/heat_quant/caches/**/*.pt
+/run/mix_precision_exp/**/staging/**/*.pt
+/run/mix_precision_exp/**/staging/**/*.tmp
+
+# Materialized test graphs and per-vertex data
+/run/mix_precision_exp/lab1/select_quant/inputs/*/graphs/*.pt
+/run/mix_precision_exp/lab2/sampled_subgraphs.csv
+/run/mix_precision_exp/lab2/TestSubgraph/*_subgraph.txt
+/run/mix_precision_exp/lab2/TestSubgraph/inputs/*.npz
+/run/mix_precision_exp/lab2/TestSubgraph/inputs/wn18rr_entity_ids.txt
+/run/mix_precision_exp/lab2/VertexDegree_Distribute/vertex_degrees.csv
+/run/mix_precision_exp/lab2/VertexDegree_Distribute/csv/*_vertices.csv
+/run/mix_precision_exp/lab2/cora_node_revisit/*_seed_*.npz
+/run/transformer-speedup-lab/results/**/*_fixed_inputs.pt
+
 # Training runs, checkpoints, and exported models
 /saved_exp/
 /lightning_logs/
 /wandb/
 /outputs/
 /checkpoints/
+/run/rgat_train/runs/**/*.pt
 /exp/time_pipe/encode-gnn/logs/
 /exp/time_pipe/encode-gnn/results/
 *.ckpt

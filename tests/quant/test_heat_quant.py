@@ -5,7 +5,7 @@ import unittest
 import torch
 from transformers import DistilBertConfig, DistilBertModel
 
-from models.heat_quant import (STQuantizer, Histogram, numeric_grid, quantize,
+from run.mix_precision_exp.heat_quant import (STQuantizer, Histogram, numeric_grid, quantize,
                                search_quantizer)
 
 

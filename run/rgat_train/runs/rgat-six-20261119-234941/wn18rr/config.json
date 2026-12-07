@@ -1,0 +1,135 @@
+{
+  "params": {
+    "output": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/wn18rr",
+    "device": "cuda:0",
+    "epochs": 300,
+    "early_stop_start": 200,
+    "early_stop_patience": 10,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "accumulation_steps": 8,
+    "threads": 2,
+    "num_workers": 0,
+    "seed": 1,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "num_layers": 6,
+    "heads": 8,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "feature_root": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32",
+    "progress_every": 25,
+    "memory_gb": 10.0,
+    "resume": null,
+    "preflight": false,
+    "task": "wn18rr",
+    "emb_dim": 768,
+    "llm_name": "ST",
+    "rwpe": null,
+    "JK": "last",
+    "dropout": 0.0,
+    "share_att": false,
+    "add_self_loops": false,
+    "load_texts": false,
+    "load_text": false,
+    "train_sample_size": -1,
+    "eval_sample_size": -1,
+    "num_classes": 11
+  },
+  "architecture": {
+    "backend": "RGAT",
+    "convolution": "RGATEdgeConv",
+    "num_layers": 6,
+    "num_relations": 5,
+    "emb_dim": 768,
+    "heads": 8,
+    "head_dim": 96,
+    "share_att": false,
+    "add_self_loops": false,
+    "JK": "last",
+    "dropout": 0.0,
+    "batch_norm": true,
+    "rwpe": null,
+    "llm_name": "ST",
+    "parameter_count": 27771649
+  },
+  "data": {
+    "task": "wn18rr",
+    "dataset": "WN18RR",
+    "num_classes": 11,
+    "metric": "accuracy",
+    "load_texts": false,
+    "load_text": false,
+    "online_text_encoding": false,
+    "node_count": 40943,
+    "counts": {
+      "train": 86835,
+      "val": 3034,
+      "test": 3134
+    },
+    "split_protocol": "official relation-prediction triples; training triples only for topology",
+    "feature_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/wn18rr/wn18rr.pt",
+    "feature_sha256": "c26193c8d941ac25ca25f737687a06a5595353af70005907bccfe3130df36ec6",
+    "feature_identity_sha256": "ff1abade363565c56de0b440811b284c28851404a60eba54a7d0005e3a62915a",
+    "feature_group_shapes": {
+      "node_text_feat": [
+        40943,
+        768
+      ],
+      "edge_text_feat": [
+        22,
+        768
+      ],
+      "class_node_text_feat": [
+        11,
+        768
+      ],
+      "prompt_edge_text_feat": [
+        5,
+        768
+      ],
+      "noi_node_text_feat": [
+        1,
+        768
+      ]
+    },
+    "numeric_dataset_cache": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/WN18RR/ST/processed/geometric_data_processed.pt",
+    "original_source_files": [
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/KG/WN18RR/entity2text.txt",
+        "sha256": "8f5c6f11753dafa879917b9bdf73d398ceb3bd4bed8d5553177e1e0f2c37521f"
+      },
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/KG/WN18RR/train.txt",
+        "sha256": "038612e783c215ee5f3ca9fbfca27b8d0739be1028fe4ee7c174aecf0b83d5df"
+      },
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/KG/WN18RR/valid.txt",
+        "sha256": "453ce7202afa58094a04d2b1560ee2b02660f1c260b32ce6651c8ccedd1028ab"
+      },
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/KG/WN18RR/test.txt",
+        "sha256": "0383bceaaa1096cf3c03ec021ed0048068e2355dbfc0239b292cefdac821cec5"
+      }
+    ],
+    "manifest_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/wn18rr/manifest.json",
+    "manifest_sha256": "9102d1d9fc7ba8f898c27df6e101d9ab806ed34dfd87700a4369de0d08a6138d",
+    "graph_edges_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+    "sampling_topology_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+    "split_sha256": {
+      "train": "1bde4ee7ac4e6d77fde112a576bbb35704969d51e03a14b378952635beef7241",
+      "valid": "a72f77d3e2f79e53e2f961014f872d2f4a69c3c9bba72913765d9ef4d6376493",
+      "test": "d9d28bfcbc841605fb41912a75b1e48170142e4b978c21be40b8ab50fdf8eb1a"
+    },
+    "negative_edges_sha256": {},
+    "degree_sha256": "de5f7808c7f57618dbaf44b8ac2b954990c9e697aba0e334a84ce6453191a95c",
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "seed": 1
+  },
+  "matmul_precision": "high",
+  "precision": "FP32 parameters/features",
+  "effective_batch_size": 128,
+  "batchnorm_batch_size": 16,
+  "torch_version": "2.1.2+cu118"
+}

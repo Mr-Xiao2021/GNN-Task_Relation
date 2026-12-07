@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "task": "pubmed_link",
+  "backend": "RGAT",
+  "provenance": {
+    "task": "pubmed_link",
+    "config": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/config.json",
+      "sha256": "60abcf2d9bf87ca3386045a17d28ed9d26f16c09e06bff2c602e644979efa049",
+      "bytes": 8519
+    },
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_link/best_model.pt",
+      "sha256": "2f5828291c71c1af99e2d1515c9ff54311e66f0e221956c1880decc653fd16c9",
+      "bytes": 333410056,
+      "epoch": 10,
+      "registered_sha256": "2f5828291c71c1af99e2d1515c9ff54311e66f0e221956c1880decc653fd16c9",
+      "best_validation_score": 0.9870656728744507
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/pubmed_link/artifacts/vertices.pt",
+      "sha256": "5d53b166ed4be67142891f779c64a838dbe17801b372404157b5d0e69e7fd06b",
+      "bytes": 1398927
+    },
+    "features": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/pubmed/pubmed_link.pt",
+      "sha256": "dfc566edd54963130c411c4f84127a3c248fbc940af5870466f3d769752754c7",
+      "bytes": 60760200,
+      "identity_sha256": "b93fae66294489465dac9e926c70e6dcb991c40ba9f875e7036228fcce7334df",
+      "fields": [
+        "node_text_feat",
+        "edge_text_feat",
+        "noi_node_text_feat",
+        "class_node_text_feat",
+        "prompt_edge_text_feat"
+      ],
+      "group_sizes": [
+        19717,
+        1,
+        2,
+        5,
+        1
+      ],
+      "dtype": "float32",
+      "precision": "fp32"
+    },
+    "sampling": {
+      "format": "sharded",
+      "files": [
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000000.pt",
+          "sha256": "f111ac8775539d9a915949a5b3722b9a970b4ba0634929e327a98f39c74ca0e3",
+          "bytes": 17403209
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000001.pt",
+          "sha256": "3de52f507fa642d05fd5aefc58705ab70f7e995169f60ea20023aa1e37dd22bb",
+          "bytes": 16585801
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000002.pt",
+          "sha256": "e18933678d0b209e7b9976fe70b6625246636c736a9d8da8a4ca9139b8627bea",
+          "bytes": 16453705
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000003.pt",
+          "sha256": "e1deed5912fbbcc191bccd2313a2c0d27f977824241ca1706b37ac2914ea719c",
+          "bytes": 17572233
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000004.pt",
+          "sha256": "4683a60805c2b1b4c055890164bcfb08656717d49a9dd0bc4480b91fb262ad90",
+          "bytes": 12719241
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000005.pt",
+          "sha256": "bc2e28d1ce8daa4050ca30a6f22f1efe0d46cd2da8831b8305a41554bf310f67",
+          "bytes": 10498121
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000006.pt",
+          "sha256": "c91a6b75ec4c8163f90cecb1eecf689805435a9a608d6b454e9c3d1e979ddb6f",
+          "bytes": 10346121
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000007.pt",
+          "sha256": "9ac74e71ff0102f2ad56c762348fd06a861fa987b6aa0695c79898ae6a0352e5",
+          "bytes": 10368201
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/graphs/shard_000008.pt",
+          "sha256": "b8815cfd3475274b77ffed61fb7681901917ad508fd00a4263b653974ad4aa86",
+          "bytes": 6697465
+        }
+      ],
+      "query_count_per_repeat": 8866,
+      "repeats": 1,
+      "eval_batch_size": 8
+    },
+    "transformer_instantiated": false,
+    "backend": "RGAT",
+    "fixed_input_rgcn_checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/pubmed_link/artifacts/FP32/best_model.pt",
+      "sha256": "c17368d15c30474f4f93cddca86929652b5840b6e2b97be0654790a3981568c7",
+      "bytes": 290574462,
+      "epoch": 16
+    },
+    "data_metadata": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/pubmed_link/data_metadata.pt",
+      "sha256": "19184cd52cc5f6b1f24dd862a817600774127fd7952f86341faeb595b8c249ed",
+      "bytes": 1227074
+    },
+    "weights_registry": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/weights_manifest.json",
+      "sha256": "918ae830cedd40a0d8f1465259ba67dd45860e4d268fc71cddebd0685139f0fa",
+      "bytes": 7607
+    },
+    "architecture": {
+      "backend": "RGAT",
+      "convolution": "RGATEdgeConv",
+      "num_layers": 6,
+      "num_relations": 5,
+      "emb_dim": 768,
+      "heads": 8,
+      "head_dim": 96,
+      "share_att": false,
+      "add_self_loops": false,
+      "JK": "last",
+      "dropout": 0.0,
+      "batch_norm": true,
+      "rwpe": null,
+      "llm_name": "ST",
+      "parameter_count": 27771649
+    },
+    "verified_training_identity": {
+      "graph_edges_sha256": "bac2c8b358275783366f44a72b917be4902a1cd2870e201a4f5d24cc267e7a76",
+      "sampling_topology_sha256": "b68f248a6d4e9d570beee57a162067096f5cad5a9a5d3485dfe6fcc9f54c5a00",
+      "degree_sha256": "6c16a7bde942e803781eff77e17838156f01c7f9ca16ca92650718bb3651ffca",
+      "split_sha256": {
+        "train": "17a008d58459928d66645da4082408e514f966dbe4ef6053c66e85f4b6dfc479",
+        "valid": "0c9129824d03918a437a890bc221b98217b47f7f29d4de131f70b2599a6a13d1",
+        "test": "68bf443920ca2f0b38b4388be4894df87343ecd156423340ff824e2debe4a8fc"
+      },
+      "negative_edges_sha256": {
+        "train": "a6d318d4374496bc5b56061993696d33942f46f113d8d09c1c3f07c0ae955b0c",
+        "valid": "9d999bfde7d4c8d8dc4eed7bb7fb8fc1538e322786d438a4f14b1360f7257619",
+        "test": "5c77b05090d75e9a04828bd99cd5fe4d6609477d6684d57d1e8551127024d0a6"
+      }
+    },
+    "reference": {
+      "source": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/pubmed_link/config.json",
+      "field": "baseline_reference.rgat",
+      "values": {
+        "correct": 8420,
+        "total": 8866,
+        "auc": 0.9879604578018188
+      },
+      "registry_training_test_score": 0.9879056215286255,
+      "note": "Fixed graph/order/batch baseline; registry training test score uses different sampling."
+    }
+  },
+  "code": {
+    "rgat_run.py": "6eeba0da5cab973ee5bc6323c2db8f4e12a33e24308d4cf5144a2d724bb53a90",
+    "rgat_model.py": "5e9c790e9800b4108915ed381ba8036a8925b2d0bc5b9b5c4d60ae71983443cf",
+    "rgat_data.py": "389a26b35f8d7e2cbc6e2857d742a5d9747fcceb46027d706fd12ac8932b679b",
+    "model.py": "b10e05c1bdcb063029f2c030f62e4537295f0836ad0007768e71b9b4159adb29",
+    "data.py": "671680cfa40b19cfc34fd8919970c0ce5486652ecae081b1fe35c91e7889927f"
+  },
+  "modes": [
+    "fp32",
+    "a8w8_row"
+  ],
+  "max_batches_per_repeat": 0,
+  "device": "cuda:1",
+  "torch": "2.1.2+cu118",
+  "tf32": false,
+  "threads": 4,
+  "near_lossless_threshold_pp": 0.5,
+  "feature_precision": "FP32 Transformer outputs, reused without re-encoding",
+  "quantization": {
+    "range": [
+      -127,
+      127
+    ],
+    "weight": "symmetric absmax per mathematical output column",
+    "activation": "dynamic absmax per row (or optional per tensor)",
+    "scope": "input/edge projections, learned attention vectors, weighted messages, sum aggregation, 6 RGAT layers, class-node MLP",
+    "fp32_operations": "BN, softmax, attention scores/probabilities, bias, accumulations, final logits",
+    "execution": "FP32 quantize/dequantize simulation",
+    "training": false
+  }
+}

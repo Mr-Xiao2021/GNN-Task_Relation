@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+results/**/triton_cache/
+results/**/*.sqlite
+results/**/*.nsys-rep
+results/**/*.ncu-rep

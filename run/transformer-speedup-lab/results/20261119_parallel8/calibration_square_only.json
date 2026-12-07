@@ -1,0 +1,58 @@
+{
+  "device": "NVIDIA H100 PCIe",
+  "torch": "2.1.2+cu118",
+  "source": "empirical microbenchmarks; independently measured, not inference",
+  "highest_gemm": [
+    {
+      "n": 4096,
+      "seconds": 0.00398364486694336,
+      "tflops": 34.50080468077883
+    },
+    {
+      "n": 8192,
+      "seconds": 0.0314406005859375,
+      "tflops": 34.97107584731638
+    }
+  ],
+  "high_gemm": [
+    {
+      "n": 4096,
+      "seconds": 0.0006455904006958008,
+      "tflops": 212.88878106593876
+    },
+    {
+      "n": 8192,
+      "seconds": 0.006040707015991211,
+      "tflops": 182.0170428503364
+    }
+  ],
+  "hbm_copy": [
+    {
+      "bytes_per_tensor": 67108864,
+      "seconds": 7.976959943771362e-05,
+      "bandwidth_TB_s": 1.6825674059552103
+    },
+    {
+      "bytes_per_tensor": 268435456,
+      "seconds": 0.00029583520889282225,
+      "bandwidth_TB_s": 1.8147634083490793
+    }
+  ],
+  "cpu_copy": [
+    {
+      "threads": 1,
+      "GB_s": 13.408828408541051
+    },
+    {
+      "threads": 8,
+      "GB_s": 62.43711345556093
+    },
+    {
+      "threads": 64,
+      "GB_s": 117.91198497353837
+    }
+  ],
+  "empirical_fp32_tflops": 34.97107584731638,
+  "empirical_tf32_tflops": 212.88878106593876,
+  "empirical_hbm_TB_s": 1.8147634083490793
+}

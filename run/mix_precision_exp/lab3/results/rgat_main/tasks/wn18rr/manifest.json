@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "task": "wn18rr",
+  "backend": "RGAT",
+  "provenance": {
+    "task": "wn18rr",
+    "config": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/config.json",
+      "sha256": "42d6d960fc94adf7c19db20de3f07e073208ccb9d97487b0cb3866454e7b0756",
+      "bytes": 7858
+    },
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/wn18rr/best_model.pt",
+      "sha256": "104718eb85b3eca0d002d85d1be0434d1ce5d16ffa892887cb43aa822f8c4e0a",
+      "bytes": 333409992,
+      "epoch": 27,
+      "registered_sha256": "104718eb85b3eca0d002d85d1be0434d1ce5d16ffa892887cb43aa822f8c4e0a",
+      "best_validation_score": 0.984838497033619
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/vertices.pt",
+      "sha256": "f626aa37a36195d471520b73fe2ed90fcfc4bccff74559b5f7f552a1eb1d6d0e",
+      "bytes": 1435282
+    },
+    "features": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/wn18rr/wn18rr.pt",
+      "sha256": "c26193c8d941ac25ca25f737687a06a5595353af70005907bccfe3130df36ec6",
+      "bytes": 126228424,
+      "identity_sha256": "ff1abade363565c56de0b440811b284c28851404a60eba54a7d0005e3a62915a",
+      "fields": [
+        "node_text_feat",
+        "edge_text_feat",
+        "class_node_text_feat",
+        "prompt_edge_text_feat",
+        "noi_node_text_feat"
+      ],
+      "group_sizes": [
+        40943,
+        22,
+        11,
+        5,
+        1
+      ],
+      "dtype": "float32",
+      "precision": "fp32"
+    },
+    "sampling": {
+      "format": "sharded",
+      "files": [
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/graphs/shard_000000.pt",
+          "sha256": "79f3576308ea9c963b6ceeee3033a9103063dad6585aa238333daccb74ffb93e",
+          "bytes": 11570185
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/graphs/shard_000001.pt",
+          "sha256": "b80229b5c6ad19cec1a7a117d1b6e085c8c6fb3a609cbce4237273d69c1c9a18",
+          "bytes": 11934793
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/graphs/shard_000002.pt",
+          "sha256": "742aa427880d73d2a7c6b3394f24e705ddd65a3f61666bf3ed1a42f06b18dc76",
+          "bytes": 11384073
+        },
+        {
+          "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/graphs/shard_000003.pt",
+          "sha256": "cbb12bc6b89c510aedb5de4b5a1e5c3c731facfac2c38298d9941de0694cc8aa",
+          "bytes": 750992
+        }
+      ],
+      "query_count_per_repeat": 3134,
+      "repeats": 1,
+      "eval_batch_size": 8
+    },
+    "transformer_instantiated": false,
+    "backend": "RGAT",
+    "fixed_input_rgcn_checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/FP32/best_model.pt",
+      "sha256": "32b549613f6b2de690130807c6e395de718ffa50d0e1240c2204cc01ddb90319",
+      "bytes": 290574462,
+      "epoch": 16
+    },
+    "data_metadata": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/wn18rr/data_metadata.pt",
+      "sha256": "3a9952333ca8a46c79791776b6939903752ddc883b06fd7ccda50c3165291927",
+      "bytes": 1076864
+    },
+    "weights_registry": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/weights_manifest.json",
+      "sha256": "918ae830cedd40a0d8f1465259ba67dd45860e4d268fc71cddebd0685139f0fa",
+      "bytes": 7607
+    },
+    "architecture": {
+      "backend": "RGAT",
+      "convolution": "RGATEdgeConv",
+      "num_layers": 6,
+      "num_relations": 5,
+      "emb_dim": 768,
+      "heads": 8,
+      "head_dim": 96,
+      "share_att": false,
+      "add_self_loops": false,
+      "JK": "last",
+      "dropout": 0.0,
+      "batch_norm": true,
+      "rwpe": null,
+      "llm_name": "ST",
+      "parameter_count": 27771649
+    },
+    "verified_training_identity": {
+      "graph_edges_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+      "sampling_topology_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+      "degree_sha256": "de5f7808c7f57618dbaf44b8ac2b954990c9e697aba0e334a84ce6453191a95c",
+      "split_sha256": {
+        "train": "1bde4ee7ac4e6d77fde112a576bbb35704969d51e03a14b378952635beef7241",
+        "valid": "a72f77d3e2f79e53e2f961014f872d2f4a69c3c9bba72913765d9ef4d6376493",
+        "test": "d9d28bfcbc841605fb41912a75b1e48170142e4b978c21be40b8ab50fdf8eb1a"
+      },
+      "negative_edges_sha256": {}
+    },
+    "reference": {
+      "source": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/inputs/wn18rr/config.json",
+      "field": "baseline_reference.rgat",
+      "values": {
+        "correct": 3077,
+        "total": 3134
+      },
+      "registry_training_test_score": 0.9808551372048501,
+      "note": "Fixed graph/order/batch baseline; registry training test score uses different sampling."
+    }
+  },
+  "code": {
+    "rgat_run.py": "6eeba0da5cab973ee5bc6323c2db8f4e12a33e24308d4cf5144a2d724bb53a90",
+    "rgat_model.py": "5e9c790e9800b4108915ed381ba8036a8925b2d0bc5b9b5c4d60ae71983443cf",
+    "rgat_data.py": "389a26b35f8d7e2cbc6e2857d742a5d9747fcceb46027d706fd12ac8932b679b",
+    "model.py": "b10e05c1bdcb063029f2c030f62e4537295f0836ad0007768e71b9b4159adb29",
+    "data.py": "671680cfa40b19cfc34fd8919970c0ce5486652ecae081b1fe35c91e7889927f"
+  },
+  "modes": [
+    "fp32",
+    "a8w8_row"
+  ],
+  "max_batches_per_repeat": 0,
+  "device": "cuda:1",
+  "torch": "2.1.2+cu118",
+  "tf32": false,
+  "threads": 4,
+  "near_lossless_threshold_pp": 0.5,
+  "feature_precision": "FP32 Transformer outputs, reused without re-encoding",
+  "quantization": {
+    "range": [
+      -127,
+      127
+    ],
+    "weight": "symmetric absmax per mathematical output column",
+    "activation": "dynamic absmax per row (or optional per tensor)",
+    "scope": "input/edge projections, learned attention vectors, weighted messages, sum aggregation, 6 RGAT layers, class-node MLP",
+    "fp32_operations": "BN, softmax, attention scores/probabilities, bias, accumulations, final logits",
+    "execution": "FP32 quantize/dequantize simulation",
+    "training": false
+  }
+}

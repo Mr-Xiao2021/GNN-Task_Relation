@@ -1,0 +1,53 @@
+{
+  "source": "run/mix_precision_exp/lab1/topotask_quant/rgat/results/summary.csv",
+  "tasks": [
+    {
+      "task": "cora_node",
+      "historical_fp32_accuracy_pct": 72.43713733075435,
+      "reference_correct": 1498,
+      "total": 2068,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    },
+    {
+      "task": "cora_link",
+      "historical_fp32_accuracy_pct": 88.82575757575758,
+      "reference_correct": 938,
+      "total": 1056,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    },
+    {
+      "task": "pubmed_node",
+      "historical_fp32_accuracy_pct": 73.2369368899097,
+      "reference_correct": 14030,
+      "total": 19157,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    },
+    {
+      "task": "pubmed_link",
+      "historical_fp32_accuracy_pct": 94.96954658244981,
+      "reference_correct": 8420,
+      "total": 8866,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    },
+    {
+      "task": "arxiv",
+      "historical_fp32_accuracy_pct": 72.91525214492933,
+      "reference_correct": 35439,
+      "total": 48603,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    },
+    {
+      "task": "wn18rr",
+      "historical_fp32_accuracy_pct": 98.18123803446075,
+      "reference_correct": 3077,
+      "total": 3134,
+      "checkpoint_matches": true,
+      "sampling_matches": true
+    }
+  ]
+}

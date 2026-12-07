@@ -1,0 +1,40 @@
+{
+  "early_stopping": {
+    "no_stop_through_epoch": 200,
+    "no_improvement_stop_epoch": 210,
+    "improvement_at_205_stop_epoch": 215,
+    "resumed_counter_stop_epoch": 210
+  },
+  "status": "passed",
+  "real_rgat_layers": 1,
+  "feature_dimension": 768,
+  "accuracy_path": true,
+  "auc_path": true,
+  "full_split_counts": {
+    "train": 5,
+    "val": 3,
+    "test": 4
+  },
+  "train_microbatch_size": 2,
+  "accumulation_steps": 2,
+  "optimizer_steps_per_epoch": 2,
+  "observed_backward_loss_scales": [
+    0.5,
+    0.5,
+    1.0
+  ],
+  "continuous_vs_resume_state_dict_exact": true,
+  "continuous_vs_resume_scheduler_and_metrics_exact": true,
+  "best_and_last_checkpoint_saved": true,
+  "temporary_checkpoints_removed": true,
+  "accuracy_test": {
+    "score": 0.25,
+    "loss": 0.7163750529289246,
+    "samples": 4
+  },
+  "auc_test": {
+    "score": 1.0,
+    "loss": 0.659323513507843,
+    "samples": 4
+  }
+}

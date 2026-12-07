@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-19T20:35:44+08:00",
+  "definitions": {
+    "neighbors": "忽略方向，合并重复连接，排除自环；每个不同邻居计一次。",
+    "endpoint": "沿用项目边记录，源端与目标端各计一次；保留多关系、反向和重复记录，自环计两次。"
+  },
+  "scopes": {
+    "datasets": "four complete original datasets; WN includes train+valid+test for statistics only",
+    "tasks": "six actual message-passing base topologies: node tasks full, link tasks train, WN train"
+  },
+  "exclusions": "NOI/ClassNode/prompt edges; sampled subgraph repeats; negative query pairs",
+  "cora_pubmed_conversion": "exact source to_networkx(to_undirected=True) + list(graph.edges()), each undirected edge once",
+  "link_split": "current fixed_link_split positive-edge partition by undirected pair, seed=1, 85/5/10",
+  "wn_entity_mapping": "entity2text order, then unseen endpoints appended train/valid/test in file order",
+  "node_id_mapping": "Cora/Pubmed/Arxiv original tensor row; WN IDs exported as external_entity_id in per-node CSV",
+  "sources": [
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/cora_node_rank_20261113/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5227,
+      "sha256": "eea55cdca11f918f9cd4e5fa242a84bf09eb2e083d07d5971b69fae7fa11c588"
+    },
+    {
+      "path": "outputs/heat_frontend_full_20261017/cora_node/artifacts/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 70610,
+      "sha256": "9cc5882095bcde1ddbae3687fb77024bf94564622c99f3a80d961b2a5fdb51b3"
+    },
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/cora_link/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5712,
+      "sha256": "24d518d96fc838463dabc7a19423fac8d7117af431de9cde75052ebb1590dde6"
+    },
+    {
+      "path": "outputs/heat_frontend_parallel_20261017/gpu1/cora_link/artifacts/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 175951,
+      "sha256": "1f97a0c1bd7bf4c5bcc96774105bc99b26cd746974ddab7cc2167a90802c5871"
+    },
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/pubmed_node/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5482,
+      "sha256": "cf72abd928d6d64ffb1f0e9a8015f8bcd57eed4f010390444082af33d5cfac35"
+    },
+    {
+      "path": "outputs/heat_pubmed_resume150_20261107_122357/pubmed_node/artifacts/FP32/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 492562,
+      "sha256": "a4b64907dfac7d70727ca49ea63b5c457ac7744f831e7af627c1b96db40ca07e"
+    },
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/pubmed_link/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5735,
+      "sha256": "d31e8e8480b019471bb5e0358939bab769407a94e13a09a6335cfc367083075c"
+    },
+    {
+      "path": "outputs/heat_frontend_parallel_20261017/gpu1/pubmed_link/artifacts/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 1398927,
+      "sha256": "5d53b166ed4be67142891f779c64a838dbe17801b372404157b5d0e69e7fd06b"
+    },
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/arxiv/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5703,
+      "sha256": "c50597fa8e383ba872cdbb86234785e0b5c9bfdec9fdc261d0e09d779d788509"
+    },
+    {
+      "path": "outputs/heat_frontend_parallel_20261017/gpu1/arxiv/artifacts/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 2864786,
+      "sha256": "3469b4c7ab8cd485c147c3ac9d17bc02fb347b408fd6dbd1876b9ba961cc4621"
+    },
+    {
+      "path": "run/mix_precision_exp/lab1/select_quant/runs/five_tasks_20261113/wn18rr/manifest.json",
+      "role": "existing experiment manifest",
+      "bytes": 5966,
+      "sha256": "9102d1d9fc7ba8f898c27df6e101d9ab806ed34dfd87700a4369de0d08a6138d"
+    },
+    {
+      "path": "outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/vertices.pt",
+      "role": "saved task params/splits/degrees for cross-check only",
+      "bytes": 1435282,
+      "sha256": "f626aa37a36195d471520b73fe2ed90fcfc4bccff74559b5f7f552a1eb1d6d0e"
+    },
+    {
+      "path": "data/single_graph/Cora/cora.pt",
+      "role": "raw source graph",
+      "bytes": 6898749,
+      "sha256": "80bf9563cf56f1d9c0b2456331760ab52f3b45f113b2d7f62b20a3ac5b521b6d"
+    },
+    {
+      "path": "data/single_graph/Pubmed/pubmed.pt",
+      "role": "raw source graph",
+      "bytes": 65276675,
+      "sha256": "f51598398a93a91141af719a211750c5e72c17c1a5a93bca1284e61dd947aa21"
+    },
+    {
+      "path": "cache_data/arxiv/raw/ogbn_arxiv/processed/geometric_data_processed.pt",
+      "role": "existing OGB processed original graph, no OGB constructor",
+      "bytes": 108075544,
+      "sha256": "83c746379a528be58e0c07f782ab388fa157c7be505da53012fffabce0314dba"
+    },
+    {
+      "path": "data/KG/WN18RR/entity2text.txt",
+      "role": "WN18RR node-ID order",
+      "bytes": 4086439,
+      "sha256": "8f5c6f11753dafa879917b9bdf73d398ceb3bd4bed8d5553177e1e0f2c37521f"
+    },
+    {
+      "path": "data/KG/WN18RR/train.txt",
+      "role": "WN18RR train triples",
+      "bytes": 3135377,
+      "sha256": "038612e783c215ee5f3ca9fbfca27b8d0739be1028fe4ee7c174aecf0b83d5df"
+    },
+    {
+      "path": "data/KG/WN18RR/valid.txt",
+      "role": "WN18RR valid triples",
+      "bytes": 110415,
+      "sha256": "453ce7202afa58094a04d2b1560ee2b02660f1c260b32ce6651c8ccedd1028ab"
+    },
+    {
+      "path": "data/KG/WN18RR/test.txt",
+      "role": "WN18RR test triples",
+      "bytes": 113180,
+      "sha256": "0383bceaaa1096cf3c03ec021ed0048068e2355dbfc0239b292cefdac821cec5"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/cora_node_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 66707,
+      "sha256": "67f77e13e9ed354285aebf5ba5767c296c8d0026ae275a78e377a9ae116f4bdb"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/cora_link_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 66707,
+      "sha256": "65940038dbd3760acfd0138f290b7973d7abbc2198f674a0d2745fbf28bf57a6"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/pubmed_node_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 474913,
+      "sha256": "40b02c278ef22b62c04add3ea6856cfd68a232f790ab15b6780e40a3beecd7ce"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/pubmed_link_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 474913,
+      "sha256": "cd1792d069d0ec9463a3e86a2ea83a4ac7ba4bd4e9deeaaaef6f9f951147a542"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/arxiv_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 4065847,
+      "sha256": "3e701696d18747ade4e3438812b0bf63e75db5f2b4d5949490bc0a71707760aa"
+    },
+    {
+      "path": "outputs/degree_top10_20261111/wn18rr_global.pt",
+      "role": "independent historical full-graph degree cross-check",
+      "bytes": 984254,
+      "sha256": "ff3a5842d31a26af532690d1001d069366bcf1c12cb78515318403c6730da962"
+    },
+    {
+      "path": "run/mix_precision_exp/lab2/VertexDegree_Distribute/build_distribution.py",
+      "role": "relevant code provenance",
+      "bytes": 19017,
+      "sha256": "7c445adc636c2bae8eadc9f71d2edf60156205370cfecfc776e1f214ca29dc91"
+    },
+    {
+      "path": "run/qat/tasks.py",
+      "role": "relevant code provenance",
+      "bytes": 9104,
+      "sha256": "f2bb6e9f4bbf52ebef1816172dc9fd66aa04b68eab292b7ee5a0b2b8cbecc128"
+    },
+    {
+      "path": "data/single_graph/Cora/gen_data.py",
+      "role": "relevant code provenance",
+      "bytes": 4183,
+      "sha256": "0984a17b23eef7cab8c6f2e52637c50c4eb775adef4c43c1da9a3007d81eb0df"
+    },
+    {
+      "path": "data/single_graph/Pubmed/gen_data.py",
+      "role": "relevant code provenance",
+      "bytes": 2160,
+      "sha256": "cd9076879f4070812aca0795b93961bac25176af1e1a0ab2fa642760e0e64bb3"
+    },
+    {
+      "path": "data/KG/gen_data.py",
+      "role": "relevant code provenance",
+      "bytes": 6873,
+      "sha256": "6742279754d25d0e1385fc5764c68d1bc408800b6ecd1e220d77e0bcdbdbe50f"
+    }
+  ],
+  "checks": [
+    {
+      "check": "raw_to_project_topology_hash",
+      "graph": "cora",
+      "passed": true
+    },
+    {
+      "check": "raw_to_project_topology_hash",
+      "graph": "pubmed",
+      "passed": true
+    },
+    {
+      "check": "raw_to_project_topology_hash",
+      "graph": "arxiv",
+      "passed": true
+    },
+    {
+      "check": "WN18RR ID order and train topology hash",
+      "passed": true,
+      "extra_entities_after_entity2text": []
+    },
+    {
+      "check": "current fixed_link_split seed and saved split/topology",
+      "graph": "cora_link",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "check": "current fixed_link_split seed and saved split/topology",
+      "graph": "pubmed_link",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "dataset_cora",
+      "passed": true,
+      "neighbors_sha256": "b28c23cf42ad363332c12d7649588fe9424f9782dc8863b023d2add2226bd56f",
+      "endpoint_sha256": "b28c23cf42ad363332c12d7649588fe9424f9782dc8863b023d2add2226bd56f"
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "dataset_pubmed",
+      "passed": true,
+      "neighbors_sha256": "7c91ad54ef3a2f9318a29999c90c7ec6a201e3b38aeb9f396411951294c0e99c",
+      "endpoint_sha256": "7c91ad54ef3a2f9318a29999c90c7ec6a201e3b38aeb9f396411951294c0e99c"
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "dataset_arxiv",
+      "passed": true,
+      "neighbors_sha256": "240733d3097d2b800fa36ca6361388f142eac435074083fa0011f21cf3f56bf7",
+      "endpoint_sha256": "2dcf532710a001210126bca3f394bc0877006d68207149397ab96f9e52a27d75"
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "dataset_wn18rr",
+      "passed": true,
+      "neighbors_sha256": "fad47c5193cf45d518b1107ba76de2adccff082f45a089f91592fafc6d78e483",
+      "endpoint_sha256": "9b5f6fef00b69af4d81d1056c56fcdf37878bfeaaf1ff8e48c0f34b79f2a0360"
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_cora_node",
+      "passed": true,
+      "neighbors_sha256": "b28c23cf42ad363332c12d7649588fe9424f9782dc8863b023d2add2226bd56f",
+      "endpoint_sha256": "b28c23cf42ad363332c12d7649588fe9424f9782dc8863b023d2add2226bd56f"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "cora_node",
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_cora_link",
+      "passed": true,
+      "neighbors_sha256": "f68ed6436fc51a787df4cf274ca649c67d220b134439ec2e00e52b21cff4404a",
+      "endpoint_sha256": "f68ed6436fc51a787df4cf274ca649c67d220b134439ec2e00e52b21cff4404a"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "cora_link",
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_pubmed_node",
+      "passed": true,
+      "neighbors_sha256": "7c91ad54ef3a2f9318a29999c90c7ec6a201e3b38aeb9f396411951294c0e99c",
+      "endpoint_sha256": "7c91ad54ef3a2f9318a29999c90c7ec6a201e3b38aeb9f396411951294c0e99c"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "pubmed_node",
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_pubmed_link",
+      "passed": true,
+      "neighbors_sha256": "a5020a57d30d050ccd8f07b34321a5800b2d857abbc854b061503c951a9dd421",
+      "endpoint_sha256": "a5020a57d30d050ccd8f07b34321a5800b2d857abbc854b061503c951a9dd421"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "pubmed_link",
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_arxiv",
+      "passed": true,
+      "neighbors_sha256": "240733d3097d2b800fa36ca6361388f142eac435074083fa0011f21cf3f56bf7",
+      "endpoint_sha256": "2dcf532710a001210126bca3f394bc0877006d68207149397ab96f9e52a27d75"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "arxiv",
+      "passed": true
+    },
+    {
+      "check": "degree histogram counts/weighted sum and both handshake identities",
+      "graph": "task_wn18rr",
+      "passed": true,
+      "neighbors_sha256": "7ed3bf7bdc294dcd23a35b321cebd206f14682869094bba3ed52671d1ff1ee1d",
+      "endpoint_sha256": "746ada8636962e23610a5587fb09d8fa5288338ddb37f7b5a4047e032268e3d7"
+    },
+    {
+      "check": "current topology equals task degree and historical full-degree cross-check",
+      "graph": "wn18rr",
+      "passed": true
+    }
+  ],
+  "versions": {
+    "python": "3.9.16 (main, Jan 11 2023, 16:05:54) \n[GCC 11.2.0]",
+    "torch": "2.1.2+cu118",
+    "numpy": "1.24.3"
+  },
+  "summary_rows": 20,
+  "distribution_rows": 56633
+}

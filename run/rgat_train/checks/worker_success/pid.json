@@ -1,0 +1,12 @@
+{
+  "worker_pid": 4,
+  "training_pid": 5,
+  "started_at": "2026-11-19T23:16:53+08:00",
+  "command": [
+    "/home/xxr/miniconda3/bin/python3",
+    "-B",
+    "-c",
+    "raise SystemExit(0)"
+  ],
+  "cuda_visible_devices": null
+}

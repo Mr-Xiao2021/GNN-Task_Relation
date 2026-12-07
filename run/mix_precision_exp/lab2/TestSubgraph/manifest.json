@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-23T21:42:28+08:00",
+  "sampling": {
+    "seed": 10001,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "replace": true,
+    "visited_before_truncation": true,
+    "rng": "numpy.random.RandomState"
+  },
+  "summary_columns": {
+    "node": [
+      "root_0",
+      "total_nodes"
+    ],
+    "pair": [
+      "root_0",
+      "root_1",
+      "total_nodes"
+    ]
+  },
+  "item_order": "input test_roots order; node target first, pair source/head then target/tail",
+  "vertex_ids": "zero-based original graph IDs; auxiliary nodes excluded; repeated sampled IDs retained",
+  "total_nodes": "number of exported vertex rows + one NOI + num_classes ClassNodes",
+  "runtime_dependencies": "local inputs/*.npz, NumPy, SciPy; no other repository directories",
+  "versions": {
+    "numpy": "1.24.3",
+    "scipy": "1.10.1"
+  },
+  "code": {
+    "path": "sample_subgraphs.py",
+    "sha256": "c3a48421029d39720eeb77b4b8c22f322e2f27e0c7a8e5713d879247cf55dc3f"
+  },
+  "tasks": {
+    "cora_node": {
+      "num_test_items": 2068,
+      "num_nodes": 2708,
+      "num_classes": 7,
+      "auxiliary_nodes": 8,
+      "num_roots": 1,
+      "input": {
+        "path": "inputs/cora_node.npz",
+        "sha256": "ac68c7b79bc90124f1154d8b9802d2287c307e5381e7fbab5a89dddb8970b443"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "cora_node_subgraph.txt",
+          "sha256": "287184040e400cc395e2e12dac230443837485af7067732897f6ea7377dc16d4"
+        },
+        "summary": {
+          "path": "cora_node_subgraph_summary.txt",
+          "sha256": "b86018cc5c787f92a786481491f0ab3ca4ae55161483421c6fb5ebfa79aef08d"
+        }
+      },
+      "min_real_nodes": 2,
+      "max_real_nodes": 166,
+      "mean_real_nodes": 31.02901353965184,
+      "total_real_node_rows": 64168,
+      "items_with_duplicate_ids": 182
+    },
+    "cora_link": {
+      "num_test_items": 1056,
+      "num_nodes": 2708,
+      "num_classes": 2,
+      "auxiliary_nodes": 3,
+      "num_roots": 2,
+      "input": {
+        "path": "inputs/cora_link.npz",
+        "sha256": "97ba89a52f8af4eb8ad660c409ebfe77b07d872dc7144e9d1dd8a6a049f6b8d1"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "cora_link_subgraph.txt",
+          "sha256": "5d828bbf9975a73ca9abbd789a19b20e2dc3176e8cef7d05a5ac2497297de3be"
+        },
+        "summary": {
+          "path": "cora_link_subgraph_summary.txt",
+          "sha256": "ae5d519cada1ada57c8b27ffd0153baa68b0d440f8e6254162b141b9b6f1a194"
+        }
+      },
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 53.083333333333336,
+      "total_real_node_rows": 56056,
+      "items_with_duplicate_ids": 181
+    },
+    "pubmed_node": {
+      "num_test_items": 19157,
+      "num_nodes": 19717,
+      "num_classes": 3,
+      "auxiliary_nodes": 4,
+      "num_roots": 1,
+      "input": {
+        "path": "inputs/pubmed_node.npz",
+        "sha256": "cb35be35687b947136337bf6c696c2101b1ce6a7460348f98cb89d0a6b5f0a76"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "pubmed_node_subgraph.txt",
+          "sha256": "fbc7d60be5fb33d85f7b37370131a644956ceb6d8ac97a6e4a8283ddff70ecb9"
+        },
+        "summary": {
+          "path": "pubmed_node_subgraph_summary.txt",
+          "sha256": "c6b32506202c406e3f450b8017e8eee9c61c89ec8bf3fa2f6b3fee378c7b7416"
+        }
+      },
+      "min_real_nodes": 3,
+      "max_real_nodes": 201,
+      "mean_real_nodes": 45.118285744114424,
+      "total_real_node_rows": 864331,
+      "items_with_duplicate_ids": 2750
+    },
+    "pubmed_link": {
+      "num_test_items": 8866,
+      "num_nodes": 19717,
+      "num_classes": 2,
+      "auxiliary_nodes": 3,
+      "num_roots": 2,
+      "input": {
+        "path": "inputs/pubmed_link.npz",
+        "sha256": "70c5261b730e8dc1dc0e0ac0ec388b15fdad4ddac28dde075ff18dcbcbc54777"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "pubmed_link_subgraph.txt",
+          "sha256": "09cc2cbfbb416ed54266d622c78cb359be9f893359128cf28293cddeebe6551d"
+        },
+        "summary": {
+          "path": "pubmed_link_subgraph_summary.txt",
+          "sha256": "7f38ca998bb32a016255a6d951470a0dc264c4b604d692310bd083584043c927"
+        }
+      },
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 87.19512745319197,
+      "total_real_node_rows": 773072,
+      "items_with_duplicate_ids": 3913
+    },
+    "arxiv": {
+      "num_test_items": 48603,
+      "num_nodes": 169343,
+      "num_classes": 40,
+      "auxiliary_nodes": 41,
+      "num_roots": 1,
+      "input": {
+        "path": "inputs/arxiv.npz",
+        "sha256": "c06e7e7affb5b2c943279547e56e45afab9260df7ee9eb965db6f66783924ade"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "arxiv_subgraph.txt",
+          "sha256": "eff80ab649053fb3880f3711e4f4435758a653f774e8235b2062b1b2bbd1bd83"
+        },
+        "summary": {
+          "path": "arxiv_subgraph_summary.txt",
+          "sha256": "ce2e60758d789f2544f15eff37b8e46a16c6a5fefdb86a45ccfd985319922734"
+        }
+      },
+      "min_real_nodes": 3,
+      "max_real_nodes": 201,
+      "mean_real_nodes": 93.8165133839475,
+      "total_real_node_rows": 4559764,
+      "items_with_duplicate_ids": 22455
+    },
+    "wn18rr": {
+      "num_test_items": 3134,
+      "num_nodes": 40943,
+      "num_classes": 11,
+      "auxiliary_nodes": 12,
+      "num_roots": 2,
+      "input": {
+        "path": "inputs/wn18rr.npz",
+        "sha256": "1262b791eb2196d7d08fb1ad9e32e06361cce4be9322dc26107d823a880dc079"
+      },
+      "outputs": {
+        "subgraph": {
+          "path": "wn18rr_subgraph.txt",
+          "sha256": "4e4562b0520cca0d1292c388d1cfe8f9f7d54de424b9d98ad960031b00bc9108"
+        },
+        "summary": {
+          "path": "wn18rr_subgraph_summary.txt",
+          "sha256": "344fc1c260c95076734b2e1912d7297ae2f14d6d6041f7d55c333567ff157505"
+        }
+      },
+      "min_real_nodes": 2,
+      "max_real_nodes": 202,
+      "mean_real_nodes": 81.35417996171027,
+      "total_real_node_rows": 254964,
+      "items_with_duplicate_ids": 1054
+    }
+  },
+  "input_provenance": {
+    "path": "inputs/provenance.json",
+    "sha256": "08419a4364c08af12abe7ffba728b412724989f038655150e11c206bbeba485b"
+  },
+  "items_csv": {
+    "path": "items.csv",
+    "sha256": "44fb1c1fa8572a1ca0795a5d033566a52247d60e16d4d89c5a796a180f6d5aa9"
+  },
+  "total_test_items": 82884
+}

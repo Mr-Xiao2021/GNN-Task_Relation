@@ -1,0 +1,207 @@
+{
+  "task": "wn18rr",
+  "launch": {
+    "task": "wn18rr",
+    "checkpoint": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/FP32/best_model.pt",
+    "vertices": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/vertices.pt",
+    "eval_batch_size": 8,
+    "encode_batch_size": 8,
+    "repeats": 1,
+    "sampling_shard_size": 1024
+  },
+  "original": {
+    "architecture_sampling": {
+      "seed": 1,
+      "hop": 2,
+      "max_nodes_per_hop": 100,
+      "eval_batch_size": 8,
+      "num_classes": 11,
+      "emb_dim": 768,
+      "num_layers": 6,
+      "rwpe": null,
+      "dropout": 0.0,
+      "JK": "last",
+      "llm_name": "ST"
+    },
+    "splits": {
+      "train": "1bde4ee7ac4e6d77fde112a576bbb35704969d51e03a14b378952635beef7241",
+      "valid": "a72f77d3e2f79e53e2f961014f872d2f4a69c3c9bba72913765d9ef4d6376493",
+      "test": "d9d28bfcbc841605fb41912a75b1e48170142e4b978c21be40b8ab50fdf8eb1a"
+    },
+    "negative_edges": null,
+    "knowledge_graph_queries": {
+      "train": {
+        "edges": "e1c4632f3063694da63e3634e9054fabfbfa32e8a56397f780bc6a2ec4d590cc",
+        "relations": "292643b5d4fb454cdd126509f1abdd183e76fc1da4d1f726f03479e9b62bf692"
+      },
+      "valid": {
+        "edges": "2f55e13188b7bd0537e65e39fa58f227342ca6e983577c847be5713da323dcd5",
+        "relations": "c065f7649592bf9e514d4f14331880736c2b042116247c9670f9157f5b2f3e22"
+      },
+      "test": {
+        "edges": "bcb7f470e95b5d925c960ad2dd1dbf8946402b9a510d8fc2dd8203dcc5e534e7",
+        "relations": "2f15694e590e09fdf283d45c368de0dc364a19c3f2e7007c5e5d00e586e78ce0"
+      }
+    },
+    "split_protocol": "official triple splits; train triples only for topology",
+    "offline_text_source": null,
+    "graph_edges_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+    "graph_labels_sha256": null,
+    "sampling_topology_sha256": "e2244475946d69c6d9abc533f5a780c7d88f70f3e7b965a21e630df649ad9cec",
+    "degree_sha256": "de5f7808c7f57618dbaf44b8ac2b954990c9e697aba0e334a84ce6453191a95c",
+    "checkpoint": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/FP32/best_model.pt",
+      "sha256": "32b549613f6b2de690130807c6e395de718ffa50d0e1240c2204cc01ddb90319"
+    },
+    "vertices": {
+      "path": "/data1/xxr_data/GNN/GNN-Task_Relation/outputs/heat_frontend_parallel_20261017/gpu1/wn18rr/artifacts/vertices.pt",
+      "sha256": "f626aa37a36195d471520b73fe2ed90fcfc4bccff74559b5f7f552a1eb1d6d0e"
+    },
+    "dependency_sha256": {
+      "cache_validation": "51d85b46e81426ef8dc08b0201e0f1af9b23e88dfea86dda38f8f938269e5126",
+      "run_task.py": "8006bcd5084cc627e9ec49866ec5abca3d9bccc7844e020c33576a18a2bafa8c",
+      "run/wn18rr_train.py": "744e4eb688a5dcf5481ab4912bba042877fef6c35b1abe6e8b24a1be56e0d5d3",
+      "run/cora_node_train.py": "90fcb06183596ee9ba7765ce6272f0732664bc1efa6adc1acde543e2db2aa543",
+      "run/qat/tasks.py": "f2bb6e9f4bbf52ebef1816172dc9fd66aa04b68eab292b7ee5a0b2b8cbecc128",
+      "run/eval/eval_utils.py": "bb6e6244cfe23bd3d3205bc086d01ab3154debbc031eb9bca02e0ef5798864e0",
+      "models/model.py": "55cfed9772fc3f55c6356ea3282c8f5b2af5997a930605edf7ca3a23cb65579f",
+      "ofa_datasets.py": "b56325cc2edeea0f6f0fc97cab8a1a3085b61c3853c1c6887361b58830b24fb4",
+      "data/ofa_data.py": "1ebf6a3822260cdc97442f136f1ee52b7e95f686222564a7a9585f83795e27ef",
+      "gp/nn/layer/pyg.py": "bd1de241680f87d48f81e7f236c05bc9abbf5beb61d2f16f70ef81f1025bbd62",
+      "gp/nn/models/GNN.py": "79a255c40fb17b1364f21e296e34cbf844803def86c99ec9806c78d8609a0b40",
+      "gp/nn/models/util_model.py": "364fe33571a1e78c423994352e6d9fffef80252c4dacaef7351ebdb3b80b18ec",
+      "gp/utils/graph.py": "8f079bd3e78b30033a3a451f6fcc078daa6cc8089af764478b352cee779082b0",
+      "gp/utils/utils.py": "316b9ae2acf434cdef87e28387187e0c8db5a6728b91d95ec50a86b4a883189e"
+    },
+    "schema": 2,
+    "features": {
+      "fp32": {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/wn18rr/wn18rr.pt",
+        "bytes": 126228424,
+        "sha256": "c26193c8d941ac25ca25f737687a06a5595353af70005907bccfe3130df36ec6",
+        "identity_sha256": "ff1abade363565c56de0b440811b284c28851404a60eba54a7d0005e3a62915a"
+      }
+    }
+  },
+  "query_count": 3134,
+  "node_to_bin_sha256": "d687cbdc26959491d464630ce695b1dc370383ffa8f9ee83ac59c11fe969b7e5",
+  "sampling_sha256": "e87ed99d8ac82ed6dd183903eaa1d620e9e3625818eac1d905a3a268869e9c54",
+  "sampling": {
+    "format": "sharded",
+    "directory": "graphs",
+    "shards": [
+      {
+        "file": "shard_000000.pt",
+        "count": 1024,
+        "sha256": "79f3576308ea9c963b6ceeee3033a9103063dad6585aa238333daccb74ffb93e"
+      },
+      {
+        "file": "shard_000001.pt",
+        "count": 1024,
+        "sha256": "b80229b5c6ad19cec1a7a117d1b6e085c8c6fb3a609cbce4237273d69c1c9a18"
+      },
+      {
+        "file": "shard_000002.pt",
+        "count": 1024,
+        "sha256": "742aa427880d73d2a7c6b3394f24e705ddd65a3f61666bf3ed1a42f06b18dc76"
+      },
+      {
+        "file": "shard_000003.pt",
+        "count": 62,
+        "sha256": "cbb12bc6b89c510aedb5de4b5a1e5c3c731facfac2c38298d9941de0694cc8aa"
+      }
+    ]
+  },
+  "statistics": [
+    {
+      "sampled_node_occurrences": 52336,
+      "sampled_unique_nodes": 4047,
+      "target_occurrences": 2031,
+      "distinct_target_nodes_in_bin": 1346,
+      "touched_query_count": 3104,
+      "distinct_touched_targets": 5268
+    },
+    {
+      "sampled_node_occurrences": 30425,
+      "sampled_unique_nodes": 3985,
+      "target_occurrences": 791,
+      "distinct_target_nodes_in_bin": 698,
+      "touched_query_count": 3039,
+      "distinct_touched_targets": 5149
+    },
+    {
+      "sampled_node_occurrences": 26039,
+      "sampled_unique_nodes": 3890,
+      "target_occurrences": 546,
+      "distinct_target_nodes_in_bin": 493,
+      "touched_query_count": 3029,
+      "distinct_touched_targets": 5140
+    },
+    {
+      "sampled_node_occurrences": 26611,
+      "sampled_unique_nodes": 3864,
+      "target_occurrences": 525,
+      "distinct_target_nodes_in_bin": 497,
+      "touched_query_count": 3009,
+      "distinct_touched_targets": 5095
+    },
+    {
+      "sampled_node_occurrences": 24446,
+      "sampled_unique_nodes": 3762,
+      "target_occurrences": 305,
+      "distinct_target_nodes_in_bin": 282,
+      "touched_query_count": 2952,
+      "distinct_touched_targets": 5005
+    },
+    {
+      "sampled_node_occurrences": 25213,
+      "sampled_unique_nodes": 3810,
+      "target_occurrences": 276,
+      "distinct_target_nodes_in_bin": 264,
+      "touched_query_count": 2869,
+      "distinct_touched_targets": 4850
+    },
+    {
+      "sampled_node_occurrences": 22662,
+      "sampled_unique_nodes": 3730,
+      "target_occurrences": 391,
+      "distinct_target_nodes_in_bin": 383,
+      "touched_query_count": 2635,
+      "distinct_touched_targets": 4452
+    },
+    {
+      "sampled_node_occurrences": 22642,
+      "sampled_unique_nodes": 3716,
+      "target_occurrences": 374,
+      "distinct_target_nodes_in_bin": 365,
+      "touched_query_count": 2643,
+      "distinct_touched_targets": 4476
+    },
+    {
+      "sampled_node_occurrences": 14301,
+      "sampled_unique_nodes": 3211,
+      "target_occurrences": 422,
+      "distinct_target_nodes_in_bin": 408,
+      "touched_query_count": 2586,
+      "distinct_touched_targets": 4354
+    },
+    {
+      "sampled_node_occurrences": 10289,
+      "sampled_unique_nodes": 2962,
+      "target_occurrences": 607,
+      "distinct_target_nodes_in_bin": 587,
+      "touched_query_count": 2456,
+      "distinct_touched_targets": 4152
+    }
+  ],
+  "baseline_reference": {
+    "rgcn": {
+      "correct": 3055,
+      "total": 3134
+    },
+    "rgat": {
+      "correct": 3077,
+      "total": 3134
+    }
+  }
+}

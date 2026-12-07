@@ -1,0 +1,123 @@
+{
+  "params": {
+    "output": "/data1/xxr_data/GNN/GNN-Task_Relation/run/rgat_train/runs/rgat-six-20261119-234941/cora_node",
+    "device": "cuda:0",
+    "epochs": 300,
+    "early_stop_start": 200,
+    "early_stop_patience": 10,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "accumulation_steps": 8,
+    "threads": 2,
+    "num_workers": 0,
+    "seed": 1,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "num_layers": 6,
+    "heads": 8,
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "feature_root": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32",
+    "progress_every": 25,
+    "memory_gb": 10.0,
+    "resume": null,
+    "preflight": false,
+    "task": "cora_node",
+    "emb_dim": 768,
+    "llm_name": "ST",
+    "rwpe": null,
+    "JK": "last",
+    "dropout": 0.0,
+    "share_att": false,
+    "add_self_loops": false,
+    "load_texts": false,
+    "load_text": false,
+    "train_sample_size": -1,
+    "eval_sample_size": -1,
+    "num_classes": 7
+  },
+  "architecture": {
+    "backend": "RGAT",
+    "convolution": "RGATEdgeConv",
+    "num_layers": 6,
+    "num_relations": 5,
+    "emb_dim": 768,
+    "heads": 8,
+    "head_dim": 96,
+    "share_att": false,
+    "add_self_loops": false,
+    "JK": "last",
+    "dropout": 0.0,
+    "batch_norm": true,
+    "rwpe": null,
+    "llm_name": "ST",
+    "parameter_count": 27771649
+  },
+  "data": {
+    "task": "cora_node",
+    "dataset": "Cora",
+    "num_classes": 7,
+    "metric": "accuracy",
+    "load_texts": false,
+    "load_text": false,
+    "online_text_encoding": false,
+    "node_count": 2708,
+    "counts": {
+      "train": 140,
+      "val": 500,
+      "test": 2068
+    },
+    "split_protocol": "official node splits; full transductive graph topology; held-out labels excluded from training",
+    "feature_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/fp32/cora/cora_node.pt",
+    "feature_sha256": "b18ba2835fe3f8faba8a4ff888fa9ef8a3d449e1f458e3865f70a40a30c86fad",
+    "feature_identity_sha256": "0dc446fb8edfd284f2a81323cc7f59c28b8745577992ed6767ca6262b1008ef6",
+    "feature_group_shapes": {
+      "node_text_feat": [
+        2708,
+        768
+      ],
+      "edge_text_feat": [
+        1,
+        768
+      ],
+      "noi_node_text_feat": [
+        2,
+        768
+      ],
+      "class_node_text_feat": [
+        107,
+        768
+      ],
+      "prompt_edge_text_feat": [
+        3,
+        768
+      ]
+    },
+    "numeric_dataset_cache": "/data1/xxr_data/GNN/GNN-Task_Relation/cache_data/Cora/ST/processed/geometric_data_processed.pt",
+    "original_source_files": [
+      {
+        "path": "/data1/xxr_data/GNN/GNN-Task_Relation/data/single_graph/Cora/cora.pt",
+        "sha256": "80bf9563cf56f1d9c0b2456331760ab52f3b45f113b2d7f62b20a3ac5b521b6d"
+      }
+    ],
+    "manifest_path": "/data1/xxr_data/GNN/GNN-Task_Relation/run/mix_precision_exp/lab1/select_quant/runs/cora_node_rank_20261113/manifest.json",
+    "manifest_sha256": "eea55cdca11f918f9cd4e5fa242a84bf09eb2e083d07d5971b69fae7fa11c588",
+    "graph_edges_sha256": "8e3be6f2599016f5e82c5742f3b9866c00051d9e1b00baf6be191b16e6ea4eec",
+    "sampling_topology_sha256": "8e3be6f2599016f5e82c5742f3b9866c00051d9e1b00baf6be191b16e6ea4eec",
+    "split_sha256": {
+      "train": "9520aaf005e4866d90b841357ae8456aaa3ef2cdffe7fd707587e80c5fe9ad2c",
+      "valid": "61699b979daea8b75b1da142ff19d8c45e94ca3d126d8d4d58c71d62e22088af",
+      "test": "66a38de30b8f1a56dc2414093f8551b7c072e684aa2eb55bb0f6294850a8cc24"
+    },
+    "negative_edges_sha256": {},
+    "degree_sha256": "06929d8436fa60b13511a981de7dbe44e1efc70977c1b8902773a8c45886d077",
+    "hop": 2,
+    "max_nodes_per_hop": 100,
+    "seed": 1
+  },
+  "matmul_precision": "high",
+  "precision": "FP32 parameters/features",
+  "effective_batch_size": 128,
+  "batchnorm_batch_size": 16,
+  "torch_version": "2.1.2+cu118"
+}

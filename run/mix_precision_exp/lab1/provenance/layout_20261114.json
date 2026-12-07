@@ -1,0 +1,113 @@
+{
+  "complete": true,
+  "moved_files_checked": 406,
+  "protected_result_files_checked": 359,
+  "adapted_files": [
+    {
+      "path": ".gitignore",
+      "before_sha256": "90eafac535a388eb84b99414b257212570dfa7aee61ee2519d7928fe364e4c23",
+      "after_sha256": "f6780f5938c5ce717ae1530b64231a09a150912ffeae8860a557274d3a5c2e41"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "12a46e24e23756d8279927a298a132242471d0fe4b19b213ab8a5e6d138e0161",
+      "after_sha256": "153087f5776a5aabe84fbbd615844a6012273fb2e38f148e0c588161e520dc67"
+    },
+    {
+      "path": "all_a8w8/README.md",
+      "before_sha256": "c4404405600c0a2130e8a70db6abe9561ce67b160eb4ceaf2e625b1b44313b5d",
+      "after_sha256": "fb059a84f84eafe533e283628f52f56592eae205e04753b22f1f8d8b8db208b3"
+    },
+    {
+      "path": "all_a8w8/code/experiment.py",
+      "before_sha256": "7a97c2062cc9f0c460108c253724ed443bc0943d3a400835e6276dfcdb9750c3",
+      "after_sha256": "3b666ce933a083f0c63a7adc3b7c9743d5feb984779805c2724717fd96c518e1"
+    },
+    {
+      "path": "all_a8w8/launch.sh",
+      "before_sha256": "eb9398a915d21eaaab9ab697ebfed2cf4cc93b68e3070033177edf2a9b5024f3",
+      "after_sha256": "9ff6204dc438b3124e87a4735c677b6c9b26bdda25eba7da138ee950b9dddc1c"
+    },
+    {
+      "path": "all_a8w8/queue.sh",
+      "before_sha256": "dc428bf29da4debd5d244b8fd32f690ba52486f8b17b607fe587d6c48e8aff17",
+      "after_sha256": "bade651a41c9f39908d8de0594495fde345746d03cd1422f87e53bfa09bb3af0"
+    },
+    {
+      "path": "all_a8w8/run.py",
+      "before_sha256": null,
+      "after_sha256": "72ade2b9dd63967de43be92e2329793ed1899691858e3c339bac583d63e79558"
+    },
+    {
+      "path": "common/plot_strategy_tasks.py",
+      "before_sha256": "1d1c287033ecdd5df81756b2efc66eaa8e11d88ceac428a61d52ea0b752896f9",
+      "after_sha256": "77bbe448be88734678ed2c99d13abd187e72c790463c1aaba9281ff1250bb7a8"
+    },
+    {
+      "path": "escape_quant/README.md",
+      "before_sha256": "1f779e4e2fd6ada24e4064658740dd9a52701e17b9c5c1e5e2bb08a3690e6f52",
+      "after_sha256": "f01928c75c70d38c6cfcf37d02ee94114ddc467cf34eeee2b7fc2c1324e91fca"
+    },
+    {
+      "path": "escape_quant/code/experiment.py",
+      "before_sha256": "8eae403864c32fee3649568bfa6bb2131965449c36511e5445d4b5877b09435d",
+      "after_sha256": "53d4f6996280993864c8e7edfc6aae65814203f845d0ec7eff79584eede50e53"
+    },
+    {
+      "path": "escape_quant/code/test_escape.py",
+      "before_sha256": "b47c104ec981956f3fe4b9a9d0ade1630bd5cd41acecd14c2ad6d55625d56f9f",
+      "after_sha256": "d533727c65c67e003bab4fe34b22d13b30c57469f9ddff0087a72b2438b0cb83"
+    },
+    {
+      "path": "escape_quant/launch.sh",
+      "before_sha256": "b494578c1f1a6b5a7b7d38499bec570ab090d6b574b691afb2688d0f53eda327",
+      "after_sha256": "b2c53d07b6117e2f1146702618bc625a02768346d10aedbc8a39cd651a5a5210"
+    },
+    {
+      "path": "escape_quant/queue.sh",
+      "before_sha256": "f0c52f257b60db042d10f89378e29520dc8490ccd8680519009fe77fd697179d",
+      "after_sha256": "45cc7650af4d64390785b43571b8ce25e794d85e6448bffd35c7f8ae7f450773"
+    },
+    {
+      "path": "escape_quant/run.py",
+      "before_sha256": null,
+      "after_sha256": "27262df20e6cdf08b33e309fc75f0478498ca0a4a4c3fd9c81279a6a9e8fd931"
+    },
+    {
+      "path": "select_quant/README.md",
+      "before_sha256": null,
+      "after_sha256": "3a8a1a0fd0fb5cad77ce8ac9af78c32684b09c325d28e6974124912cce67a0da"
+    },
+    {
+      "path": "select_quant/code/export_select.py",
+      "before_sha256": "3a7b80feb1df6de6768def514328b1b075bb59f1e7b941d914f9a9a5b08ffd92",
+      "after_sha256": "29119b927cdf807e882821a991e510903a6c52c50592531111e877ddba1b9815"
+    },
+    {
+      "path": "select_quant/launch.sh",
+      "before_sha256": null,
+      "after_sha256": "86e0023971b17cfae5da6800989f86a10ff92c15363029d4e5e75642603dc9da"
+    },
+    {
+      "path": "select_quant/queue.sh",
+      "before_sha256": null,
+      "after_sha256": "2fa28ecb81ffc81746192c2a9d6950b445c69da1eb2092c22d42122ba09a0ff8"
+    },
+    {
+      "path": "select_quant/run.py",
+      "before_sha256": null,
+      "after_sha256": "41c116bf9edcb3e7973f430cad6433f15567a455411f20d01e9d83ba09dd343b"
+    }
+  ],
+  "legacy_aliases": {
+    "results/select_quant": "select_quant/results",
+    "results/escape_quant": "escape_quant/results",
+    "results/uniform_a8w8": "all_a8w8/results",
+    "results/cora_node_rank_20261113": "select_quant/runs/cora_node_rank_20261113",
+    "results/five_tasks_20261113": "select_quant/runs/five_tasks_20261113",
+    "results/six_task_figures_20261113": "select_quant/history/six_task_figures_20261113",
+    "figures/select_quant": "select_quant/figures",
+    "figures/escape_quant": "escape_quant/figures"
+  },
+  "note": "Historical metrics, sampling, logs and provenance preserved byte for byte."
+}

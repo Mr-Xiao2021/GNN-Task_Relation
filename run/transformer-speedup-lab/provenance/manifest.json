@@ -1,0 +1,32 @@
+[
+  {
+    "source": "exp/encode/tf_profile/profile_encode_cpu.py",
+    "copy": "provenance/profile_encode_cpu.py",
+    "sha256": "f46cf49ff2e1bf65397815c851c7ad6a75372d05de7e6d5014dd3c775fa77b73"
+  },
+  {
+    "source": "exp/encode/tf_profile/run_encode_cpu_six.sh",
+    "copy": "provenance/run_encode_cpu_six.sh",
+    "sha256": "7721b77349aeeb146c236fcec8f3afaee22b261c153ede19096014fad04eb3dd"
+  },
+  {
+    "source": "exp/encode/tf_profile/encode_cpu_readme.md",
+    "copy": "provenance/encode_cpu_readme.md",
+    "sha256": "f3764a99262d98c9dcf6a0c77a7029d2bcdbef6ffab6ee462c7c71addf51381e"
+  },
+  {
+    "source": "exp/time_pipe/encode-gnn/offline_encode_gnn_time.py",
+    "copy": "provenance/offline_encode_gnn_time.py",
+    "sha256": "61880f085009dc64adba4563da56595c28fca660df380823b7b413c969a08a45"
+  },
+  {
+    "source": "models/transformer_profiler.py",
+    "copy": "provenance/transformer_profiler.py",
+    "sha256": "238c3834a3724313d29214630b824c97b340f005817e44165ab9f878ea0d11e3"
+  },
+  {
+    "source": "utils.py",
+    "copy": "provenance/utils.py",
+    "sha256": "d7ba1940c8b61842ecff903fd9f4bcfe6c7e60dfde0335dc580564955ec00b31"
+  }
+]

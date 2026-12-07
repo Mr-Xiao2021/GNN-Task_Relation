@@ -1,0 +1,3 @@
+cache_data/arxiv
+data/single_graph/arxiv
+cache_data/model/models--sentence-transformers--multi-qa-distilbert-cos-v1

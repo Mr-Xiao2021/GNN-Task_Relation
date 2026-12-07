@@ -1,0 +1,465 @@
+{
+  "completed_at": "2026-11-26T22:29:53.676028+08:00",
+  "tokenizer_type": "<class 'transformers.models.distilbert.tokenization_distilbert_fast.DistilBertTokenizerFast'>",
+  "is_fast": true,
+  "rayon_threads": "8",
+  "torch_threads": 64,
+  "gpu_used": false,
+  "repeats": 5,
+  "samples_per_corpus": 1000,
+  "batch_size": 100,
+  "max_length": 500,
+  "note": "CPU-only isolated sample; not a replacement for historical full Encode timings. Rust section includes Rust padding/truncation; Python tensor phase includes BatchEncoding conversion.",
+  "corpora": {
+    "Cora": {
+      "texts": 1000,
+      "characters": 944193,
+      "padded_slots": 478100,
+      "output_bitwise_equal": true,
+      "samples_seconds": {
+        "pt": [
+          0.4232112839818001,
+          0.40030365251004696,
+          0.44445195980370045,
+          0.44495048746466637,
+          0.4507426116615534
+        ],
+        "np_then_from_numpy": [
+          0.38112012296915054,
+          0.3888545501977205,
+          0.39086243882775307,
+          0.39453548938035965,
+          0.3746057953685522
+        ],
+        "cpu_batch100_then_pad100": [
+          0.33414470963180065,
+          0.33804140239953995,
+          0.3217270579189062,
+          0.3073493279516697,
+          0.3157318104058504
+        ],
+        "cpu_batch1000_then_pad100": [
+          0.22066674567759037,
+          0.20388463325798512,
+          0.21562487073242664,
+          0.20841997861862183,
+          0.20389976538717747
+        ]
+      },
+      "median_seconds": {
+        "pt": 0.44445195980370045,
+        "np_then_from_numpy": 0.3888545501977205,
+        "cpu_batch100_then_pad100": 0.3217270579189062,
+        "cpu_batch1000_then_pad100": 0.20841997861862183
+      },
+      "speedup": {
+        "pt": 1.0,
+        "np_then_from_numpy": 1.142977392389289,
+        "cpu_batch100_then_pad100": 1.381456575889641,
+        "cpu_batch1000_then_pad100": 2.132482513190267
+      },
+      "phases_samples_seconds": [
+        {
+          "rust_encode_batch": 0.20006947219371796,
+          "python_extract_ids_masks": 0.016035262495279312,
+          "tensor_conversion": 0.18462535925209522,
+          "total": 0.4100859370082617,
+          "remaining_wrapper": 0.00935584306716919
+        },
+        {
+          "rust_encode_batch": 0.19834326393902302,
+          "python_extract_ids_masks": 0.015286026522517204,
+          "tensor_conversion": 0.18346106261014938,
+          "total": 0.4089429695159197,
+          "remaining_wrapper": 0.01185261644423008
+        },
+        {
+          "rust_encode_batch": 0.2039648462086916,
+          "python_extract_ids_masks": 0.017042355611920357,
+          "tensor_conversion": 0.20346459187567234,
+          "total": 0.43484175205230713,
+          "remaining_wrapper": 0.010369958356022835
+        },
+        {
+          "rust_encode_batch": 0.2022699136286974,
+          "python_extract_ids_masks": 0.016752392053604126,
+          "tensor_conversion": 0.21088273636996746,
+          "total": 0.43991314619779587,
+          "remaining_wrapper": 0.010008104145526886
+        },
+        {
+          "rust_encode_batch": 0.21980841271579266,
+          "python_extract_ids_masks": 0.018261555582284927,
+          "tensor_conversion": 0.228372011333704,
+          "total": 0.47667076252400875,
+          "remaining_wrapper": 0.010228782892227173
+        }
+      ],
+      "phases_median_seconds": {
+        "rust_encode_batch": 0.2022699136286974,
+        "python_extract_ids_masks": 0.016752392053604126,
+        "tensor_conversion": 0.20346459187567234,
+        "total": 0.43484175205230713,
+        "remaining_wrapper": 0.010228782892227173
+      }
+    },
+    "Pubmed": {
+      "texts": 1000,
+      "characters": 1674908,
+      "padded_slots": 500000,
+      "output_bitwise_equal": true,
+      "samples_seconds": {
+        "pt": [
+          0.5568212047219276,
+          0.610908480361104,
+          0.6517285797744989,
+          0.6521374117583036,
+          0.6407477464526892
+        ],
+        "np_then_from_numpy": [
+          0.5225416719913483,
+          0.5067870616912842,
+          0.487431313842535,
+          0.5237205419689417,
+          0.521612798795104
+        ],
+        "cpu_batch100_then_pad100": [
+          0.45641665905714035,
+          0.4413259122520685,
+          0.44895748421549797,
+          0.445392744615674,
+          0.4546363949775696
+        ],
+        "cpu_batch1000_then_pad100": [
+          0.2780385445803404,
+          0.2827710900455713,
+          0.282203396782279,
+          0.28173958510160446,
+          0.275019533932209
+        ]
+      },
+      "median_seconds": {
+        "pt": 0.6407477464526892,
+        "np_then_from_numpy": 0.521612798795104,
+        "cpu_batch100_then_pad100": 0.44895748421549797,
+        "cpu_batch1000_then_pad100": 0.28173958510160446
+      },
+      "speedup": {
+        "pt": 1.0,
+        "np_then_from_numpy": 1.2283972861340444,
+        "cpu_batch100_then_pad100": 1.4271902551581757,
+        "cpu_batch1000_then_pad100": 2.2742553064441218
+      },
+      "phases_samples_seconds": [
+        {
+          "rust_encode_batch": 0.2548841033130884,
+          "python_extract_ids_masks": 0.01758195087313652,
+          "tensor_conversion": 0.21138029731810093,
+          "total": 0.4940672628581524,
+          "remaining_wrapper": 0.010220911353826523
+        },
+        {
+          "rust_encode_batch": 0.2459389567375183,
+          "python_extract_ids_masks": 0.018813220784068108,
+          "tensor_conversion": 0.1985156610608101,
+          "total": 0.4736734014004469,
+          "remaining_wrapper": 0.010405562818050385
+        },
+        {
+          "rust_encode_batch": 0.2639802284538746,
+          "python_extract_ids_masks": 0.01806260645389557,
+          "tensor_conversion": 0.20879917219281197,
+          "total": 0.5015965104103088,
+          "remaining_wrapper": 0.010754503309726715
+        },
+        {
+          "rust_encode_batch": 0.26284237019717693,
+          "python_extract_ids_masks": 0.021067310124635696,
+          "tensor_conversion": 0.22865116968750954,
+          "total": 0.5238037034869194,
+          "remaining_wrapper": 0.011242853477597237
+        },
+        {
+          "rust_encode_batch": 0.3393384665250778,
+          "python_extract_ids_masks": 0.022632984444499016,
+          "tensor_conversion": 0.2657895740121603,
+          "total": 0.6410452593117952,
+          "remaining_wrapper": 0.013284234330058098
+        }
+      ],
+      "phases_median_seconds": {
+        "rust_encode_batch": 0.26284237019717693,
+        "python_extract_ids_masks": 0.018813220784068108,
+        "tensor_conversion": 0.21138029731810093,
+        "total": 0.5015965104103088,
+        "remaining_wrapper": 0.010754503309726715
+      }
+    },
+    "arxiv": {
+      "texts": 1000,
+      "characters": 1198763,
+      "padded_slots": 493700,
+      "output_bitwise_equal": true,
+      "samples_seconds": {
+        "pt": [
+          0.4644927345216274,
+          0.5167573820799589,
+          0.5398149117827415,
+          0.5186407621949911,
+          0.5315608493983746
+        ],
+        "np_then_from_numpy": [
+          0.44748697243630886,
+          0.42609942704439163,
+          0.4464711658656597,
+          0.44642932899296284,
+          0.453494381159544
+        ],
+        "cpu_batch100_then_pad100": [
+          0.3780570197850466,
+          0.36931187845766544,
+          0.36122221127152443,
+          0.34422642923891544,
+          0.3817836865782738
+        ],
+        "cpu_batch1000_then_pad100": [
+          0.21788626909255981,
+          0.21053270064294338,
+          0.21594076789915562,
+          0.22771183215081692,
+          0.22605744749307632
+        ]
+      },
+      "median_seconds": {
+        "pt": 0.5186407621949911,
+        "np_then_from_numpy": 0.4464711658656597,
+        "cpu_batch100_then_pad100": 0.36931187845766544,
+        "cpu_batch1000_then_pad100": 0.21788626909255981
+      },
+      "speedup": {
+        "pt": 1.0,
+        "np_then_from_numpy": 1.161644473029747,
+        "cpu_batch100_then_pad100": 1.4043435709703103,
+        "cpu_batch1000_then_pad100": 2.3803278855294385
+      },
+      "phases_samples_seconds": [
+        {
+          "rust_encode_batch": 0.22722207568585873,
+          "python_extract_ids_masks": 0.01624944433569908,
+          "tensor_conversion": 0.2095999028533697,
+          "total": 0.4632196296006441,
+          "remaining_wrapper": 0.010148206725716591
+        },
+        {
+          "rust_encode_batch": 0.21767630241811275,
+          "python_extract_ids_masks": 0.015733269974589348,
+          "tensor_conversion": 0.19950969330966473,
+          "total": 0.4423651210963726,
+          "remaining_wrapper": 0.009445855394005775
+        },
+        {
+          "rust_encode_batch": 0.2121142204850912,
+          "python_extract_ids_masks": 0.016897201538085938,
+          "tensor_conversion": 0.2002694234251976,
+          "total": 0.4388456493616104,
+          "remaining_wrapper": 0.009564803913235664
+        },
+        {
+          "rust_encode_batch": 0.2263083141297102,
+          "python_extract_ids_masks": 0.016171546652913094,
+          "tensor_conversion": 0.20379403606057167,
+          "total": 0.45589967630803585,
+          "remaining_wrapper": 0.009625779464840889
+        },
+        {
+          "rust_encode_batch": 0.25353051349520683,
+          "python_extract_ids_masks": 0.017467010766267776,
+          "tensor_conversion": 0.22079389542341232,
+          "total": 0.5021004043519497,
+          "remaining_wrapper": 0.01030898466706276
+        }
+      ],
+      "phases_median_seconds": {
+        "rust_encode_batch": 0.2263083141297102,
+        "python_extract_ids_masks": 0.01624944433569908,
+        "tensor_conversion": 0.20379403606057167,
+        "total": 0.45589967630803585,
+        "remaining_wrapper": 0.009625779464840889
+      }
+    },
+    "WN18RR": {
+      "texts": 1000,
+      "characters": 135202,
+      "padded_slots": 71100,
+      "output_bitwise_equal": true,
+      "samples_seconds": {
+        "pt": [
+          0.08297054469585419,
+          0.08077550865709782,
+          0.08008468337357044,
+          0.08124524727463722,
+          0.07849592715501785
+        ],
+        "np_then_from_numpy": [
+          0.07872164063155651,
+          0.07818321697413921,
+          0.07037946954369545,
+          0.07500980421900749,
+          0.07547763735055923
+        ],
+        "cpu_batch100_then_pad100": [
+          0.0673465896397829,
+          0.06230693683028221,
+          0.06342918612062931,
+          0.06425602920353413,
+          0.06426079571247101
+        ],
+        "cpu_batch1000_then_pad100": [
+          0.051866862922906876,
+          0.054353613406419754,
+          0.05266274884343147,
+          0.06366066820919514,
+          0.05268804728984833
+        ]
+      },
+      "median_seconds": {
+        "pt": 0.08077550865709782,
+        "np_then_from_numpy": 0.07547763735055923,
+        "cpu_batch100_then_pad100": 0.06425602920353413,
+        "cpu_batch1000_then_pad100": 0.05268804728984833
+      },
+      "speedup": {
+        "pt": 1.0,
+        "np_then_from_numpy": 1.0701912711169321,
+        "cpu_batch100_then_pad100": 1.25708839556888,
+        "cpu_batch1000_then_pad100": 1.5330898147113765
+      },
+      "phases_samples_seconds": [
+        {
+          "rust_encode_batch": 0.04519440419971943,
+          "python_extract_ids_masks": 0.004444478079676628,
+          "tensor_conversion": 0.025151876732707024,
+          "total": 0.07784387096762657,
+          "remaining_wrapper": 0.003053111955523491
+        },
+        {
+          "rust_encode_batch": 0.04571065679192543,
+          "python_extract_ids_masks": 0.004490816965699196,
+          "tensor_conversion": 0.02509140782058239,
+          "total": 0.07841705530881882,
+          "remaining_wrapper": 0.003124173730611801
+        },
+        {
+          "rust_encode_batch": 0.045214930549263954,
+          "python_extract_ids_masks": 0.0039171744138002396,
+          "tensor_conversion": 0.020680909976363182,
+          "total": 0.07248231582343578,
+          "remaining_wrapper": 0.0026693008840084076
+        },
+        {
+          "rust_encode_batch": 0.04741685651242733,
+          "python_extract_ids_masks": 0.004621431231498718,
+          "tensor_conversion": 0.02518577128648758,
+          "total": 0.08040290884673595,
+          "remaining_wrapper": 0.0031788498163223267
+        },
+        {
+          "rust_encode_batch": 0.045298000797629356,
+          "python_extract_ids_masks": 0.0054268911480903625,
+          "tensor_conversion": 0.031929947435855865,
+          "total": 0.08652310818433762,
+          "remaining_wrapper": 0.0038682688027620316
+        }
+      ],
+      "phases_median_seconds": {
+        "rust_encode_batch": 0.045298000797629356,
+        "python_extract_ids_masks": 0.004490816965699196,
+        "tensor_conversion": 0.025151876732707024,
+        "total": 0.07841705530881882,
+        "remaining_wrapper": 0.003124173730611801
+      }
+    }
+  },
+  "strict_output_validation": {
+    "Cora": {
+      "np_then_from_numpy": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch100_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch1000_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      }
+    },
+    "Pubmed": {
+      "np_then_from_numpy": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch100_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch1000_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      }
+    },
+    "arxiv": {
+      "np_then_from_numpy": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch100_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch1000_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      }
+    },
+    "WN18RR": {
+      "np_then_from_numpy": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch100_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "cpu_batch1000_then_pad100": {
+        "keys_shapes_values_dtype_device_equal": true,
+        "dtype": "torch.int64",
+        "device": "cpu"
+      }
+    }
+  },
+  "sampling": "10 evenly spaced complete batches from the largest text leaf group of each corpus; 1000 texts per corpus",
+  "mode_order": "five modes rotated over five repeats; garbage collection outside each timed region",
+  "model_name": "sentence-transformers/multi-qa-distilbert-cos-v1",
+  "transformers_version": "4.36.2",
+  "tokenizers_version": "0.15.0",
+  "torch_version": "2.1.2+cu118",
+  "limitations": [
+    "CPU-only sample, no GPU compute/transfer or CPU/GPU contention.",
+    "Candidates change result packaging and object lifetime as well as tokenization/tensor conversion.",
+    "Detail timers perturb execution; phase proportions must not be applied to historical full Encode.",
+    "Separate correctness checks include dtype, shape, device, keys and exact integer values."
+  ]
+}

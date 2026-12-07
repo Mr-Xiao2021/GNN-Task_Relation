@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-23T21:41:27+08:00",
+  "source_root": "/data1/xxr_data/GNN/GNN-Task_Relation",
+  "split_seed": 1,
+  "generator": {
+    "path": "prepare_inputs.py",
+    "sha256": "0cc1687f8cd028b0d4ceca492a0d056a6e672b3fe33637162c4cdf82af943808"
+  },
+  "versions": {
+    "numpy": "1.24.3",
+    "torch": "2.1.2+cu118",
+    "torch_geometric": "2.4.0",
+    "networkx": "2.8.4"
+  },
+  "sources": [
+    {
+      "path": "data/single_graph/Cora/cora.pt",
+      "role": "Cora original graph, node masks, and labels",
+      "bytes": 6898749,
+      "sha256": "80bf9563cf56f1d9c0b2456331760ab52f3b45f113b2d7f62b20a3ac5b521b6d"
+    },
+    {
+      "path": "data/single_graph/Pubmed/pubmed.pt",
+      "role": "Pubmed original graph, node masks, and labels",
+      "bytes": 65276675,
+      "sha256": "f51598398a93a91141af719a211750c5e72c17c1a5a93bca1284e61dd947aa21"
+    },
+    {
+      "path": "cache_data/arxiv/raw/ogbn_arxiv/processed/geometric_data_processed.pt",
+      "role": "Original OGB graph; read existing file without dataset constructor",
+      "bytes": 108075544,
+      "sha256": "83c746379a528be58e0c07f782ab388fa157c7be505da53012fffabce0314dba"
+    },
+    {
+      "path": "cache_data/arxiv/raw/ogbn_arxiv/split/time/train.csv.gz",
+      "role": "Official OGB time train node IDs",
+      "bytes": 211044,
+      "sha256": "84983391900af45194e5db8d977ec9e01d4eda96e20328f3d7575fdd45c6797c"
+    },
+    {
+      "path": "cache_data/arxiv/raw/ogbn_arxiv/split/time/valid.csv.gz",
+      "role": "Official OGB time valid node IDs",
+      "bytes": 66916,
+      "sha256": "ebe6cdcd77c75eedbce2064a05a49bc28e2c4a631f49d66b9e9ff317eef993eb"
+    },
+    {
+      "path": "cache_data/arxiv/raw/ogbn_arxiv/split/time/test.csv.gz",
+      "role": "Official OGB time test node IDs",
+      "bytes": 113234,
+      "sha256": "588fb66ce57bcaef51ac0235f0a49a056370ac31fc27c8ebf556d3f5cdd02545"
+    },
+    {
+      "path": "data/KG/WN18RR/entity2text.txt",
+      "role": "Original WN18RR entity-ID order",
+      "bytes": 4086439,
+      "sha256": "8f5c6f11753dafa879917b9bdf73d398ceb3bd4bed8d5553177e1e0f2c37521f"
+    },
+    {
+      "path": "data/KG/WN18RR/train.txt",
+      "role": "Original WN18RR train triples",
+      "bytes": 3135377,
+      "sha256": "038612e783c215ee5f3ca9fbfca27b8d0739be1028fe4ee7c174aecf0b83d5df"
+    },
+    {
+      "path": "data/KG/WN18RR/valid.txt",
+      "role": "Original WN18RR valid triples",
+      "bytes": 110415,
+      "sha256": "453ce7202afa58094a04d2b1560ee2b02660f1c260b32ce6651c8ccedd1028ab"
+    },
+    {
+      "path": "data/KG/WN18RR/test.txt",
+      "role": "Original WN18RR test triples",
+      "bytes": 113180,
+      "sha256": "0383bceaaa1096cf3c03ec021ed0048068e2355dbfc0239b292cefdac821cec5"
+    }
+  ],
+  "datasets": {
+    "cora": {
+      "source_files": [
+        "data/single_graph/Cora/cora.pt"
+      ],
+      "original_edge_records": 5278,
+      "undirected_conversion": "to_networkx(raw, to_undirected=True); list(graph.edges())",
+      "node_split_counts": {
+        "train": 140,
+        "valid": 500,
+        "test": 2068
+      },
+      "link_positive_split_counts": {
+        "train": 4486,
+        "valid": 264,
+        "test": 528
+      },
+      "link_negative_split_counts": {
+        "train": 4486,
+        "valid": 264,
+        "test": 528
+      },
+      "link_negative_validation": "all splits: no self-pairs, known positives, or repeated undirected pairs",
+      "link_positive_validation": "disjoint undirected pairs across train/valid/test",
+      "node_item_order": "first test mask nonzero indices in original node order",
+      "link_item_order": "all test positive records in original edge order, then fixed test negatives"
+    },
+    "pubmed": {
+      "source_files": [
+        "data/single_graph/Pubmed/pubmed.pt"
+      ],
+      "original_edge_records": 44324,
+      "undirected_conversion": "to_networkx(raw, to_undirected=True); list(graph.edges())",
+      "node_split_counts": {
+        "train": 60,
+        "valid": 500,
+        "test": 19157
+      },
+      "link_positive_split_counts": {
+        "train": 37675,
+        "valid": 2216,
+        "test": 4433
+      },
+      "link_negative_split_counts": {
+        "train": 37675,
+        "valid": 2216,
+        "test": 4433
+      },
+      "link_negative_validation": "all splits: no self-pairs, known positives, or repeated undirected pairs",
+      "link_positive_validation": "disjoint undirected pairs across train/valid/test",
+      "node_item_order": "first test mask nonzero indices in original node order",
+      "link_item_order": "all test positive records in original edge order, then fixed test negatives"
+    },
+    "arxiv": {
+      "source_files": [
+        "cache_data/arxiv/raw/ogbn_arxiv/processed/geometric_data_processed.pt",
+        "cache_data/arxiv/raw/ogbn_arxiv/split/time/train.csv.gz",
+        "cache_data/arxiv/raw/ogbn_arxiv/split/time/valid.csv.gz",
+        "cache_data/arxiv/raw/ogbn_arxiv/split/time/test.csv.gz"
+      ],
+      "split_counts": {
+        "train": 90941,
+        "valid": 29799,
+        "test": 48603
+      },
+      "item_order": "official split/time/test.csv.gz line order",
+      "topology": "original directed edge records, before sampler's undirected expansion"
+    },
+    "wn18rr": {
+      "source_files": [
+        "data/KG/WN18RR/entity2text.txt",
+        "data/KG/WN18RR/train.txt",
+        "data/KG/WN18RR/valid.txt",
+        "data/KG/WN18RR/test.txt"
+      ],
+      "split_counts": {
+        "train": 86835,
+        "valid": 3034,
+        "test": 3134
+      },
+      "item_order": "test.txt line order; one relation-classification query per triple; no negative queries",
+      "topology": "train.txt triples only, before sampler's undirected expansion",
+      "entity_mapping": "entity2text order, then unseen head/tail entities in train/valid/test file order",
+      "appended_entities": [],
+      "relation_to_id": {
+        "_hypernym": 0,
+        "_derivationally_related_form": 1,
+        "_instance_hypernym": 2,
+        "_also_see": 3,
+        "_member_meronym": 4,
+        "_synset_domain_topic_of": 5,
+        "_has_part": 6,
+        "_member_of_domain_usage": 7,
+        "_member_of_domain_region": 8,
+        "_verb_group": 9,
+        "_similar_to": 10
+      }
+    }
+  },
+  "tasks": {
+    "cora_node": {
+      "path": "inputs/cora_node.npz",
+      "sha256": "ac68c7b79bc90124f1154d8b9802d2287c307e5381e7fbab5a89dddb8970b443",
+      "bytes": 23665,
+      "num_nodes": 2708,
+      "num_classes": 7,
+      "topology_edge_records": 5278,
+      "num_test_items": 2068,
+      "roots_per_item": 1,
+      "first_test_roots": [
+        0
+      ],
+      "label_counts": {
+        "0": 144,
+        "1": 606,
+        "2": 231,
+        "3": 331,
+        "4": 266,
+        "5": 168,
+        "6": 322
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          5278
+        ],
+        "test_roots": [
+          2068,
+          1
+        ],
+        "test_labels": [
+          2068
+        ],
+        "source_item_ids": [
+          2068
+        ],
+        "num_classes": []
+      }
+    },
+    "cora_link": {
+      "path": "inputs/cora_link.npz",
+      "sha256": "97ba89a52f8af4eb8ad660c409ebfe77b07d872dc7144e9d1dd8a6a049f6b8d1",
+      "bytes": 19882,
+      "num_nodes": 2708,
+      "num_classes": 2,
+      "topology_edge_records": 4486,
+      "num_test_items": 1056,
+      "roots_per_item": 2,
+      "first_test_roots": [
+        0,
+        1184
+      ],
+      "label_counts": {
+        "0": 528,
+        "1": 528
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          4486
+        ],
+        "test_roots": [
+          1056,
+          2
+        ],
+        "test_labels": [
+          1056
+        ],
+        "source_item_ids": [
+          1056
+        ],
+        "num_classes": []
+      }
+    },
+    "pubmed_node": {
+      "path": "inputs/pubmed_node.npz",
+      "sha256": "cb35be35687b947136337bf6c696c2101b1ce6a7460348f98cb89d0a6b5f0a76",
+      "bytes": 201791,
+      "num_nodes": 19717,
+      "num_classes": 3,
+      "topology_edge_records": 44324,
+      "num_test_items": 19157,
+      "roots_per_item": 1,
+      "first_test_roots": [
+        0
+      ],
+      "label_counts": {
+        "0": 4000,
+        "1": 7640,
+        "2": 7517
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          44324
+        ],
+        "test_roots": [
+          19157,
+          1
+        ],
+        "test_labels": [
+          19157
+        ],
+        "source_item_ids": [
+          19157
+        ],
+        "num_classes": []
+      }
+    },
+    "pubmed_link": {
+      "path": "inputs/pubmed_link.npz",
+      "sha256": "70c5261b730e8dc1dc0e0ac0ec388b15fdad4ddac28dde075ff18dcbcbc54777",
+      "bytes": 167585,
+      "num_nodes": 19717,
+      "num_classes": 2,
+      "topology_edge_records": 37675,
+      "num_test_items": 8866,
+      "roots_per_item": 2,
+      "first_test_roots": [
+        4,
+        9145
+      ],
+      "label_counts": {
+        "0": 4433,
+        "1": 4433
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          37675
+        ],
+        "test_roots": [
+          8866,
+          2
+        ],
+        "test_labels": [
+          8866
+        ],
+        "source_item_ids": [
+          8866
+        ],
+        "num_classes": []
+      }
+    },
+    "arxiv": {
+      "path": "inputs/arxiv.npz",
+      "sha256": "c06e7e7affb5b2c943279547e56e45afab9260df7ee9eb965db6f66783924ade",
+      "bytes": 3947018,
+      "num_nodes": 169343,
+      "num_classes": 40,
+      "topology_edge_records": 1166243,
+      "num_test_items": 48603,
+      "roots_per_item": 1,
+      "first_test_roots": [
+        346
+      ],
+      "label_counts": {
+        "0": 54,
+        "1": 187,
+        "2": 733,
+        "3": 654,
+        "4": 1869,
+        "5": 1246,
+        "6": 622,
+        "7": 134,
+        "8": 1250,
+        "9": 345,
+        "10": 1455,
+        "11": 239,
+        "12": 5,
+        "13": 628,
+        "14": 71,
+        "15": 87,
+        "16": 10477,
+        "17": 203,
+        "18": 209,
+        "19": 419,
+        "20": 313,
+        "21": 51,
+        "22": 386,
+        "23": 808,
+        "24": 10740,
+        "25": 475,
+        "26": 1041,
+        "27": 2066,
+        "28": 2849,
+        "29": 120,
+        "30": 4631,
+        "31": 892,
+        "32": 83,
+        "33": 220,
+        "34": 1414,
+        "35": 36,
+        "36": 627,
+        "37": 481,
+        "38": 214,
+        "39": 269
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          1166243
+        ],
+        "test_roots": [
+          48603,
+          1
+        ],
+        "test_labels": [
+          48603
+        ],
+        "source_item_ids": [
+          48603
+        ],
+        "num_classes": []
+      }
+    },
+    "wn18rr": {
+      "path": "inputs/wn18rr.npz",
+      "sha256": "1262b791eb2196d7d08fb1ad9e32e06361cce4be9322dc26107d823a880dc079",
+      "bytes": 500896,
+      "num_nodes": 40943,
+      "num_classes": 11,
+      "topology_edge_records": 86835,
+      "num_test_items": 3134,
+      "roots_per_item": 2,
+      "first_test_roots": [
+        34590,
+        2669
+      ],
+      "label_counts": {
+        "0": 1251,
+        "1": 1074,
+        "2": 122,
+        "3": 56,
+        "4": 253,
+        "5": 114,
+        "6": 172,
+        "7": 24,
+        "8": 26,
+        "9": 39,
+        "10": 3
+      },
+      "shapes": {
+        "num_nodes": [],
+        "edge_index": [
+          2,
+          86835
+        ],
+        "test_roots": [
+          3134,
+          2
+        ],
+        "test_labels": [
+          3134
+        ],
+        "source_item_ids": [
+          3134
+        ],
+        "num_classes": []
+      }
+    }
+  },
+  "counts": {
+    "cora_node": 2068,
+    "cora_link": 1056,
+    "pubmed_node": 19157,
+    "pubmed_link": 8866,
+    "arxiv": 48603,
+    "wn18rr": 3134
+  },
+  "total_test_items": 82884,
+  "wn18rr_entity_ids": {
+    "path": "inputs/wn18rr_entity_ids.txt",
+    "sha256": "63844febd621dc2f96636301abad24559dff8698712f5f4835e81e95a46ca517",
+    "rows": 40943
+  },
+  "npz_contract": {
+    "dtype": "int64 for every field; allow_pickle=False",
+    "num_nodes": "scalar: all original vertices, including isolated ones",
+    "edge_index": "[2,E]: actual sampling topology before undirected expansion; no auxiliary vertices",
+    "test_roots": "[Q,1] for node tasks, [Q,2] for link/KG; original node IDs in item order",
+    "test_labels": "[Q]: class IDs; link positives=1 followed by negatives=0",
+    "source_item_ids": "[Q]: node ID; link positive original edge index / negative -1; WN test line index",
+    "num_classes": "scalar: number of class nodes; total auxiliary nodes = num_classes + 1"
+  },
+  "checks": {
+    "complete_test_counts": "passed",
+    "original_node_split_partition": "passed",
+    "link_positive_pair_disjointness": "passed",
+    "link_negative_legality_and_global_uniqueness": "passed",
+    "query_and_topology_id_bounds": "passed",
+    "serialized_npz_roundtrip": "passed"
+  }
+}
